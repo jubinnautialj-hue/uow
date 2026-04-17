@@ -1,0 +1,51 @@
+{
+  "messagetype":"data",
+  "id":"7e312a00-7796-4409-af09-c2929d2fd3b6",
+  "oneid":"29a159937be484b8876b97f867760e2f@4",
+  "oneidtype":"cdmid",
+  "userid": null,
+  "useridtype": null,
+  "objectid":null,
+  "objecttype":"vin_17",
+  "placeid":"28976",
+  "placetype":"dealerid",
+  "eventtype":"kr",
+  "extent":null,
+  "context":{
+    "is_k_r_block":"1"
+  },
+  "label":null,
+  "event_ts": null,
+  "publish_ts":1629858837,
+  "collect_ts":null,
+  "publisher":"CDP",
+  "version":"v2",
+  "source":null,
+  "pday":20220523
+}
+//数据流2
+{
+  "messagetype": "data",
+  "eventtype": "kr",
+  "pday": 20220609,
+  "context": {
+    "is_k_r_block": 1
+  },
+  "id": "g",
+  "oneid": "taf19dafdeab0234fca459c28af16f50@4",
+  "oneidtype": "cdmid",
+  "userid": "null",
+  "useridtype": "null",
+  "objectid": "null",
+  "objecttype": "vin_17",
+  "placeid": "45999",
+  "placetype": "dealerid",
+  "extent": {},
+  "label": [],
+  "event_ts": "",
+  "publish_ts": 1654753308,
+  "collect_ts": 165475330,
+  "publisher": "CDP",
+  "version": "v2",
+  "source": ""
+}

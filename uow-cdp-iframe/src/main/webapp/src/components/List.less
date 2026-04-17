@@ -1,0 +1,27 @@
+// override
+.ant-table-tbody > tr > td:nth-child(2) {
+    white-space: pre-wrap;
+}
+.cdp-list {
+    &-warning {
+        display: inline-flex;
+        margin-left: 6px;
+        width: 14px;
+        height: 14px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        color: #fa8429;
+        border: 1px solid #fa8429;
+    }
+    &-description {
+        width: 100%;
+        height: 100%;
+        word-break: break-all;
+        overflow:hidden;
+        text-overflow:ellipsis;
+        display:-webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient:vertical;
+    }
+}

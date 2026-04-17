@@ -1,0 +1,14 @@
+springBoot {
+    buildInfo()
+}
+
+bootJar {
+    launchScript()
+}
+
+dependencies {
+    implementation(
+            libraries.sb_core,
+            libraries.kafka,
+    )
+}

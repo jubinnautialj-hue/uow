@@ -1,0 +1,20 @@
+{
+  "请选择群组": "Please select group",
+  "请选择结果群组": "Please select result group",
+  "操作成功,正在进行群组运算": "Operation succeeded. Perforing group computation",
+  "完成运算可能需要一点时间": "It may take a little while to complete the operation",
+  "前往新群组": "Goto new group",
+  "交集": "Intersection",
+  "取两个群组中相同的客户": "Take same customers in both groups",
+  "并集": "Union",
+  "合并两个群组的客户": "Merge customers from two groups",
+  "差集": "Difference group",
+  "在群组X而不在群组Y的客户": "Customers in group X but not in group Y",
+  "群组X": "Group X",
+  "群组Y": "Group Y",
+  "静态": "static",
+  "智能": "smart",
+  "运算结果": "Result",
+  "新建群组": "Create group",
+  "运算结果将保存至该静态群组": "The result of the operation will be saved to the static group"
+}

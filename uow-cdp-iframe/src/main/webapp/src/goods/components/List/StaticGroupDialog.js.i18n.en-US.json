@@ -1,0 +1,14 @@
+{
+  "创建静态群组成功": "Static group created successfully",
+  "请选择群组": "Please select group",
+  "添加{}服务已启动，请稍候查看结果。": "Add {} service started. Please view the result later.",
+  "创建任务失败": "Failed to create task",
+  "添加到静态群组": "Add to static group",
+  "• 可以将筛选的{}以及关联的客户一次性加入一个已有的静态群组，或者保存到一个新建的静态群组": "• You can add filtered {}s and associated customers into an existing static group for one time，or save to a new static group",
+  "• {}存在满足以下条件的关联客户时，才会被添加至群组": "• {} will only be added to group when it has associated customers meeting following criteria",
+  "选择关联客户": "Select associated customers",
+  "限制关联的客户": "Constrain associated customers",
+  "选择静态群组": "Select static group",
+  "请选择一个群组或新建群组(输入群组名查询)": "Please select a group or create a new group(enter group name to query)",
+  "创建静态群组": "Create static group"
+}

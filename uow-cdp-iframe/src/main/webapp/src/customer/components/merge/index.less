@@ -1,0 +1,283 @@
+@import '~@convertlab/c-design/src/color.less';
+@import '~@convertlab/c-design/src/shadow.less';
+
+.ant-typography-success {
+  color: @success-color;
+}
+
+.cl-customer-merge {
+  &-content {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+
+    > .ant-col {
+      text-align: center;
+    }
+
+    .ant-progress {
+      margin-bottom: 10px;
+
+      .ant-progress-bg {
+        transition-duration: 5s;
+      }
+    }
+
+    .cl-merge-type-box {
+      text-align: center;
+
+      .cl-merge-type-card + .cl-merge-type-card {
+        margin-left: 20px;
+      }
+    }
+
+    .cl-merge-type-card {
+      display: inline-block;
+      width: 200px;
+      height: 200px;
+      cursor: pointer;
+
+      &-disabled {
+        cursor: default;
+
+        &:not(.cl-card-selected) {
+          border-style: solid;
+          color: #d9d9d9;
+        }
+
+        &:hover {
+          pointer-events: none;
+        }
+      }
+
+      .ant-card-body{
+        height: 100%;
+        text-align: center;
+
+        > .anticon {
+          font-size: 50px;
+          display: block;
+          padding: 20px;
+          margin-top: 20px;
+        }
+      }
+    }
+  }
+
+  &-progress {
+    .ant-table-layout-fixed table {
+      table-layout: auto;
+    }
+
+    .ant-table-title {
+      .cl-table-description:before {
+        content: '';
+        border-left: 1px solid #aaa;
+        padding-left: 10px;
+        margin-left: 7px;
+        display: inline;
+      }
+    }
+
+    .ant-table-thead {
+      .border-bottom {
+        border-bottom: 1px solid;
+      }
+    }
+
+    .ant-table {
+      .ant-table-fixed-right {
+        box-shadow: -6px 0 6px -4px rgba(0, 0, 0, 0.2);
+        .ant-table-thead > tr > th {
+          background-color: @background-color-thin;
+        }
+      }
+
+      .ant-table-fixed-left {
+        box-shadow: 6px 0 6px -4px rgba(0, 0, 0, 0.2);
+      }
+
+      .one-line {
+        width: 140px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    td,
+    th {
+      white-space: pre;
+    }
+
+    .cl-table-empty {
+      padding: 0 !important;
+    }
+
+    .ant-table-thead > tr.ant-table-row-hover > td,
+    .ant-table-tbody > tr.ant-table-row-hover > td,
+    .ant-table-thead > tr:hover > td,
+    .ant-table-tbody > tr:hover > td {
+      background: transparent;
+    }
+
+    .anticon-check-circle {
+      visibility: hidden;
+      width: 0;
+      color: @primary-color;
+      right: -2px;
+      position: absolute;
+    }
+
+    tbody .cl-merge-table-cell {
+      position: relative;
+      padding: 0;
+
+      .ant-avatar {
+        margin: 5px 0;
+      }
+
+      &-target {
+        display: flex;
+        align-items: center;
+        padding: 0px 16px 0 8px;
+        line-height: 38px;
+
+        &:after {
+          content: '';
+          position: absolute;
+          top: 1px;
+          bottom: 1px;
+          left: 1px;
+          right: 1px;
+          color: transparent;
+        }
+
+        &:not(.cl-merge-table-cell-readOnly):hover {
+          color: lighten(@primary-color, 10%);
+          // box-shadow: 0px 0px 4px #ccc;
+          // this will be shorter then the parent border
+          cursor: pointer;
+
+          &:after {
+            outline: 1px solid lighten(@primary-color, 10%);
+          }
+        }
+      }
+
+      &-readOnly {
+        opacity: 0.5;
+      }
+
+      &-checked .anticon-check-circle {
+        visibility: visible;
+        position: relative;
+      }
+
+      &:nth-child(2) {
+        .cl-merge-table-cell-checked .anticon-check-circle {
+          position: absolute;
+          left: 17px;
+          top: 2px;
+          bottom: 0;
+          margin: auto;
+          height: 40px;
+        }
+      }
+
+      .wechat-icon {
+        margin-right: 0;
+        .reserve-customer {
+          box-shadow: -1px 0px 10px 2px #f8ac59;
+        }
+      }
+    }
+
+    .widthMax10em {
+      max-width: 10em;
+    }
+  }
+
+  &-dialog {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+
+    .ant-btn + .ant-btn {
+      margin-left: 20px;
+    }
+
+    .ant-row {
+      margin-top: 20px;
+    }
+  }
+}
+
+.font-normal {
+  font-weight: normal;
+}
+
+.list-item {
+  display: block;
+
+  &:before {
+    content: '';
+    width: 0;
+    height: 0;
+    border: 2px solid;
+    border-radius: 50%;
+    font-size: 0;
+    vertical-align: middle;
+    margin-right: 5px;
+  }
+}
+
+.title-bar-leaf {
+  .ant-spin-nested-loading {
+    display: inline-block;
+  }
+}
+
+.ant-tooltip-inner {
+  max-width: 300px;
+}
+
+.merge-rule-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  opacity: 0;
+  transition: 0.3s linear;
+}
+
+.rule-list-item {
+  width: 100%;
+  margin-top: 20px;
+  cursor: pointer;
+  box-shadow: none;
+
+  &-index {
+    color: #87c5d9;
+    font-size: 22px;
+    padding-right: 20px;
+  }
+
+  &-tag {
+    color: #778f9b;
+    padding: 5px;
+    background-color: #eaedef;
+    border: none;
+  }
+
+  &:hover {
+    border-color: @input-focus-color;
+    box-shadow: 0 0 5px rgba(77, 145, 247, 0.5);
+
+    .merge-rule-icon {
+      opacity: 1;
+    }
+  }
+}

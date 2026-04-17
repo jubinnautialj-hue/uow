@@ -1,0 +1,62 @@
+
+@import "~@convertlab/c-design/src/color.less";
+
+body{
+    background: #e6f2fd;
+    #kf5-support-btn{
+        display: none;
+    }
+    .plugin_action{
+        height: 300px;
+        overflow-y: auto;
+        .ant-row-flex{
+            margin-bottom: 8px;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            .ant-col-6,.ant-col-17{
+                margin-left: 0 !important;
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+            }
+        }
+        .ssc-select {
+            width: 100%;
+        }
+        .keyvalue {
+            width: 100%;
+            .ant-col-5 {
+                width: 30%;
+                .ant-select {
+                    width: 100%;
+                }
+            }
+            .ant-col-push-1 {
+                width: 20%;
+            }
+        }
+    }
+}
+.plugin_action .ant-row {
+    margin-bottom: 10px;
+}
+.ant-modal {
+    transform: translateY(-100px);
+}
+
+.ant-modal-body {
+    max-height: 100%;
+}
+
+.ssc-select-item .ant-col-6 {
+    &::before {
+        display: inline-flex;
+        color: #f16b6f;
+        margin-right: 5px;
+        font-size: 12px;
+        font-family: SimSun, sans-serif;
+        line-height: 1;
+        content: '*';
+        align-items: center;
+    }
+}

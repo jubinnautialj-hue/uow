@@ -1,0 +1,50 @@
+@import '~@convertlab/c-design/src/color.less';
+@import '~@convertlab/c-design/src/size.less';
+
+.key-labels {
+  margin-bottom: @cl-margin-base;
+  .ant-card {
+    width: 100%;
+    height: 100%;
+    // .ant-card-body > {
+    //   .anticon-cl_kehujieduan {
+    //     color: @error-color;
+    //     background-color: tint(@error-color, 90%);
+    //   }
+    //   .anticon-cl_jiangbei {
+    //     color: @safe-color;
+    //     background-color: tint(@safe-color, 90%);
+    //   }
+    // }
+
+    .editable {
+      visibility: hidden;
+      position: absolute;
+      right: 0;
+      top: 0;
+    }
+
+    &:hover .editable {
+      visibility: visible;
+    }
+  }
+
+  .ant-divider-vertical {
+    height: 100%;
+  }
+
+  .ant-statistic {
+    min-width: 100px;
+    text-align: center;
+  }
+
+  .customer-statistic-stage {
+    .ant-card-body {
+      height: 100%;
+
+      .statistic-card {
+        height: 100%;
+      }
+    }
+  }
+}

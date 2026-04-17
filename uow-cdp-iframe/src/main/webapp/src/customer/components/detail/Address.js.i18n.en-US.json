@@ -1,0 +1,4 @@
+{
+  "获取收获地址失败": "Failed to get shipping address",
+  "DMHub不会自动整理订单中的收货地址，客户的收货地址信息需要对接获取": "DMHub does not automatically sort the shipping addresses in orders, and customers' shipping address information needs to be obtained by connection."
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "name": "send_customer_topics",
+    "consumerServices": [
+      "uow-modal"
+    ],
+    "partitions": 10
+  },
+  {
+    "name": "uow_modal_flow_send",
+    "consumerServices": [
+      "uow-modal"
+    ],
+    "partitions": 10
+  }
+]

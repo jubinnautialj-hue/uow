@@ -1,0 +1,56 @@
+.cl-customer-list-table {
+  .cl-description {
+    &:before {
+      content: '-';
+      margin: 0 10px;
+    }
+  }
+
+  .cl-panel-head-title {
+    margin-bottom: 0;
+  }
+
+  .cl-panel-head {
+    font-size: 14px;
+  }
+
+  .ant-table-title {
+    padding: 0;
+    margin: 0;
+  }
+
+  .ant-table-tbody > tr > td,
+  .ant-table-thead > tr > th {
+    &:first-child {
+      padding-left: 20px;
+    }
+  }
+
+  .ant-table-pagination {
+    margin-right: 15px;
+  }
+
+  // hide first page
+  .ant-pagination-jump-next,
+  .ant-pagination-jump-prev {
+    display: none;
+  }
+
+  .ant-pagination-item-1:not(:nth-last-child(6)) {
+    // hide first page
+    display: none;
+  }
+
+  .show-first-page .ant-pagination-item-1 {
+    display: inline-block;
+  }
+
+  .ant-pagination-jump-next + li {
+    // hide last page
+    display: none;
+  }
+}
+
+.maxwidth20em {
+  max-width: 20em;
+}

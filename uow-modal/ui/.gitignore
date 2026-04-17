@@ -1,0 +1,18 @@
+# Mac OS
+.DS_Store
+
+# NPM
+/node_modules
+npm-*
+package-lock.json
+
+# IDE
+.idea/
+.vscode/
+
+# output
+dist
+
+# babel-plugin-i18n
+i18n.log
+i18n.log.json

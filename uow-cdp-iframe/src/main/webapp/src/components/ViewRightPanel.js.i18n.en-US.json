@@ -1,0 +1,8 @@
+{
+  "条件组之间只支持[且]操作!": "Only [and] operator is supported among condition groups!",
+  "{}服务已启动，请稍候查看结果。": "{} service has been started. Please view the result after a while.",
+  "* 您可以使用以下条件对该群组进行进一步筛选。": "* You can further filter this group using following criteria.",
+  "更多筛选条件": "More criteria",
+  "移出群组": "Move out of group",
+  "复制到群组": "Copy to group"
+}

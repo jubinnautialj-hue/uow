@@ -1,0 +1,16 @@
+[
+  {
+    "name": "UOW-SMS-BATCH-EXCHANGE",
+    "consumerServices": [
+      "uow-sms"
+    ],
+    "partitions": 4
+  },
+  {
+    "name": "UOW-REPORT-EXCHANGE",
+    "consumerServices": [
+      "uow-sms"
+    ],
+    "partitions": 4
+  }
+]

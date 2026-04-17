@@ -1,0 +1,18 @@
+{
+  "导出发送明细": "Export send detail",
+  "正在生成文件...": "Generating file...",
+  "生成文件失败，点击重新生成": "File generation failed. Click to generate again",
+  "邮件打开量和点击": "Mail open and click stats",
+  "查看发送详情": "Send details",
+  "主题：{}": "Subject: {}",
+  "发件人：{}": "Sender: {}",
+  "批次号：{}": "BatchId: {}",
+  "发送至群组：{}": "Send to group：{}",
+  "发送时间：{}": "Send time: {}",
+  "打开人数": "Number of openers",
+  "点击人数": "Number of clickers",
+  "退订人数": "Number of unsubscribes",
+  "举报人数": "Number of reporters",
+  "人次": "Times",
+  "人数": "People"
+}

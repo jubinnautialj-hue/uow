@@ -1,0 +1,124 @@
+@import "~@convertlab/c-design/src/color.less";
+@import "~@convertlab/c-design/src/size.less";
+
+.model-form > .ant-row:not(.resource-list) {
+	display: flex;
+	align-items: center;
+}
+
+//override
+.ant-form-horizontal .ant-row .ant-col .ant-form-item {
+	margin-bottom: 0;
+}
+
+.resource-list {
+	:not(:first-child) > .resource-card {
+		margin-top: @cl-margin-base;
+	}
+	.resource-card .ant-card-body {
+		display: flex;
+		align-items: center;
+		> * {
+			margin-left: @cl-margin-base / 2;
+			margin-right: @cl-margin-base / 2;
+		}
+		> [name=index] {
+			font-size: 24px;
+			color: @heading-color;
+		}
+		> [name=picture] {
+			width: 60px;
+			height: 60px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			> img {
+			   max-width: 60px;
+			   max-height: 60px;
+			}
+		}
+		> [name=body] {
+			flex-grow: 1;
+		}
+		> [name=body] [name=title] {
+			font-weight: bold;
+		}
+		> [name=body] [name=list] {
+			max-width: calc(~"100% - 180px");	// 180px留给右边操作区
+		}
+		> [name=body] [name=list] {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			.ant-tag {
+				margin-top: 6px;
+				margin-bottom: 6px;
+			}
+		}
+		.resource-status-online {
+			color: @success-color;
+		}
+		.resource-status-offline {
+			color: @disabled-color;
+		}
+		position: relative;
+		> [name=action] {
+			position: absolute;
+			right: @cl-margin-base;
+		}
+		> [name=action] {
+			display: none;
+		}
+		&:hover > [name=action] {
+			display: initial;
+		}
+	}
+	.sortable-handle {
+		cursor: move;
+		font-size: 18px;
+		color: @input-normal-color;
+	}
+}
+
+.resource-modal {
+	width: 720px !important;	// 因为自定义属性可能较长，只能通过增加宽度缓解一下。
+	.ant-upload img {
+		max-height: 120px;
+		display: block;
+		& + .ant-btn {
+			margin-top: 10px;
+		}
+	}
+	.ant-form-explain {
+		color: #ff4d4f;
+	}
+}
+
+.someCustomClass {
+	background-color: transparent !important;
+	width: auto !important;
+	height: auto !important;
+	border-radius: 0 !important;
+  
+	&:hover {
+	  background-color: transparent  !important;
+	}
+  }
+
+  .resource-scroll-button {
+	font-size: 18px;
+	position: fixed;
+	bottom: 30px;
+	right: 30px;
+	width: 40px;
+    height: 40px;
+    overflow: hidden;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+    color: #fff;
+    text-align: center;
+    background-color: rgba(0,0,0,.45);
+    border-radius: 20px;
+    transition: all .3s cubic-bezier(.645,.045,.355,1)
+  }

@@ -1,0 +1,31 @@
+.meta-item {
+  &.prop {
+    height: 50px;
+    line-height: 50px;
+    border-bottom: 1px solid #e5e5e5;
+  }
+  .left-item {
+    padding-left: 0px;
+    padding-right: 0px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  .right-item {
+    color: #444444;
+    font-size: 12px;
+    text-align: right;
+    & > .ant-row {
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      display: block;
+    }
+  }
+}
+.customer-message-value{
+  max-width: 175px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}

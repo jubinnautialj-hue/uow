@@ -1,0 +1,67 @@
+@import '~@convertlab/c-design/src/color.less';
+
+@disabled-color: #bdbdbd;
+.drag-sorting-table {
+  .element-color(@color) {
+    border-left: 3px solid @color;
+    padding-left: 5px;
+    margin: -7px;
+
+    .element-type-icon {
+      color: @color;
+      margin-right: 5px;
+    }
+  }
+
+  .warning-element {
+    .element-color(@warning-color);
+  }
+
+  .danger-element {
+    .element-color(@error-color);
+  }
+
+  .info-element {
+    .element-color(@info-color);
+  }
+
+  .success-element {
+    .element-color(@success-color);
+  }
+
+  .disabled-element {
+    color: @disabled-color;
+    .element-type-icon {
+      color: @disabled-color;
+    }
+  }
+
+  .title(@color) {
+    font-size: 13px;
+    padding: 5px 7px;
+    margin: -7px;
+    color: #fff;
+    background-color: @color;
+    border-color: @color;
+
+    .anticon {
+      margin-right: 5px;
+    }
+  }
+
+  .primary-title {
+    .title(@heading-color);
+  }
+
+  .info-title {
+    .title(@disabled-color);
+  }
+
+  tr.drop-over-downward td {
+    border-bottom: 2px dashed @primary-color;
+  }
+
+  tr.drop-over-upward td {
+    border-top: 2px dashed @primary-color;
+  }
+}

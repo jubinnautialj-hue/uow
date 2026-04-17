@@ -1,0 +1,13 @@
+GET http://localhost:18023/ping
+Accept: application/json
+
+###
+
+GET http://localhost:18023/actuator
+Accept: application/json
+
+###
+
+GET http://localhost:18023/actuator/prometheus
+
+###

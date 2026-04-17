@@ -1,0 +1,296 @@
+---
+grails:
+  profile: web
+  codegen:
+    defaultPackage: m2coupon
+  gorm:
+    failOnError: true
+    multiTenancy:
+      mode: DISCRIMINATOR
+      tenantResolverClass: com.convertlab.multitenancy.resolver.ThreadLocalTenantResolver
+  mime:
+    disable:
+      accept:
+        header:
+          userAgents:
+            - Gecko
+            - WebKit
+            - Presto
+            - Trident
+    types:
+      all: '*/*'
+      atom: application/atom+xml
+      css: text/css
+      csv: text/csv
+      form: application/x-www-form-urlencoded
+      html:
+        - text/html
+        - application/xhtml+xml
+      js: text/javascript
+      json:
+        - application/json
+        - text/json
+      multipartForm: multipart/form-data
+      rss: application/rss+xml
+      text: text/plain
+      hal:
+        - application/hal+json
+        - application/hal+xml
+      xml:
+        - text/xml
+        - application/xml
+  urlmapping:
+    cache:
+      maxsize: 1000
+  controllers:
+    defaultScope: singleton
+  converters:
+    encoding: UTF-8
+  plugin:
+    databasemigration:
+      updateOnStart: true
+      updateOnStartFileName: changelog.groovy
+  hibernate:
+    cache:
+      queries: false
+  resources:
+    pattern: '/**'
+
+info:
+  app:
+    name: '@info.app.name@'
+    version: '@info.app.version@'
+    grailsVersion: '@info.app.grailsVersion@'
+spring:
+  main:
+    banner-mode: "off"
+  groovy:
+    template:
+      check-template-location: false
+
+# Spring Actuator Endpoints are Disabled by Default
+endpoints:
+  enabled: false
+  jmx:
+    enabled: true
+
+server:
+  port: 18023
+
+---
+endpoints:
+  jmx:
+    unique-names: true
+
+---
+kafka:
+  massSendBatch:
+    topic: "uow_m2_coupon_mass_send_batch"
+    groupId: "uow_m2_coupon_mass_send_batch_group"
+    numConsumers: 10
+  flowSendBatch:
+    topic: "uow_m2_coupon_flow_send_batch"
+    groupId: "uow_m2_coupon_flow_send_batch_group"
+    numConsumers: 10
+  flowSendRealtime:
+    topic: "uow_m2_coupon_flow_send_realtime"
+    groupId: "uow_m2_coupon_flow_send_realtime_group"
+    numConsumers: 10
+  massSendReport:
+    topic: "uow_m2_coupon_mass_send_report"
+    groupId: "uow_m2_coupon_mass_send_report_group"
+    numConsumers: 1
+
+---
+service:
+  unit:
+    enable: ${service_unit_enable:true}
+redis:
+  host: 127.0.0.1
+  password:
+  port: 6379
+  poolConfig:
+    maxIdle: 10
+
+---
+hibernate:
+  cache:
+    queries: false
+    use_second_level_cache: false
+    use_query_cache: false
+
+dataSource:
+  driverClassName: com.mysql.jdbc.Driver
+  pooled: true
+  jmxExport: true
+  dbCreate: none
+  url: jdbc:mysql://localhost:3306/extapppush?useUnicode=yes&characterEncoding=UTF-8&useLegacyDatetimeCode=false&serverTimezone=UTC&zeroDateTimeBehavior=convertToNull
+  logSql: false
+  formatSql: false
+  properties:
+    jmxEnabled: true
+    initialSize: 5
+    maxActive: 25
+    minIdle: 5
+    maxIdle: 25
+    maxWait: 10000
+    maxAge: 600000
+    timeBetweenEvictionRunsMillis: 5000
+    minEvictableIdleTimeMillis: 60000
+    validationQuery: SELECT 1
+    validationQueryTimeout: 3
+    validationInterval: 15000
+    testOnBorrow: true
+    testWhileIdle: true
+    testOnReturn: false
+    jdbcInterceptors: ConnectionState
+    defaultTransactionIsolation: 2 # TRANSACTION_READ_COMMITTED
+    initSQL: "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;"
+
+apiServer:
+  serverUrl: ${api_public_url:https://uow-api.lingyue-digital.com}
+app:
+  serverUrl: ${app_public_url:https://uow-app.lingyue-digital.com}
+apiV2Server:
+  serverUrl: http://apiv2:18015
+
+oauth:
+  clientId: ${oauth_client_id:}
+  clientSecret: ${oauth_client_secret:}
+
+jiguang:
+  push: https://api.jpush.cn/v3/push
+kafkaServer:
+  bootstrap:
+    servers: ${kafkaServer_bootstrap_servers:localhost:9092}
+  coupon:
+    topic: "UOW_MEMBERSHIP_VOUCHER_PUSH"
+    groupId: "uow-membership-voucher-push"
+    numConsumers: 10
+  m2coupon:
+    topic: "UOW-M2COUPON"
+    groupId: "uow-m2coupon-groupId"
+    numConsumers: 10
+
+---
+environments:
+    development:
+        convertlab:
+            serviceUrl: https://uow-dev-api.lingyue-digital.com
+        rabbitServer:
+            host: localhost
+        m2KafkaServer:
+            bootstrap:
+                readServers: 123.57.255.172:9093,101.200.177.209:9093,101.200.177.104:9093
+                writeServers: 123.57.255.172:9093,101.200.177.209:9093,101.200.177.104:9093
+                truststoreJks: "E:\\config\\kafka.client.truststore.jks"
+            m2CouponProducer:
+                topic: "CDPINT_MEMBERSHIP_VOUCHER_PUSH"
+                groupId: "cdpint-membership-voucher-push"
+                numConsumers: 1
+            m2CouponConsumer:
+                topic: "CDPINT_MEMBERSHIP_VOUCHER_RESULT"
+                groupId: "cdpint-membership-voucher-result"
+            m2CouponNoticeConsumer:
+                topic: "CDPINT_MEMBERSHIP_NOTICE_RESULT"
+                groupId: "cdpint_membership_notice_result_group"
+        m2:
+            url: "https://m-gateway-stg.bmw-emall.cn"
+    test:
+        convertlab:
+            serviceUrl: https://uow-dev-api.lingyue-digital.com
+        rabbitServer:
+            host: 172.20.0.135
+        m2KafkaServer:
+            bootstrap:
+                readServers: 10.85.24.113:9092,10.85.24.115:9092,10.85.24.114:9092
+                writeServers: 10.85.24.113:9092,10.85.24.115:9092,10.85.24.114:9092
+                truststoreJks: "/opt/spark_csv/kafka.client.truststore.jks"
+            m2CouponProducer:
+                topic: "CDPINT_MEMBERSHIP_VOUCHER_PUSH"
+                groupId: "cdpint-membership-voucher-push"
+            m2CouponConsumer:
+                topic: "CDPINT_MEMBERSHIP_VOUCHER_RESULT"
+                groupId: "cdpint-membership-voucher-result"
+            m2CouponNoticeConsumer:
+                topic: "CDPINT_MEMBERSHIP_NOTICE_RESULT"
+                groupId: "cdpint_membership_notice_result_group"
+            cdpCouponConsumer:
+                topic: "CDPDEV-M2COUPON"
+                groupId: "cdpdev-m2coupon"
+        m2:
+            url: "https://m-gateway-int.bmw-emall.cn"
+    int:
+        convertlab:
+            serviceUrl: https://uowint-api.lingyue-digital.com
+        rabbitServer:
+            host: 172.20.0.135
+        m2KafkaServer:
+            bootstrap:
+                readServers: 10.85.24.113:9092,10.85.24.115:9092,10.85.24.114:9092
+                writeServers: 10.85.24.113:9092,10.85.24.115:9092,10.85.24.114:9092
+                truststoreJks: "/opt/spark_csv/kafka.client.truststore.jks"
+            m2CouponProducer:
+                topic: "CDPINT_MEMBERSHIP_VOUCHER_PUSH"
+                groupId: "cdpint-membership-voucher-push"
+            m2CouponConsumer:
+                topic: "CDPINT_MEMBERSHIP_VOUCHER_RESULT"
+                groupId: "cdpint-membership-voucher-result"
+            m2CouponNoticeConsumer:
+                topic: "CDPINT_MEMBERSHIP_NOTICE_RESULT"
+                groupId: "cdpint_membership_notice_result_group"
+            cdpCouponConsumer:
+                topic: "CDPTEST-M2COUPON"
+                groupId: "cdptest-m2coupon"
+        m2:
+            url: "https://m-gateway-int.bmw-emall.cn"
+    stg:
+        convertlab:
+            serviceUrl:  https://uowstg-api.lingyue-digital.com
+        rabbitServer:
+            host: 172.20.0.135
+        m2KafkaServer:
+            bootstrap:
+                readServers: 10.85.47.59:9092,10.85.47.60:9092,10.85.47.58:9092
+                writeServers: 10.85.47.59:9092,10.85.47.60:9092,10.85.47.58:9092
+                truststoreJks: "/opt/spark_csv/kafka.client.truststore.jks"
+            m2CouponProducer:
+                topic: "CDPSTG_MEMBERSHIP_VOUCHER_PUSH"
+                groupId: "cdpstg_membership_voucher_push"
+            m2CouponConsumer:
+                topic: "CDPSTG_MEMBERSHIP_VOUCHER_RESULT"
+                groupId: "cdpstg_membership_voucher_result"
+            m2CouponNoticeConsumer:
+                topic: "CDPSTG_MEMBERSHIP_NOTICE_RESULT"
+                groupId: "cdpstg_membership_notice_result_group"
+            cdpCouponConsumer:
+                topic: "CDPTEST-M2COUPON"
+                groupId: "cdptest-m2coupon"
+        m2:
+            url: "https://m-gateway-stg.bmw-emall.cn"
+    production:
+        convertlab:
+            serviceUrl: https://uow-api.lingyue-digital.com
+        rabbitServer:
+            host: 10.0.31.85
+        m2KafkaServer:
+            bootstrap:
+                readServers: 10.85.25.122:9092,10.85.25.123:9092,10.85.25.124:9092
+                writeServers: 10.85.25.122:9092,10.85.25.123:9092,10.85.25.124:9092
+                truststoreJks: "/opt/spark_csv/private/ssl/kafka.client.truststore.jks"
+            m2CouponProducer:
+                topic: "CDP_MEMBERSHIP_VOUCHER_PUSH"
+                groupId: "cdp-membership-voucher-push"
+                numConsumers: 1
+            m2CouponConsumer:
+                topic: "CDP_MEMBERSHIP_VOUCHER_RESULT"
+                groupId: "cdp-membership-voucher-result"
+                numConsumers: 1
+            m2CouponNoticeConsumer:
+                topic: "CDP_MEMBERSHIP_NOTICE_RESULT"
+                groupId: "cdp_membership_notice_result_group"
+            cdpCouponConsumer:
+                topic: "CDPPROD-M2COUPON"
+                groupId: "cdpprod-m2coupon"
+        m2:
+            url: "https://m-gateway.bmw-emall.cn"

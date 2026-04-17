@@ -1,0 +1,20 @@
+{
+  "属性名称 不能为空": "Property name cannot be empty",
+  "属性ID 仅支持英文字母、数字和下划线，且必须以英文字母开头": "Property ID can only contain English letters, numbers and underscore, and must start with an English letter",
+  "自定义字段已经全部用完": "Custom fields has run out",
+  "请输入属性名称": "Please input property name",
+  "编辑客户属性": "Edit customer property",
+  "新建客户属性": "Create customer property",
+  "属性类型": "Property type",
+  "数值": "Number",
+  "是/否": "Yes/No",
+  "还可以创建{}个字段": "You can still create {} field(s)",
+  "时间类型": "Time type",
+  "日期和时间": "Date and time",
+  "如：1977-01-01": "like: 1977-01-01",
+  "如：1977-01-01 23:59:59": "Like: 1977-01-01 23:59:59",
+  "属性名称": "Property name",
+  "属性ID": "Property ID",
+  "仅支持英文、数字和下划线": "Requires letters, numbers and underscores",
+  "默认值": "Default value"
+}

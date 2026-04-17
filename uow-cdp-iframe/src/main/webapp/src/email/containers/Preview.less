@@ -1,0 +1,40 @@
+.preview-title-bar {
+  background: #fff;
+
+  &-left {
+    flex: 1;
+    padding: 0 20px;
+  }
+  &-right {
+    font-size: 20px;
+
+    .ant-radio-button-wrapper {
+      border: none !important;
+      font-size: 30px;
+      box-shadow: none !important;
+      &::before {
+        display: none;
+      }
+    }
+  }
+
+  &-left,
+  &-right {
+    align-items: center;
+    display: flex;
+  }
+
+  .ant-divider.full {
+    height: 100%;
+  }
+}
+.preview-mode-mobile,
+.preview-mode-desktop {
+  margin: auto;
+  height: 100%;
+}
+
+// .preview-mode-mobile {
+//   max-width: 375px;
+//   margin: auto;
+// }

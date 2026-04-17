@@ -1,0 +1,19 @@
+{
+	"{}-列表": "{}-list",
+	"确认要删除该{}吗?": "确认要删除该{}吗?",
+	"删除{}失败": "删除{}失败",
+	"成功删除{}": "成功删除{}",
+	"添加到静态群组": "Add to static group",
+	"保存为智能群组": "Save as smart group",
+	"带有查询参数时, 最多只能查看前10000条数据，请缩小查询范围！": "With query parameters, you can only view a maximum of top 10,000 records. Please narrow the scope of the query!",
+	"搜索名称,唯一识别码": "Search name, UUID",
+	"{}高级筛选": "{}Advanced filter",
+	"返回简单筛选": "Back to simple filter",
+	"设置出错": "Setting error",
+	"共{}个{}": "{0} {1}s in all",
+	"{}属性": "{} property",
+	"列名": "Column name",
+    "共{}个{}, 第{}-{}条数据": "Record {2}-{3} of all {0} record(s)",
+    "前往高级筛选": "Advanced filter",
+    "简单筛选": "Simple filter"
+}

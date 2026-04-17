@@ -1,0 +1,41 @@
+.layout {
+	.block {
+		height: 100%;
+		background: #fff;
+		border-radius: 4px;
+		box-shadow: 1px 1px 3px #ccc;
+
+		.title {
+			padding: 28px 0 16px;
+			border-radius: 4px 4px 0 0;
+			font-size: 24px;
+			color: #0b2c5e;
+			line-height: 33px;
+			font-weight: 500;
+			transition: background 0.3s ease-in;
+			text-shadow: 1px 1px 0 #fff;
+			cursor: move;
+			&:hover {
+				background: #d2dbe466;
+			}
+		}
+
+		.content {
+			padding: 0 20px;
+			height: calc(100% - 72px);
+		}
+	}
+
+	.react-draggable-dragging {
+		backdrop-filter: blur(10px);
+		background: #eeeeee33;
+
+		.block {
+			background: transparent;
+		}
+
+		.title {
+			background: #cccccc77;
+		}
+	}
+}

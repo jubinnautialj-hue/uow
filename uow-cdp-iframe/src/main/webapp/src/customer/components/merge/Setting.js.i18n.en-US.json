@@ -1,0 +1,16 @@
+{
+  "删除成功!": "Deleted successfully!",
+  "客户属性": "Customer properties",
+  "合并规则": "Merge rule",
+  "客户合并逻辑": "Customer merging logic",
+  "两个客户发生合并时，系统会自动对客户的相关信息进行处理。客户属性的合并逻辑如下，其他相关信息的合并逻辑{}{}系统中操作客户合并时，单个操作合并时可以指定保留的客户属性值。批量操作时，默认将最后更新时间较早的客户合并到最后更新时间较晚的客户": "When 2 customers are merged, system will process customer information automatically. Merge logic of customer properties are as follows. For merge logic of other information, please {0}{1}When merging customers, you can specify customer properties to preserve for single operation. In bulk operation, customers with earlier last update time will be merged to those with later last update time by default",
+  "参考文档": "Reference documentation",
+  "将{}合并到{}时，客户属性的合并逻辑：": "Customer property merge logic when merging {0} to {1}: ",
+  "客户A": "Customer A",
+  "客户B": "Customer B",
+  "合并后客户属性的值默认以客户B为准，仅当其属性值为空时，才取另外一个客户的属性值。部分属性有例外，如下表所示": "Customer property value will be based on customer B by default. The property value of the other customer will be taken only when this value is empty. There are exceptions for some properties which are shown in table below",
+  "收起{}": "Collapse{}",
+  "展开{}": "Expand{}",
+  "针对某些客户属性，你也可以单独指定规则：": "You can also specify the rule separately for some customer properties: ",
+  "添加属性并合并规则": "Add property merge rule"
+}

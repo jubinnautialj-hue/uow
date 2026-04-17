@@ -1,0 +1,7 @@
+{
+	"用户可以选择订单中任意字段(包含任意字段)创建偏好标签。": "User can select any field in order(including any field) to create preference tag.",
+  "注：一个字段仅可创建一种规则的标签。": "Note: tag of only one type of rule can be created for one field.",
+  "订单信息": "Order information",
+  "商品信息": "Product information",
+  "计算偏好的订单字段": "Order field to calculate preference"
+}

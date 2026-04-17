@@ -1,0 +1,28 @@
+[
+  {
+    "name": "bmwsms-batch-queue",
+    "consumerService": "bmw",
+    "durable": true,
+    "exclusive": false,
+    "autoDelete": false,
+    "bindings": [
+      {
+        "exchange": "bmwsms-batch-exchange",
+        "routingKey": "sms_batch_key"
+      }
+    ]
+  },
+  {
+    "name": "bmwsms-report-queue",
+    "consumerService": "bmw",
+    "durable": true,
+    "exclusive": false,
+    "autoDelete": false,
+    "bindings": [
+      {
+        "exchange": "bmwsms-report-exchange",
+        "routingKey": "sms_report_key"
+      }
+    ]
+  }
+]

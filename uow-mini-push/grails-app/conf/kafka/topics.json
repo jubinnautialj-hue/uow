@@ -1,0 +1,37 @@
+[
+  {
+    "name": "uow_mini_push_mass_send_batch",
+    "consumerServices": [
+      "uow_mini_push"
+    ],
+    "partitions": 20
+  },
+  {
+    "name": "uow_mini_push_flow_send_batch",
+    "consumerServices": [
+      "uow_mini_push"
+    ],
+    "partitions": 20
+  },
+  {
+    "name": "uow_mini_push_flow_send_realtime",
+    "consumerServices": [
+      "uow_mini_push"
+    ],
+    "partitions": 20
+  },
+  {
+    "name": "uow_mini_push_mass_send_report",
+    "consumerServices": [
+      "uow_mini_push"
+    ],
+    "partitions": 1
+  },
+  {
+    "name": "uow_mini_push_mass_send_single",
+    "consumerServices": [
+      "uow_mini_push"
+    ],
+    "partitions": 1
+  }
+]

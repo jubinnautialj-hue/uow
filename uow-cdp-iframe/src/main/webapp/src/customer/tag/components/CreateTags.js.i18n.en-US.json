@@ -1,0 +1,16 @@
+{
+  "请先输入标签名称！": "Please input tag name first!",
+  "标签名称存在特殊符号": "Tag name contains special characters",
+  "请先上传Excel文件！": "Please upload Excel file first!",
+  "成功创建 {} 个客户标签": "{} customer tag(s) created successfully",
+  "，标签：": ", tags: ",
+  "已经存在": "already exist",
+  "上传的文件不能大于5M": "Uploaded files cannot be larger than 5M",
+  "新建静态标签": "Create static tag",
+  "手工输入": "Manual input",
+  "Excel上传": "Excel upload",
+  "多个标签用换行分隔": "Multiple tags are separated by new lines",
+  "{}上传文件": "{}Upload file",
+  "下载文件模版": "Download file template",
+  "注：文件中不要有标题行，且标签名称不能包含特殊字符。": "Note: There should be no header lines in the file, and the tag name cannot contain special characters."
+}

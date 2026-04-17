@@ -1,0 +1,86 @@
+spring:
+  application:
+    name: uow-email-adapter
+
+  datasource:
+    url: ${dataSource_url:jdbc:mysql://localhost:3306/extapppush?useSSL=false&useUnicode=yes&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&serverTimezone=UTC}
+    username: ${dataSource_username:}
+    password: ${dataSource_password:}
+    hikari:
+      max-lifetime: 600000
+
+  redis:
+    host: ${redis_host:localhost}
+    port: ${redis_port:6379}
+    password: ${redis_password:''}
+    lettuce:
+      pool:
+        max-active: 100
+        max-idle: 20
+        max-wait: 30000
+        min-idle: 0
+
+  liquibase:
+    enabled: true
+    change-log: classpath:migrations/changelog.xml
+    database-change-log-table: uea_db_changelog
+    database-change-log-lock-table: uea_db_changelog_lock
+
+  kafka:
+    bootstrap-servers: ${kafkaServer_bootstrap_servers:localhost:9092}
+    consumer:
+      group-id: ${spring.application.name}
+
+  data:
+    redis:
+      repositories:
+        enabled: false
+
+  freemarker:
+    checkTemplateLocation: false
+
+server:
+  port: 18023
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: metrics,prometheus
+
+logging:
+  file:
+    name: log/${spring.application.name}.log
+
+kafka:
+  dmhubReceiveReport:
+    topic: "email-adaptor-receive-report"
+  batchSend:
+    topic: "uow_ea_batch_send"
+    partitions: 50
+    replicas: 1
+    groupId: "uow_ea_batch_send_group"
+    concurrency: 25
+    maxPollRecords: 1
+
+ea:
+  batchSize: 80
+
+mail:
+  notify:
+    host: 18803-aid-smtp.easeye.com.cn
+    port: 3027
+    username:
+    password:
+    properties:
+      "mail.smtp.auth": true
+      "mail.smtp.socketFactory.class": javax.net.ssl.SSLSocketFactory
+  market:
+    host: 18803-aid-smtp.easeye.com.cn
+    port: 3026
+    username:
+    password:
+    properties:
+      "mail.smtp.auth": true
+      "mail.smtp.socketFactory.class": javax.net.ssl.SSLSocketFactory
+

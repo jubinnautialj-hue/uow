@@ -1,0 +1,16 @@
+{
+  "请输入姓名": "Please input name",
+  "请输入邮箱地址": "Please input mail address",
+  "邮箱格式不合法": "Mail address is invalid",
+  "请输入手机号": "Please input phone number",
+  "手机号格式不合法": "Phone number format is invalid",
+  "未关注任何公众号": "Not following any official account",
+  "关注的公众号": "Following official account",
+  "解密失败": "Decryption failure",
+  "客户的姓名、头像以及联系方式": "Customer's name, avatar and contact info",
+  "切换至会员视图": "Switch to member view",
+  "暂无": "None",
+  "暂无邮件信息": "No mail info",
+  "已验证": "Verified",
+  "暂无电话信息": "No phone number"
+}

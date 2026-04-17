@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: kafka-producer
+  profiles:
+    active: default
+
+  kafka:
+    bootstrap-servers: localhost:9092

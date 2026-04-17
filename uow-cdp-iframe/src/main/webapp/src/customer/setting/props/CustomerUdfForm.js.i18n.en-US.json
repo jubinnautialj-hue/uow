@@ -1,0 +1,18 @@
+{
+  "请输入属性名称": "Please enter property name",
+  "{}客户属性": "{} customer property",
+  "属性类型": "Property type",
+  "还可以创建{}个该类属性": "You can still create {} property(s) of this type",
+  "数值": "Number",
+  "是/否": "Yes/No",
+  "时间类型": "Time type",
+  "日期和时间": "Date and time",
+  "如：1977-01-01": "e.g. 1977-01-01",
+  "如：1977-01-01 23:59:59": "e.g. 1977-01-01 23:59:59",
+  "属性名称": "Property name",
+  "默认值": "Default value",
+  "是否只读": "ReadOnly",
+  "设置只读后，不支持在DM Hub系统中直接修改": "If set read only, direct modification in DM Hub is not allowed",
+  "可修改": "editable",
+  "只读": "readOnly"
+}

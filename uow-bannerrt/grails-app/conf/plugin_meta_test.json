@@ -1,0 +1,32 @@
+{
+  "channel": {
+    "provider": "dashboard",
+    "providerLabel": "宝马中国官方商城(小程序)",
+    "appId": "g2AgWTGPyZsDv94Nm32bMVMK",
+    "masterSecret": "izrAnwNRgxarnWF8dM4vZBAi"
+  },
+  "broadcastSetting": {
+    "url": "http://uow-bannerrt:18023",
+    "authType": "none"
+  },
+  "clabapp": {
+    "url": "https://uow-dev-api.lingyue-digital.com",
+    "appId": "cl003a1729c268018",
+    "secret": "1939b4cc81f253d4def6cebbd43a5d146bdc97a4"
+  },
+  "bmwwechat": {
+    "authorizeUrl": "https://bmw-nacos-waf-int.wedochina.cn/api/osc/auth-service-int/authorize/login",
+    "sendMessageUrl": "https://bmw-nacos-waf-int.wedochina.cn/api/osc/wxmp-service-int/rest/api/msg/addMessage",
+    "appId": "uowint",
+    "secret": "Uw$int@20209"
+  },
+  "ui": [
+    {
+      "name": "path",
+      "label": "Path",
+      "type": "string",
+      "displayType": "input",
+      "value": "/pages/activity/activity"
+    }
+  ]
+}

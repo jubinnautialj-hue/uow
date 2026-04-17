@@ -1,0 +1,2557 @@
+[
+  {
+    "method": "get",
+    "url": "/customer/record",
+    "response": {
+      "ErrorCode": 0,
+      "Message": {
+        "id": 1,
+        "title": "打分规则",
+        "status": "1",
+        "createdByName": "Convertlab",
+        "dateCreated": "2017-12-24T12:00:00Z",
+        "props": {
+          "fator": 100,
+          "meta": [
+            {
+              "category": "customer",
+              "name": "name",
+              "label": "姓名",
+              "type": "Text",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": true,
+              "isDropdown": false,
+              "scoreDefinition": [
+                {
+                  "value": 10,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property": "name",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "contains",
+                              "value": "100"
+                            }
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 20,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property": "name",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "not_equal",
+                              "value": "888"
+                            }
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": -30,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property": "name",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "not_empty",
+                              "value": ""
+                            }
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "stage",
+              "label": "当前阶段",
+              "type": "CustomerStage",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": false,
+              "scoreDefinition": [
+                {
+                  "value": 10,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "none_of",
+                              "value": "Subscriber"
+                            },
+                            "property": "stage"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": -10,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "one_of",
+                              "value": "Prospect"
+                            },
+                            "property": "stage"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 60,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "empty",
+                              "value": ""
+                            },
+                            "property": "stage"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "gender",
+              "label": "性别",
+              "type": "Gender",
+              "innerType": "Byte",
+              "description": "已设置规则",
+              "isUsed": true,
+              "isDropdown": true,
+              "scoreDefinition": [
+                {
+                  "value": -2,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Byte",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "one_of",
+                              "value": "2"
+                            },
+                            "property": "gender"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 3,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Byte",
+                            "constraint": {},
+                            "parameter": {
+                              "dateFrom": "",
+                              "dateTo": "",
+                              "dateType": "",
+                              "operator": "not_empty",
+                              "value": ""
+                            },
+                            "property": "gender"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "birthday",
+              "label": "生日",
+              "type": "Date",
+              "innerType": "Date",
+              "description": "已设置规则",
+              "isUsed": true,
+              "isDropdown": true,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Date",
+                            "constraint": {},
+                            "parameter": {
+                              "dateFrom": "2017-11-08",
+                              "dateTo": "2017-11-10",
+                              "operator": "between"
+                            },
+                            "property": "birthday"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "month",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "greater_than_equal",
+                              "value": 4
+                            },
+                            "property": "birthday"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "mobile",
+              "label": "手机号码",
+              "type": "Phone",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": true,
+              "isDropdown": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "7777",
+                              "operator": "equal"
+                            },
+                            "property": "mobile"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "not_contain",
+                              "value": "4"
+                            },
+                            "property": "mobile"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "mobileVerified",
+              "label": "手机号码是否验证",
+              "type": "Boolean",
+              "innerType": "Boolean",
+              "description": "已设置规则",
+              "isUsed": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Boolean",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "equal_true"
+                            },
+                            "property": "mobileVerified"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Boolean",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "equal_false"
+                            },
+                            "property": "mobileVerified"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "telephone",
+              "description": "已设置规则",
+              "label": "座机",
+              "type": "Phone",
+              "innerType": "String",
+              "isUsed": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "7777",
+                              "operator": "equal"
+                            },
+                            "property": "telephone"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "empty",
+                              "value": ""
+                            },
+                            "property": "telephone"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "wechat",
+              "description": "已设置规则",
+              "label": "微信号",
+              "type": "Text",
+              "innerType": "String",
+              "isUsed": true,
+              "isDropdown": false,
+              "scoreDefinition": [
+                {
+                  "value": -7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "3",
+                              "operator": "not_contain"
+                            },
+                            "property": "wechat"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 15,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "equal",
+                              "value": "888888"
+                            },
+                            "property": "wechat"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "nickName",
+              "description": "已设置规则",
+              "label": "微信昵称",
+              "type": "Text",
+              "innerType": "String",
+              "isUsed": true,
+              "isDropdown": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "7777",
+                              "operator": "equal"
+                            },
+                            "property": "nickName"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 25,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "not_contain",
+                              "value": "4"
+                            },
+                            "property": "nickName"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "country",
+              "description": "已设置规则",
+              "label": "国家",
+              "type": "Country",
+              "innerType": "String",
+              "isUsed": true,
+              "isDropdown": true,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "阿根廷",
+                              "operator": "none_of"
+                            },
+                            "property": "country"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "not_empty",
+                              "value": ""
+                            },
+                            "property": "country"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "province",
+              "description": "已设置规则",
+              "label": "省份",
+              "type": "Province",
+              "innerType": "String",
+              "isUsed": true,
+              "isDropdown": true,
+              "scoreDefinition": [
+                {
+                  "value": 66,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "山西",
+                              "operator": "none_of"
+                            },
+                            "property": "province"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 88,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "not_empty",
+                              "value": ""
+                            },
+                            "property": "province"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "city",
+              "description": "已设置规则",
+              "label": "城市",
+              "type": "City",
+              "innerType": "String",
+              "isUsed": true,
+              "isDropdown": true,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "安庆",
+                              "operator": "one_of"
+                            },
+                            "property": "city"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "none_of",
+                              "value": "枣庄"
+                            },
+                            "property": "city"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "county",
+              "label": "区县",
+              "type": "County",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": true,
+              "isDropdown": true,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "长宁区",
+                              "operator": "one_of"
+                            },
+                            "property": "county"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "not_empty",
+                              "value": ""
+                            },
+                            "property": "county"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "email",
+              "label": "邮箱",
+              "type": "EMail",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": true,
+              "isDropdown": false,
+              "scoreDefinition": [
+                {
+                  "value": 18,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "",
+                              "operator": "not_empty"
+                            },
+                            "property": "email"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": -5,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "contains",
+                              "value": "kkk"
+                            },
+                            "property": "email"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "emailVerified",
+              "label": "邮箱是否验证",
+              "type": "Boolean",
+              "innerType": "Boolean",
+              "description": "已设置规则",
+              "isUsed": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Boolean",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "equal_true"
+                            },
+                            "property": "emailVerified"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Boolean",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "equal_false"
+                            },
+                            "property": "emailVerified"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "qq",
+              "label": "QQ",
+              "type": "Text",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": false,
+              "scoreDefinition": [
+                {
+                  "value": -20,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "7777",
+                              "operator": "equal"
+                            },
+                            "property": "qq"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 5,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "not_contain",
+                              "value": "4"
+                            },
+                            "property": "qq"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "homeAddress",
+              "label": "家庭地址",
+              "type": "Text",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": true,
+              "isDropdown": false,
+              "scoreDefinition": [
+                {
+                  "value": 9,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "gg",
+                              "operator": "equal"
+                            },
+                            "property": "homeAddress"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "not_contain",
+                              "value": "ff"
+                            },
+                            "property": "homeAddress"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "officeAddress",
+              "label": "公司地址",
+              "type": "Text",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "7777",
+                              "operator": "equal"
+                            },
+                            "property": "officeAddress"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "not_contain",
+                              "value": "4"
+                            },
+                            "property": "officeAddress"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "dateJoin",
+              "label": "创建时间",
+              "type": "DateTime",
+              "innerType": "DateTime",
+              "description": "已设置规则",
+              "isUsed": true,
+              "isDropdown": false,
+              "scoreDefinition": [
+                {
+                  "value": 2,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "DateTime",
+                            "constraint": {},
+                            "parameter": {
+                              "dateFrom": "",
+                              "dateTo": "",
+                              "dateType": "static",
+                              "value": "2017-11-08T16:00:00Z",
+                              "operator": "equal"
+                            },
+                            "property": "dateJoin"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 4,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "year",
+                            "constraint": {},
+                            "parameter": {
+                              "dateFrom": 2010,
+                              "dateTo": "2017",
+                              "operator": "between"
+                            },
+                            "property": "dateJoin"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": -12,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "month",
+                            "constraint": {},
+                            "parameter": {
+                              "value": 6,
+                              "operator": "less_than_equal"
+                            },
+                            "property": "dateJoin"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": -4,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "day",
+                            "constraint": {},
+                            "parameter": {
+                              "dateFrom": 7,
+                              "dateTo": 15,
+                              "operator": "between"
+                            },
+                            "property": "dateJoin"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "createFromName",
+              "label": "创建自",
+              "type": "Text",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": true,
+              "isDropdown": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "7777",
+                              "operator": "equal"
+                            },
+                            "property": "createFromName"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "not_contain",
+                              "value": "4"
+                            },
+                            "property": "createFromName"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "createMethod",
+              "label": "创建方式",
+              "type": "Text",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": true,
+              "isDropdown": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "SubmitForm",
+                              "operator": "one_of"
+                            },
+                            "property": "createMethod"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "none_of",
+                              "value": "ImportFromWechat"
+                            },
+                            "property": "createMethod"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "source",
+              "label": "初始来源",
+              "type": "CustomerSource",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": true,
+              "isDropdown": true,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {
+                              "source_group": "微信"
+                            },
+                            "parameter": {
+                              "value": "微信朋友圈",
+                              "operator": "one_of"
+                            },
+                            "property": "source"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {
+                              "source_group": "其他来源"
+                            },
+                            "parameter": {
+                              "operator": "none_of",
+                              "value": "知乎"
+                            },
+                            "property": "source"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "contentName",
+              "label": "初始来源内容",
+              "type": "Text",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": true,
+              "isDropdown": false,
+              "scoreDefinition": [
+                {
+                  "value": 3,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "7777",
+                              "operator": "equal"
+                            },
+                            "property": "contentName"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 4,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "not_contain",
+                              "value": "4"
+                            },
+                            "property": "contentName"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "company",
+              "label": "公司",
+              "type": "Text",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": true,
+              "isDropdown": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "888",
+                              "operator": "equal"
+                            },
+                            "property": "company"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "not_contain",
+                              "value": "6"
+                            },
+                            "property": "company"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "title",
+              "label": "职位",
+              "type": "Text",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": true,
+              "isDropdown": true,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "sdfsdf",
+                              "operator": "one_of"
+                            },
+                            "property": "title"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "one_of",
+                              "value": "22222"
+                            },
+                            "property": "title"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "industry",
+              "label": "公司行业",
+              "type": "Text",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": true,
+              "isDropdown": true,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "医药",
+                              "operator": "one_of"
+                            },
+                            "property": "industry"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "one_of",
+                              "value": "互联网"
+                            },
+                            "property": "industry"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "employeeNumber",
+              "label": "公司员工数",
+              "type": "Number",
+              "innerType": "Integer",
+              "description": "已设置规则",
+              "isUsed": true,
+              "isDropdown": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Integer",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "30000",
+                              "operator": "greater_than_equal"
+                            },
+                            "property": "employeeNumber"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Integer",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "not_empty",
+                              "value": ""
+                            },
+                            "property": "employeeNumber"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "annualRevenue",
+              "label": "公司年收入",
+              "type": "Money",
+              "innerType": "Decimal",
+              "description": "已设置规则",
+              "isUsed": true,
+              "isDropdown": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Decimal",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "",
+                              "operator": "empty"
+                            },
+                            "property": "annualRevenue"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Decimal",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "greater_than_equal",
+                              "value": "2000000"
+                            },
+                            "property": "annualRevenue"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "website",
+              "label": "公司网站",
+              "type": "Text",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "7777",
+                              "operator": "equal"
+                            },
+                            "property": "website"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "not_contain",
+                              "value": "4"
+                            },
+                            "property": "website"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "isEmployee",
+              "label": "是否本公司员工",
+              "type": "Boolean",
+              "innerType": "Boolean",
+              "description": "已设置规则",
+              "isUsed": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Boolean",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "equal_true"
+                            },
+                            "property": "isEmployee"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Boolean",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "equal_false"
+                            },
+                            "property": "isEmployee"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "isReferrer",
+              "label": "是否推广人",
+              "type": "Boolean",
+              "innerType": "Boolean",
+              "description": "已设置规则",
+              "isUsed": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Boolean",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "equal_true"
+                            },
+                            "property": "isReferrer"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Boolean",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "equal_false"
+                            },
+                            "property": "isReferrer"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "id",
+              "label": "客户ID",
+              "type": "Number",
+              "innerType": "Integer",
+              "description": "已设置规则",
+              "isUsed": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Integer",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "333",
+                              "operator": "greater_than_equal"
+                            },
+                            "property": "id"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Integer",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "empty",
+                              "value": ""
+                            },
+                            "property": "id"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "remark",
+              "label": "备注",
+              "type": "LongText",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "7777",
+                              "operator": "equal"
+                            },
+                            "property": "remark"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "not_contain",
+                              "value": "4"
+                            },
+                            "property": "remark"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+
+            {
+              "name": "ownerId",
+              "label": "客户负责人",
+              "type": "Number",
+              "innerType": "Integer",
+              "description": "已设置规则",
+              "isUsed": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Integer",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "295",
+                              "operator": "none_of"
+                            },
+                            "property": "ownerId"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "Integer",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "one_of",
+                              "value": "261"
+                            },
+                            "property": "ownerId"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "referrer",
+              "label": "推广人",
+              "type": "Text",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "1",
+                              "operator": "one_of"
+                            },
+                            "property": "referrer"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "one_of",
+                              "value": "5"
+                            },
+                            "property": "referrer"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "campaignId",
+              "label": "营销活动",
+              "type": "Text",
+              "innerType": "String",
+              "description": "已设置规则",
+              "isUsed": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "ggg",
+                              "operator": "one_of"
+                            },
+                            "property": "campaignId"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "none_of",
+                              "value": "21324234"
+                            },
+                            "property": "campaignId"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            },
+            {
+              "name": "lastUpdated",
+              "label": "最后更新时间",
+              "type": "DateTime",
+              "innerType": "DateTime",
+              "description": "已设置规则",
+              "isUsed": false,
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "DateTime",
+                            "constraint": {},
+                            "parameter": {
+                              "dateFrom": "0-month",
+                              "dateTo": "any",
+                              "dateType": "dynamic",
+                              "value": "",
+                              "operator": "less_than_equal"
+                            },
+                            "property": "lastUpdated"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "year",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "less_than_equal",
+                              "value": 2014
+                            },
+                            "property": "lastUpdated"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "month",
+                            "constraint": {},
+                            "parameter": {
+                              "dateFrom": 3,
+                              "dateTo": 7,
+                              "value": "",
+                              "operator": "between"
+                            },
+                            "property": "lastUpdated"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "day",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "greater_than_equal",
+                              "value": 15
+                            },
+                            "property": "lastUpdated"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "isPreDefined": true
+            }
+          ]
+        },
+        "events": {
+          "fator": 100,
+          "meta": [
+            {
+              "label": "关注公众号",
+              "name": "subscribe",
+              "description": "已设置规则",
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "7777",
+                              "operator": "equal"
+                            },
+                            "property": "mobile"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "not_contain",
+                              "value": "4"
+                            },
+                            "property": "mobile"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "order": 1
+            },
+            {
+              "label": "取消关注公众号",
+              "name": "unsubscribe",
+              "description": "已设置规则",
+              "scoreDefinition": [
+                {
+                  "value": 7,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "value": "7777",
+                              "operator": "equal"
+                            },
+                            "property": "mobile"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                },
+                {
+                  "value": 45,
+                  "definition": {
+                    "logicalOperator": "and",
+                    "subFilters": [
+                      {
+                        "conditions": [
+                          {
+                            "category": "customer",
+                            "property_type": "String",
+                            "constraint": {},
+                            "parameter": {
+                              "operator": "not_contain",
+                              "value": "4"
+                            },
+                            "property": "mobile"
+                          }
+                        ],
+                        "logicalOperator": "and"
+                      }
+                    ],
+                    "version": 2
+                  }
+                }
+              ],
+              "order": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "url": "/customer/recordList",
+    "response": {
+      "ErrorCode": 0,
+      "Message": [
+        {
+          "id": 1,
+          "title": "打分规则",
+          "status": "draft",
+          "createdByName": "Convertlab",
+          "dateCreated": "2017-12-25T12:30:10Z"
+        },
+        {
+          "id": 2,
+          "title": "打分规则",
+          "status": "pending",
+          "createdByName": "Convertlab",
+          "dateCreated": "2017-12-24T12:20:50Z"
+        },
+        {
+          "id": 3,
+          "title": "打分规则",
+          "status": "applying",
+          "createdByName": "Convertlab",
+          "dateCreated": "2017-12-23T18:21:30Z"
+        },
+        {
+          "id": 4,
+          "title": "打分规则",
+          "status": "failed",
+          "createdByName": "Convertlab",
+          "dateCreated": "2017-12-22T15:30:30Z"
+        },
+        {
+          "id": 5,
+          "title": "打分规则",
+          "status": "active",
+          "createdByName": "Convertlab",
+          "dateCreated": "2017-12-21T18:40:40Z"
+        },
+        {
+          "id": 6,
+          "title": "打分规则",
+          "status": "inactive",
+          "createdByName": "Convertlab",
+          "dateCreated": "2017-12-20T11:50:50Z"
+        },
+        {
+          "id": 7,
+          "title": "打分规则",
+          "status": "test-applying",
+          "createdByName": "Convertlab",
+          "dateCreated": "2017-12-19T12:20:10Z"
+        }
+      ]
+    }
+  }
+]

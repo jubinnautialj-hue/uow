@@ -1,0 +1,12 @@
+{
+  "请选择标签类型": "Please select tag type",
+  "请选择标签": "Please select tag",
+  "请选择公众号": "Please select official account",
+  "添加的标签可能需要一段处理时间才能最终在界面显示出来,请耐心等待...": "The added label may take a while to finally be seen. Please be patient...",
+  "删除标签可能需要一小段时间,请耐心等待...": "It may take a while to delete the label. Please be patient...",
+  "增减客户标签": "Add/remove customer tags",
+  "增减微信标签": "Add/remove WeChat tags",
+  "选择公众号": "Select official account",
+  "选择标签": "Select tags",
+  "管理微信标签": "Manage WeChat tags"
+}

@@ -1,0 +1,97 @@
+@import './new.less';
+
+html {
+  overflow: hidden;
+}
+
+.sending-email-dialog {
+  .ant-modal-body {
+    padding: 0px;
+  }
+}
+.antd-row-margin {
+  .ant-row,
+  .ant-row-flex {
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+}
+
+.title-row {
+  .block-container {
+    overflow-x: auto;
+    overflow-y: hidden;
+    display: flex;
+  }
+  .block {
+    padding: 0 20px;
+    align-items: center;
+    min-width: 265px;
+    .content {
+      flex: 1;
+      margin-left: 50px;
+      border-right: 1px solid #ccc;
+      padding-right: 50px;
+      height: 90px;
+      .number {
+        font-size: 22px;
+      }
+    }
+    &:first-child {
+      .anticon {
+        color: #989cff;
+      }
+    }
+    &:nth-child(2) {
+      .anticon {
+        color: #e09c4b;
+      }
+      .ant-progress-bg {
+        background-color: #e09c4b;
+      }
+    }
+    &:last-child {
+      .anticon {
+        color: #60c6cf;
+      }
+      .ant-progress-bg {
+        background-color: #60c6cf;
+      }
+      .content {
+        border: none;
+      }
+    }
+  }
+}
+
+.tip {
+  &:before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    background: #ccc;
+    border-radius: 10px;
+    position: absolute;
+    left: -10px;
+    top: 6px;
+  }
+  color: #ccc;
+  margin-left: 10px;
+}
+
+.ant-table-footer {
+  background: transparent;
+}
+
+.ant-tooltip-inner {
+  max-width: 400px;
+}
+
+.ant-alert.ant-alert-no-icon {
+  padding: 9px 16px;
+}
+
+.small {
+  color: #ccc;
+  font-size: 14px;
+}

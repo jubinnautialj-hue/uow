@@ -1,0 +1,141 @@
+@import '../common.less';
+
+.department-data {
+	.title {
+		margin-left: 20px;
+	}
+	&-content {
+		display: flex;
+		align-items: center;
+		flex-direction: column;
+		height: 640px;
+		border: 1px solid #d8e3eb;
+		margin: 0 20px 20px;
+		padding-top: 40px;
+		// override
+		.echarts-for-react {
+			padding-right: 20px;
+		}
+		.item {
+			margin-bottom: 8px;
+
+			.name {
+				color: #999;
+				font-size: 14px;
+				margin-bottom: 4px;
+			}
+
+			.kpis {
+				display: flex;
+
+				.kpi {
+					.num {
+						color: #213e6c;
+						font-size: 12px;
+						display: inline-block;
+						margin-right: 4px;
+					}
+
+					.icon {
+						color: #213e6c;
+						font-size: 10px;
+						display: inline-block;
+					}
+
+					&.left {
+						width: 40%;
+						border-right: 1px solid #ccc;
+					}
+
+					&.right {
+						width: 55%;
+						padding-left: 5%;
+						text-align: right;
+					}
+				}
+			}
+		}
+	}
+	// &-map {
+	// 	margin-top: 71px;
+	// 	width: 60%;
+	// 	height: 230px;
+	// }
+	&-description {
+		margin-top: 40px;
+		display: flex;
+		width: 268px;
+		height: 224px;
+		flex-direction: column;
+		&-content {
+			margin-bottom: 35px;
+			display: flex;
+			align-items: center;
+			flex: 0 0 50%;
+			&:nth-child(1) {
+				.department-data-description-rank {
+					background-color: #3c95ff;
+				}
+			}
+			&:nth-child(2) {
+				.department-data-description-rank {
+					background: rgba(60, 149, 255, 0.85);
+				}
+			}
+			&:nth-child(3) {
+				.department-data-description-rank {
+					background: rgba(60, 149, 255, 0.7);
+				}
+			}
+			&:nth-child(4) {
+				.department-data-description-rank {
+					background: rgba(60, 149, 255, 0.55);
+				}
+			}
+			&:nth-child(5) {
+				.department-data-description-rank {
+					background: rgba(60, 149, 255, 0.4);
+				}
+			}
+			
+		}
+		&-main {
+			display: flex;
+			flex-wrap: wrap;
+		}
+		&-title {
+			margin-bottom: 39px;
+			font-size: 14px;
+			color: #0b2c5e;
+			line-height: 20px;
+			opacity: 0.5;
+		}
+		&-rank {
+			margin-right: 4px;
+			width: 17px;
+			height: 17px;
+			border-radius: 50%;
+			color: #fff;
+			background: #3c95ff;
+			display: inline-flex;
+			justify-content: center;
+			align-items: center;
+		}
+		&-name {
+			font-size: 14px;
+			color: #262626;
+			line-height: 20px;
+			width: 96px;
+			.ellipsis()
+		}
+	}
+	&-map {
+		width: 100%;
+		height: 340px;
+	}
+}
+.department-data.block {
+	.title {
+		padding-top: 22px;
+	}
+}

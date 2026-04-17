@@ -1,0 +1,12 @@
+{
+	"品牌偏好": "Brand preference",
+	"品类偏好": "Category preference",
+	"自定义偏好标签": "Custom preference",
+	"内容偏好标签": "Content preference",
+	"活跃度模型标签": "Activity model tag",
+	"时间段模型标签": "Time period model tag",
+	"操作失败,请重新设置": "The operation failed, please reset",
+	"成功设置模型规则": "Successfully set model rules",
+	"最多支持50个模型标签": "Support up to 50 model tags",
+	"请完整设置选项": "Please set options completely"
+}

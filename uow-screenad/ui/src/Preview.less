@@ -1,0 +1,191 @@
+.modal-phone {
+	background: url("http://cdn.convertwork.cn/image/f92814f0146345c5bff27cc9d9d87b23") no-repeat center;
+	height: 685px;
+	width: 443px;
+	padding: 1px;
+	display: flex;
+	justify-content: center;
+	background-size: 450px 700px;
+	background-position-x: -9px;
+	.modal-img {
+		margin-top: 10px;
+		display: flex;
+		width: 100%;
+		height: 100%;
+		justify-content: center;
+		img {
+			width: 100%;
+		}
+	}
+	.modal-buttons {
+		display: flex;
+		// override
+		.ant-btn {
+			flex: 1;
+		}
+	}
+	.vertical-button {
+		flex-direction: column;
+		.ant-btn {
+			line-height: 32px;
+			margin-left: 0!important;
+			margin-top: 20px;
+		}
+	}
+	.modal-main {
+		margin-top: 20px;
+		&-title {
+			margin-bottom: 10px;
+			font-size: 14px;
+			display: flex;
+			justify-content: center;
+		}
+	}
+}
+  
+.screen {
+	width: 260px;
+	height: 429px;
+	margin-left: auto;
+	margin-right: auto;
+	margin-top: 116px;
+	display: flex;
+	flex-direction: column;
+
+	[name=status-bar] {
+		flex-shrink: 0;
+		height: 12.5px;
+	}
+
+	> [name=content] {
+		flex-grow: 1;
+		overflow-y: auto;
+
+		.sms-component {
+			white-space: pre-wrap;
+			width: 240px;
+			margin: 10px auto 10px auto;
+			background-color: #d8dcdd;
+			padding: 6px;
+			overflow: hidden;
+			border-radius: 10px;
+			word-break: break-all;
+			word-break: break-word;
+			font-size: 16px;
+			&[editing] {
+				border: solid 1px rgb(206,217,230);
+			}
+
+			[name=content][contenteditable=true] {
+				background-color: white;
+				margin: -6px;
+				padding: 6px;
+				&:focus { outline: none; }
+			}
+
+			[name=toolbar] {
+				margin: 6px -6px -6px -6px;
+				background-color: #f0f0f0;
+			}
+
+			[name=toolbar] {
+				display: flex;
+				align-items: center;
+				.ant-btn-link { padding: unset; }
+				[name=cancel] { margin-left: auto; }
+				[name=hr] {
+					width: 1px;
+					height: 1em;
+					background-color: lightgray;
+				}
+				> button {
+					margin: 4px 10px;
+					height: 20px;
+				}
+				> button { background-color: transparent; }
+			}
+		}
+
+		.sms-component [name=content]:not([contenteditable=true]):empty:not(:focus):before{
+			content: "请输入文字";
+			color: grey;
+			font-style: italic;
+		}
+
+		.sms-component, .picture-component {
+			position: relative;
+			&:not(:hover):not([deleting]) .ant-btn-group {
+				display: none;
+			}
+			&:not([name=subject]):not([name=td]):not([editing]):not([deleting]) {
+				cursor: move;
+			}
+		}
+
+		.picture-component {
+			width: 240px;
+			margin: 10px auto 10px auto;
+			> img {
+				display: block;
+				margin-left: auto;
+				margin-right: auto;
+				max-width: 100%;
+			}
+		}
+
+		> div > button:extend(.screen > [name=content] .sms-component) {
+			display: block;
+			border: solid 1px rgb(206,217,230);
+			color: darkgray;
+			background-color: transparent;
+			border-radius: 0;
+			position: relative;
+			.anticon-plus {
+				border: solid 1px;
+				border-radius: 50%;
+				margin-left: 4px;
+				margin-right: 4px;
+				vertical-align: text-bottom;
+			}
+
+			&:not(:hover) .ant-btn-group {
+				display: none;
+			}
+		}
+
+		.ant-btn-group {
+			position: absolute;
+			left: 50%;
+			top: 50%;
+			transform: translate(-50%, -50%);
+			background-color: #13120f;
+			white-space: nowrap;
+			border-radius: 5px;
+			border: 1px solid #000;
+			background: linear-gradient(to bottom, #242424, rgba(36, 36, 36, 0.75));
+			box-shadow: 0 0 3px #000;
+			button {
+				border: unset;
+				border-right: 1px solid #000;
+				border-left: 1px solid rgba(255, 255, 255, 0.1);
+			}
+		}
+	}
+
+	&[dragging]& > [name=content] > * {
+		pointer-events: none;
+	}
+
+	&[editing]& > [name=content] > div > :not([editing]) {
+		pointer-events: none;
+	}
+
+	&[deleting]& > [name=content] > div > :not([deleting]) {
+		pointer-events: none;
+	}
+}
+
+// unset border-radius in editor.css which meant to apply only to setting panel
+.ant-modal .ant-input {
+	border-radius: unset;
+}

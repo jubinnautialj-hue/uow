@@ -1,0 +1,529 @@
+[
+	{
+		"provinceName": "北京市",
+		"longitude": 116.371976,
+		"latitude": 39.922967,
+		"mapView": {
+			"x": 19.6,
+			"y": 0.2,
+			"z": -11.9,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				19.6,
+				0.2,
+				-11.9
+			]
+		}
+	},
+	{
+		"provinceName": "天津市",
+		"longitude": 117.203264,
+		"latitude": 39.089759,
+		"mapView": {
+			"x": 20.9,
+			"y": 0,
+			"z": -10,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				20.9,
+				0,
+				-10
+			]
+		}
+	},
+	{
+		"provinceName": "河北省",
+		"longitude": 114.549062,
+		"latitude": 38.04206,
+		"mapView": {
+			"x": 16.6,
+			"y": 0,
+			"z": -7.1,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				16.6,
+				0,
+				-7.1
+			]
+		}
+	},
+	{
+		"provinceName": "山西省",
+		"longitude": 112.571233,
+		"latitude": 37.864197,
+		"mapView": {
+			"x": 13.4,
+			"y": 0.3,
+			"z": -6,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				13.4,
+				0.3,
+				-6
+			]
+		}
+	},
+	{
+		"provinceName": "内蒙古自治区",
+		"longitude": 111.764036,
+		"latitude": 40.821632,
+		"mapView": {
+			"x": 12,
+			"y": 0,
+			"z": -14.6,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				12,
+				0,
+				-14.6
+			]
+		}
+	},
+	{
+		"provinceName": "辽宁省",
+		"longitude": 121.786253,
+		"latitude": 39.054418,
+		"mapView": {
+			"x": 28.3,
+			"y": 0,
+			"z": -9.5,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				28.3,
+				0,
+				-9.5
+			]
+		}
+	},
+	{
+		"provinceName": "吉林省",
+		"longitude": 125.332317,
+		"latitude": 43.883027,
+		"mapView": {
+			"x": 34.2,
+			"y": -0.2,
+			"z": -24.1,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				34.2,
+				-0.2,
+				-24.1
+			]
+		}
+	},
+	{
+		"provinceName": "黑龙江省",
+		"longitude": 126.702419,
+		"latitude": 45.757894,
+		"mapView": {
+			"x": 36.4,
+			"y": 0,
+			"z": -29,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				36.4,
+				0,
+				-29
+			]
+		}
+	},
+	{
+		"provinceName": "上海市",
+		"longitude": 121.518433,
+		"latitude": 31.240951,
+		"mapView": {
+			"x": 28,
+			"y": 0.2,
+			"z": 12.7,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				28,
+				0.2,
+				12.7
+			]
+		}
+	},
+	{
+		"provinceName": "江苏省",
+		"longitude": 120.737854,
+		"latitude": 31.3257,
+		"mapView": {
+			"x": 26.7,
+			"y": 0.1,
+			"z": 12,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				26.7,
+				0.1,
+				12
+			]
+		}
+	},
+	{
+		"provinceName": "浙江省",
+		"longitude": 120.170586,
+		"latitude": 30.252182,
+		"mapView": {
+			"x": 25.7,
+			"y": 0,
+			"z": 14.9,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				25.7,
+				0,
+				14.9
+			]
+		}
+	},
+	{
+		"provinceName": "安徽省",
+		"longitude": 117.226052,
+		"latitude": 31.827703,
+		"mapView": {
+			"x": 21,
+			"y": 0,
+			"z": 10.5,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				21,
+				0,
+				10.5
+			]
+		}
+	},
+	{
+		"provinceName": "福建省",
+		"longitude": 119.315823,
+		"latitude": 26.100154,
+		"mapView": {
+			"x": 24.4,
+			"y": 0,
+			"z": 26.4,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				24.4,
+				0,
+				26.4
+			]
+		}
+	},
+	{
+		"provinceName": "江西省",
+		"longitude": 115.866539,
+		"latitude": 28.695485,
+		"mapView": {
+			"x": 18.8,
+			"y": 0,
+			"z": 19.6,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				18.8,
+				0,
+				19.6
+			]
+		}
+	},
+	{
+		"provinceName": "山东省",
+		"longitude": 117.028376,
+		"latitude": 36.669082,
+		"mapView": {
+			"x": 20.6,
+			"y": 0,
+			"z": -2.9,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				20.6,
+				0,
+				-2.9
+			]
+		}
+	},
+	{
+		"provinceName": "河南省",
+		"longitude": 113.717949,
+		"latitude": 34.767761,
+		"mapView": {
+			"x": 15.4,
+			"y": 0,
+			"z": 2,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				15.4,
+				0,
+				2
+			]
+		}
+	},
+	{
+		"provinceName": "湖北省",
+		"longitude": 114.277385,
+		"latitude": 30.617639,
+		"mapView": {
+			"x": 16.2,
+			"y": 0,
+			"z": 14,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				16.2,
+				0,
+				14
+			]
+		}
+	},
+	{
+		"provinceName": "湖南省",
+		"longitude": 112.991991,
+		"latitude": 28.208494,
+		"mapView": {
+			"x": 14,
+			"y": 0,
+			"z": 21,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				14,
+				0,
+				21
+			]
+		}
+	},
+	{
+		"provinceName": "广东省",
+		"longitude": 113.329705,
+		"latitude": 23.127777,
+		"mapView": {
+			"x": 14.7,
+			"y": 0,
+			"z": 35.3,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				14.7,
+				0,
+				35.3
+			]
+		}
+	},
+	{
+		"provinceName": "广西壮族自治区",
+		"longitude": 108.372742,
+		"latitude": 22.809429,
+		"mapView": {
+			"x": 6.6,
+			"y": 0,
+			"z": 36.1,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				6.6,
+				0,
+				36.1
+			]
+		}
+	},
+	{
+		"provinceName": "海南省",
+		"longitude": 110.327034,
+		"latitude": 20.033368,
+		"mapView": {
+			"x": 9.8,
+			"y": 0,
+			"z": 43.7,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				9.8,
+				0,
+				43.7
+			]
+		}
+	},
+	{
+		"provinceName": "重庆市",
+		"longitude": 106.517696,
+		"latitude": 29.622247,
+		"mapView": {
+			"x": 3.6,
+			"y": 0,
+			"z": 16.8,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				3.6,
+				0,
+				16.8
+			]
+		}
+	},
+	{
+		"provinceName": "四川省",
+		"longitude": 104.118556,
+		"latitude": 30.671145,
+		"mapView": {
+			"x": -0.3,
+			"y": 0,
+			"z": 14,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				-0.3,
+				0,
+				14
+			]
+		}
+	},
+	{
+		"provinceName": "贵州省",
+		"longitude": 106.661263,
+		"latitude": 26.653258,
+		"mapView": {
+			"x": 3.9,
+			"y": 0,
+			"z": 25,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				3.9,
+				0,
+				25
+			]
+		}
+	},
+	{
+		"provinceName": "云南省",
+		"longitude": 102.709065,
+		"latitude": 25.046223,
+		"mapView": {
+			"x": -2.7,
+			"y": 0,
+			"z": 30,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				-2.7,
+				0,
+				30
+			]
+		}
+	},
+	{
+		"provinceName": "西藏自治区",
+		"longitude": 91.100517,
+		"latitude": 29.655531,
+		"mapView": {
+			"x": -21.5,
+			"y": 0,
+			"z": 16.8,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				-21.5,
+				0,
+				16.8
+			]
+		}
+	},
+	{
+		"provinceName": "陕西省",
+		"longitude": 108.894877,
+		"latitude": 34.199172,
+		"mapView": {
+			"x": 7.5,
+			"y": 0,
+			"z": 3.6,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				7.5,
+				0,
+				3.6
+			]
+		}
+	},
+	{
+		"provinceName": "甘肃省",
+		"longitude": 103.845769,
+		"latitude": 36.057673,
+		"mapView": {
+			"x": -0.7,
+			"y": 0,
+			"z": -1.5,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				-0.7,
+				0,
+				-1.5
+			]
+		}
+	},
+	{
+		"provinceName": "青海省",
+		"longitude": 101.769841,
+		"latitude": 36.635617,
+		"mapView": {
+			"x": -4.1,
+			"y": 0,
+			"z": -3,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				-4.1,
+				0,
+				-3
+			]
+		}
+	},
+	{
+		"provinceName": "宁夏回族自治区",
+		"longitude": 106.284416,
+		"latitude": 38.468259,
+		"mapView": {
+			"x": 3.2,
+			"y": 0,
+			"z": -8.2,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				3.2,
+				0,
+				-8.2
+			]
+		}
+	},
+	{
+		"provinceName": "新疆维吾尔自治区",
+		"longitude": 87.618032,
+		"latitude": 43.79265,
+		"mapView": {
+			"x": -27.1,
+			"y": 0,
+			"z": -23.1,
+			"alpha": 30,
+			"beta": 0,
+			"center": [
+				-27.1,
+				0,
+				-23.1
+			]
+		}
+	}
+]

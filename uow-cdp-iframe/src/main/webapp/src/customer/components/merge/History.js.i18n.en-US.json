@@ -1,0 +1,11 @@
+{
+  "扫描开始时间": "Scan start time",
+  "扫描结束时间": "Scan end time",
+  "操作用户": "Operating user",
+  "扫描结果": "Scan result",
+  "{}组相同{}，共{}客户": "{0} group(s) of same {1}, of all {2} customer(s)",
+  "合并后消失的客户数": "Number of disappearing customers after merging",
+  "合并后留下的客户数": "Number of remaining customers after merging",
+  "客户合并历史": "Customer merging history",
+  "共{}条记录, 第{}-{}条": "Record {1}-{2} of all {0} records"
+}

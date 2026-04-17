@@ -1,0 +1,7 @@
+{
+	"唯一识别码不能为空": "Uuid cannot be empty",
+	"新建{}": "New {}",
+	"更多属性字段可以在新建后继续完善": "More fields can be refined after new ones are created",
+	"唯一识别码": "Uuid",
+	"外部id，接口可根据该id来更新信息": "External ID from which the interface can update information"
+}

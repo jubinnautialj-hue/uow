@@ -1,0 +1,58 @@
+POST http://localhost:18023/pgw/webhook
+Content-Type: application/json
+
+[
+  {
+    "Email": "a@b.com",
+    "EventCode": "Bounced",
+    "EventType": "3",
+    "TriggeredDateTime": "/Date(1465794669959+0800)/",
+    "Reason": "101",
+    "SenderEmail": "test@edm.test.com",
+    "SentMailListName": "",
+    "UniqueMsgID": "759497356"
+  },
+  {
+    "Email": "c@d.com",
+    "EventCode": "Delivered",
+    "EventType": "3",
+    "ReceiveServer": "mail.d.com[1.1.1.1]:25",
+    "SenderEmail": "test@edm.test.com",
+    "SentMailListName": "",
+    "SubmitDateTime": "/Date(1486453397000+0800)/",
+    "TriggeredDateTime": "/Date(1486453483000+0800)/",
+    "UniqueMsgID": "5817075077531"
+  },
+  {
+    "BrowserType": "",
+    "DeliveredTime": "/Date(1486354807000+0800)/",
+    "Email": "c@d.com",
+    "EventCode": "Opened",
+    "EventType": "3",
+    "IP": "2.2.2.2",
+    "Platform": "",
+    "SentMailListName": "",
+    "SubmitDateTime": "/Date(1486354700000+0800)/",
+    "TriggeredDateTime": "/Date(1486453986718+0800)/",
+    "UA": "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/31.0.1650.16 Safari/537.36",
+    "UniqueMsgID": "5817071237437"
+  },
+  {
+    "BrowserType": "unknown",
+    "DeliveredTime": "/Date(1486521456000+0800)/",
+    "Email": "c@d.com",
+    "EventCode": "Clicked",
+    "EventType": "3",
+    "IP": "2.2.2.2",
+    "Link": "http://www.baidu.com/index.html",
+    "Platform": "Android",
+    "SentMailListName": "",
+    "SubmitDateTime": "/Date(1486521456000+0800)/",
+    "Title": "",
+    "TriggeredDateTime": "/Date(1486521640161+0800)/",
+    "UA": "Mozilla/5.0 (Linux; Android 4.4.4; iToolsVM Build/KTU84P) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/33.0.0.0 Mobile Safari/537.36 MicroMessenger/6.3.31.940 NetType/WIFI Language/zh_CN",
+    "UniqueMsgID": ""
+  }
+]
+
+###

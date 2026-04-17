@@ -1,0 +1,80 @@
+@import '~@convertlab/c-design/src/size.less';
+@import '~@convertlab/c-design/src/color.less';
+
+.hide {
+  display: none;
+}
+
+.cl-customer-list {
+  .large {
+    font-size: 14px;
+  }
+
+  .cl-panel-body {
+    overflow: visible;
+  }
+
+  .title-button-group {
+    text-align: right;
+  }
+
+  .cl-panel-head-title {
+    margin-bottom: 0;
+  }
+
+  .cl-panel-head {
+    font-size: 14px;
+  }
+}
+
+.name-tooltip {
+  .ant-tooltip-inner {
+    background-color: #fff;
+    word-break: break-all;
+    color: #333;
+  }
+
+  &.ant-tooltip-placement-bottom .ant-tooltip-arrow {
+    border-bottom-color: #fff;
+  }
+
+  .ant-tooltip-arrow::before {
+    background-color: #fff;
+  }
+}
+
+.customer-filter {
+  margin-bottom: @cl-margin-base;
+  .ant-card-body {
+    .simple-area {
+      background-color: #eef7fe;
+      padding: @cl-margin-base;
+      border: 1px solid #d8e3eb;
+    }
+  }
+  .ant-card-actions {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+.cl-collapse {
+  .ant-table-wrapper {
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .ant-btn.ant-btn-dashed {
+    color: #92a6ac;
+    border-color: #92a6ac;
+  }
+}
+
+.group-menu {
+  .ant-tree.ant-tree-block-node {
+    li .ant-tree-node-content-wrapper {
+      width: 100%;
+    }
+  }
+}

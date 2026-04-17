@@ -1,0 +1,29 @@
+.address-block {
+  background: #f7f5f5;
+  margin: 15px 0;
+  padding: 20px;
+
+  &.default {
+    position: relative;
+    overflow: hidden;
+
+    &:after {
+      content: '默认';
+      width: 90px;
+      height: 24px;
+      background: #74bbd5;
+      top: 10px;
+      right: -25px;
+      font-size: 12px;
+      transform: rotate(45deg);
+      color: #fff;
+      position: absolute;
+      text-align: center;
+      line-height: 24px;
+    }
+  }
+
+  .ant-row + .ant-row {
+    margin-top: 5px;
+  }
+}

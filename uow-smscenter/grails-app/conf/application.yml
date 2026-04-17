@@ -1,0 +1,275 @@
+---
+grails:
+    profile: web
+    codegen:
+        defaultPackage: bmw
+    gorm:
+        reactor:
+            # Whether to translate GORM events into Reactor events
+            # Disabled by default for performance reasons
+            events: false
+info:
+    app:
+        name: '@info.app.name@'
+        version: '@info.app.version@'
+        grailsVersion: '@info.app.grailsVersion@'
+spring:
+    main:
+        banner-mode: "off"
+    groovy:
+        template:
+            check-template-location: false
+
+# Spring Actuator Endpoints are Disabled by Default
+endpoints:
+    enabled: false
+    jmx:
+        enabled: true
+
+---
+grails:
+    mime:
+        disable:
+            accept:
+                header:
+                    userAgents:
+                        - Gecko
+                        - WebKit
+                        - Presto
+                        - Trident
+        types:
+            all: '*/*'
+            atom: application/atom+xml
+            css: text/css
+            csv: text/csv
+            form: application/x-www-form-urlencoded
+            html:
+              - text/html
+              - application/xhtml+xml
+            js: text/javascript
+            json:
+              - application/json
+              - text/json
+            multipartForm: multipart/form-data
+            pdf: application/pdf
+            rss: application/rss+xml
+            text: text/plain
+            hal:
+              - application/hal+json
+              - application/hal+xml
+            xml:
+              - text/xml
+              - application/xml
+    urlmapping:
+        cache:
+            maxsize: 1000
+    controllers:
+        defaultScope: singleton
+    converters:
+        encoding: UTF-8
+    views:
+        default:
+            codec: html
+        gsp:
+            encoding: UTF-8
+            htmlcodec: xml
+            codecs:
+                expression: html
+                scriptlets: html
+                taglib: none
+                staticparts: none
+    plugin:
+        databasemigration:
+            updateOnStart: true
+            updateOnStartFileName: changelog.groovy
+endpoints:
+    jmx:
+        unique-names: true
+
+server:
+    port: 8081
+---
+hibernate:
+    dialect: org.hibernate.dialect.MySQLDialect
+    cache:
+        queries: false
+        use_second_level_cache: false
+        use_query_cache: false
+
+dataSource:
+    driverClassName: com.mysql.jdbc.Driver
+    pooled: true
+    jmxExport: true
+    dbCreate: none
+    properties:
+        jmxEnabled: true
+        initialSize: 10
+        maxActive: 100
+        minIdle: 10
+        maxIdle: 50
+        maxWait: 10000
+        maxAge: 600000
+        timeBetweenEvictionRunsMillis: 5000
+        minEvictableIdleTimeMillis: 60000
+        validationQuery: SELECT 1
+        validationQueryTimeout: 3
+        validationInterval: 15000
+        testOnBorrow: true
+        testWhileIdle: true
+        testOnReturn: false
+        jdbcInterceptors: ConnectionState
+        defaultTransactionIsolation: 2
+        initSQL: "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;"
+kafkaServer:
+  bootstrap:
+    servers: ${kafkaServer_bootstrap_servers:localhost:9092}
+  batch:
+    topic: "UOW-SMS-BATCH-EXCHANGE"
+    groupId: "uow-sms-batch-exchange"
+    numConsumers: 10
+  report:
+    topic: "UOW-REPORT-EXCHANGE"
+    groupId: "uow-report-exchange"
+    numConsumers: 10
+
+environments:
+    development:
+        convertlab:
+            appId: cl029a17292cd20dd
+            appSecret: dba77b887475926c8562173e111174807fb87f34
+            serviceUrl: https://uow-dev-api.lingyue-digital.com
+        rabbitServer:
+            host: localhost
+            username: guest
+            password: guest
+        redis:
+            host: 127.0.0.1
+            password:
+            port: 6379
+            poolConfig:
+            maxIdle: 10
+        dataSource:
+            username: root
+            password: root
+            url: jdbc:mysql://localhost:3306/bmw?useUnicode=yes&characterEncoding=UTF-8&useLegacyDatetimeCode=false&serverTimezone=UTC&zeroDateTimeBehavior=convertToNull
+            logSql: true
+            formatSql: true
+        ums:
+            sendSmsUrl: https://api.ums86.com:9600/sms/Api/Send.do
+            reportUrl: https://sh.ums86.com:9600/sms/Api/report.do
+            replyUrl: https://api.ums86.com:9600/sms/Api/reply.do
+            replyConfirmUrl: https://api.ums86.com:9600/sms/Api/replyConfirm.do
+            spCode: 259289
+            loginName: bm_qczg
+            password: 8FuHd84sG7xfr8
+            spMarketCode: 259289
+            marketLoginName: bm_qczg
+            marketPassword: 8FuHd84sG7xfr8
+    test:
+        convertlab:
+            appId: cl030d1742f15bf55
+            appSecret: 42126d983677f51d024ab7d20e5cc44b3a5b2b19
+            serviceUrl: https://uow-dev-api.lingyue-digital.com
+        rabbitServer:
+            host: 172.20.0.135
+            username: guest
+            password: guest
+        redis:
+            host: r-bp1a8d47913f9cf4.redis.rds.aliyuncs.com
+            password: Xiaoshu406
+            port: 6379
+            poolConfig:
+            maxIdle: 10
+        dataSource:
+            username: integration
+            password: cMmnPZa4kAQ9P3uU
+            url: jdbc:mysql://rm-2ze04844q0r1nj0d2.mysql.rds.aliyuncs.com:3306/integration?useUnicode=yes&characterEncoding=UTF-8&useLegacyDatetimeCode=false&serverTimezone=UTC&zeroDateTimeBehavior=convertToNull
+        ums:
+            sendSmsUrl: https://api.ums86.com:9600/sms/Api/Send.do
+            reportUrl: https://sh.ums86.com:9600/sms/Api/report.do
+            replyUrl: https://api.ums86.com:9600/sms/Api/reply.do
+            replyConfirmUrl: https://api.ums86.com:9600/sms/Api/replyConfirm.do
+            spCode: 259289
+            loginName: bm_qczg
+            password: 8FuHd84sG7xfr8
+            spMarketCode: 259289
+            marketLoginName: bm_qczg
+            marketPassword: 8FuHd84sG7xfr8
+    stg:
+        convertlab:
+            appId: cl0024176ad058b75
+            appSecret: 880a9688ae6a8eef1038e5e852fdb35b1a9d2798
+            serviceUrl: https://uowstg-api.lingyue-digital.com
+        rabbitServer:
+            host: 172.20.0.135
+            username: guest
+            password: guest
+        redis:
+            host: r-bp1a8d47913f9cf4.redis.rds.aliyuncs.com
+            password: Xiaoshu406
+            port: 6379
+            poolConfig:
+            maxIdle: 10
+        dataSource:
+            username: integration
+            password: cMmnPZa4kAQ9P3uU
+            url: jdbc:mysql://rm-2ze04844q0r1nj0d2.mysql.rds.aliyuncs.com:3306/integration?useUnicode=yes&characterEncoding=UTF-8&useLegacyDatetimeCode=false&serverTimezone=UTC&zeroDateTimeBehavior=convertToNull
+        ums:
+            sendSmsUrl: https://api.ums86.com:9600/sms/Api/Send.do
+            reportUrl: https://sh.ums86.com:9600/sms/Api/report.do
+            replyUrl: https://api.ums86.com:9600/sms/Api/reply.do
+            replyConfirmUrl: https://api.ums86.com:9600/sms/Api/replyConfirm.do
+            spCode: 261380
+            loginName: bm_qcma26
+            password: yeCuzGNAxSeGqw
+            spMarketCode: 261379
+            marketLoginName: bm_qcma25
+            marketPassword: o4B3DkhV8aUERv
+    production:
+        convertlab:
+            appId: cl037b172fc0f3b46
+            appSecret: 960dd3e237de099e56fc22eed3d6b4ab7dc98888
+            serviceUrl: https://uow-api.lingyue-digital.com
+        rabbitServer:
+            host: 10.0.31.85
+            username: guest
+            password: guest
+        redis:
+            host: r-bp1ef57f2b679394.redis.rds.aliyuncs.com
+            password: Xiaoshu406
+            port: 6379
+            poolConfig:
+            maxIdle: 10
+        ums:
+            sendSmsUrl: https://api.ums86.com:9600/sms/Api/Send.do
+            reportUrl: https://sh.ums86.com:9600/sms/Api/report.do
+            replyUrl: https://api.ums86.com:9600/sms/Api/reply.do
+            replyConfirmUrl: https://api.ums86.com:9600/sms/Api/replyConfirm.do
+            spCode: 259827
+            loginName: bm_qcly3
+            password: NTAGUicQWBY2VR
+            spMarketCode: 259793
+            marketLoginName: bm_lyzt
+            marketPassword: tBSIAFPcmVxp8m
+        dataSource:
+            username: uowprod
+            password: eW40mBKaAvuI%ireRuowprod
+            url: jdbc:mysql://rm-2zemn3rv3xi7jy48b.mysql.rds.aliyuncs.com:3306/integration?useUnicode=yes&characterEncoding=UTF-8&useLegacyDatetimeCode=false&serverTimezone=UTC&zeroDateTimeBehavior=convertToNull
+            properties:
+                jmxEnabled: true
+                initialSize: 5
+                maxActive: 50
+                minIdle: 5
+                maxIdle: 25
+                maxWait: 10000
+                maxAge: 600000
+                timeBetweenEvictionRunsMillis: 5000
+                minEvictableIdleTimeMillis: 60000
+                validationQuery: SELECT 1
+                validationQueryTimeout: 3
+                validationInterval: 15000
+                testOnBorrow: true
+                testWhileIdle: true
+                testOnReturn: false
+                jdbcInterceptors: ConnectionState
+                defaultTransactionIsolation: 2 # TRANSACTION_READ_COMMITTED

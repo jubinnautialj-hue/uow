@@ -1,0 +1,12 @@
+{
+  "请输入群组名称": "Please input group name",
+  "分组的比例之和不能大于100%": "The sum of the proportions of the groups cannot be greater than 100%",
+  "操作成功，正在进行随机分组{}完成分组可能需要一点时间": "Operation succeeded. Random grouping is in progress{}It may take a while to complete the grouping",
+  "说明：当前群组被拆分后将生成多个新的群组，当前群组仍然存在不会被删除": "Note: multiple new groups will be generated after the current group is split. The current group still exists and will not be deleted",
+  "群组人数": "Number of people in group",
+  "拆分方式": "Split method",
+  "平均拆分为2组": "Equally split into 2 groups",
+  "按比例拆分为多组": "Split into multiple groups proportionally",
+  "拆分后的分组": "Groups after grouping",
+  "{}添加": "{}Add"
+}

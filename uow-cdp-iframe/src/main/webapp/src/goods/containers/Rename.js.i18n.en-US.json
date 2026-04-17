@@ -1,0 +1,9 @@
+{
+  "设置成功, 新的名称将在刷新页面之后生效": "Set successfully. New name will take effect after page refresh",
+  "在用商品建立了客户和商品之间多对多的关联关系，但是企业在实际业务场景中和客户存在多对多关联关系的不一定是商品，可能是家庭或门店，这时就可以通过重命名“在用商品”对象名称来设置一个更符合业务场景的对象名称": "Goods-in-use establishes the many-to-many relationship between customers and goods. However in enterprise it's not necessarily goods that have many-to-many relationship in real business scenarios. It may be families or stores. Now you can rename \"goods-in-use\" object name to set an object name more suitable for business scenarios",
+  "在用商品对象名称": "Goods object name",
+  "创建方式": "Create method",
+  "使用系统默认名称（在用商品）": "Use system default name (goods)",
+  "自定义新名称": "Custom name",
+  "图标": "Icon"
+}

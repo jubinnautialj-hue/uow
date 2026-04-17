@@ -1,0 +1,12 @@
+{
+  "请输入阈值": "Please enter threshold",
+  "请输入手机号": "Please enter phone number",
+  "手机号不正确": "Invalid phone number",
+  "配额不足提醒": "Quota reminder",
+  "当配额低于": "When quota is below ",
+  "系统将短信通知到": "system will sms a notification to ",
+  "配额不足提醒{}": "Quota reminder{}",
+  "(阈值：{})": "(threshold: {})",
+  "：未设定": ": not set",
+  "配额不足提醒{}{}": "threshold {0} {1}"
+}

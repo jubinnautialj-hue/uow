@@ -1,0 +1,19 @@
+{
+  "保存为过滤器": "Save as filter",
+  "保存到群组": "Save to group",
+  "任务创建成功": "Task created successfully",
+  "批量删除客户": "Bulk delete customers",
+  "批量修改": "Bulk modify",
+  "创建任务": "Create task",
+  "会员客户不能删除": "Member customer cannot be deleted",
+  "删除客户": "Delete customer",
+  "确定要删除该客户吗？": "Do you want to delete this customer?",
+  "返回简单筛选": "Back to simple filter",
+  "前往高级筛选": "Go to filter",
+  "创建客户": "Create customer",
+  "合并客户": "Merge customer",
+  "导入客户": "Import customer",
+  "客户中心": "Customer center",
+  "搜索客户名,手机号,微信昵称": "Search customer name, phone number, or WeChat name",
+  "{}高级筛选": "{}Go to advanced filter"
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "uow_mini_program_mass_send_batch",
+    "consumerServices": [
+      "uow_mini_program"
+    ],
+    "partitions": 20
+  },
+  {
+    "name": "uow_mini_program_flow_send_batch",
+    "consumerServices": [
+      "uow_mini_program"
+    ],
+    "partitions": 20
+  },
+  {
+    "name": "uow_mini_program_flow_send_realtime",
+    "consumerServices": [
+      "uow_mini_program"
+    ],
+    "partitions": 20
+  },
+  {
+    "name": "uow_mini_program_mass_send_report",
+    "consumerServices": [
+      "uow_mini_program"
+    ],
+    "partitions": 1
+  }
+]

@@ -1,0 +1,228 @@
+---
+grails:
+  profile: web
+  codegen:
+    defaultPackage: xccpush
+  gorm:
+    failOnError: true
+    multiTenancy:
+      mode: DISCRIMINATOR
+      tenantResolverClass: com.convertlab.multitenancy.resolver.ThreadLocalTenantResolver
+  mime:
+    disable:
+      accept:
+        header:
+          userAgents:
+            - Gecko
+            - WebKit
+            - Presto
+            - Trident
+    types:
+      all: '*/*'
+      atom: application/atom+xml
+      css: text/css
+      csv: text/csv
+      form: application/x-www-form-urlencoded
+      html:
+        - text/html
+        - application/xhtml+xml
+      js: text/javascript
+      json:
+        - application/json
+        - text/json
+      multipartForm: multipart/form-data
+      rss: application/rss+xml
+      text: text/plain
+      hal:
+        - application/hal+json
+        - application/hal+xml
+      xml:
+        - text/xml
+        - application/xml
+  urlmapping:
+    cache:
+      maxsize: 1000
+  controllers:
+    defaultScope: singleton
+    upload:
+      maxFileSize: 9999999999
+      maxRequestSize: 9999999999
+  converters:
+    encoding: UTF-8
+  plugin:
+    databasemigration:
+      updateOnStart: true
+      updateOnStartFileName: changelog.groovy
+  hibernate:
+    cache:
+      queries: false
+  resources:
+    pattern: '/**'
+
+info:
+  app:
+    name: '@info.app.name@'
+    version: '@info.app.version@'
+    grailsVersion: '@info.app.grailsVersion@'
+spring:
+  main:
+    banner-mode: "off"
+  groovy:
+    template:
+      check-template-location: false
+  jmx:
+    unique-names: true
+  devtools:
+    restart:
+      exclude:
+        - grails-app/views/**
+        - grails-app/i18n/**
+        - grails-app/conf/**
+management:
+  endpoints:
+    enabled-by-default: false
+# Spring Actuator Endpoints are Disabled by Default
+
+server:
+  port: 18023
+
+---
+
+---
+service:
+  unit:
+    enable: ${service_unit_enable:true}
+redis:
+  host: 127.0.0.1
+  password:
+  port: 6379
+  poolConfig:
+    maxIdle: 10
+rediskey:
+  vin:
+    validtime: 172800
+suRedis:
+  host: 127.0.0.1
+  password:
+  port: 6379
+
+---
+hibernate:
+  cache:
+    queries: false
+    use_second_level_cache: false
+    use_query_cache: false
+dataSource:
+  driverClassName: com.mysql.jdbc.Driver
+  pooled: true
+  jmxExport: true
+  dbCreate: none
+  url: jdbc:mysql://localhost:3306/extapppush?useUnicode=yes&characterEncoding=UTF-8&useLegacyDatetimeCode=false&serverTimezone=UTC&zeroDateTimeBehavior=convertToNull
+  logSql: false
+  formatSql: false
+  properties:
+    jmxEnabled: true
+    initialSize: 5
+    maxActive: 25
+    minIdle: 5
+    maxIdle: 25
+    maxWait: 10000
+    maxAge: 600000
+    timeBetweenEvictionRunsMillis: 5000
+    minEvictableIdleTimeMillis: 60000
+    validationQuery: SELECT 1
+    validationQueryTimeout: 3
+    validationInterval: 15000
+    testOnBorrow: true
+    testWhileIdle: true
+    testOnReturn: false
+    jdbcInterceptors: ConnectionState
+    defaultTransactionIsolation: 2 # TRANSACTION_READ_COMMITTED
+    initSQL: "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;"
+
+
+kafkaServer:
+  bootstrap:
+    servers: ${kafkaServer_bootstrap_servers:localhost:9092}
+  massSendBatch:
+    topic: "uow-vehicle-mass-send-v1"
+    groupId: "uow-vehicle-mass-send-v1-group"
+    numConsumers: 1
+  vehicleGroupUpdated:
+    topic: "uow-vehicle-group-updated"
+    groupId: "uow-vehicle-group-updated-group"
+    numConsumers: 1
+---
+fileServer:
+  serverUrl: ${file_internal_url:http://localhost:8025}
+imgServer:
+  serverUrl: ${img_public_url:http://localhost:8001}
+dataExtractor:
+  serverUrl: ${data-extractor_internal_url:http://localhost:8192}
+
+---
+environments:
+  development:
+    apiServer:
+      serverUrl: ${api_public_url:https://uow-dev-api.lingyue-digital.com}
+    app:
+      serverUrl: ${app_public_url:https://uow-dev-app.lingyue-digital.com}
+    oauth:
+      clientId: ocl01cf180cbd33b77
+      clientSecret: 5b5447bb5476b1c08fb1e6413ddffbe4e777dab9
+    rest:
+      image: https://api-campaigns-e2e-cn-xcc.bmwgroup.net/campaigns/api/v2/image-infos
+      serviceInformation: https://api-campaigns-e2e-cn-xcc.bmwgroup.net/campaigns/api/v2/campaigns/serviceinformation
+      statistics: https://api-statistics-e2e-cn-xcc.bmwgroup.net/statistics/api/v1/activities/conversion-rates
+  test:
+    apiServer:
+      serverUrl: ${api_public_url:https://uow-dev-api.lingyue-digital.com}
+    app:
+      serverUrl: ${app_public_url:https://uow-dev-app.lingyue-digital.com}
+    oauth:
+      clientId: ocl01cf180cbd33b77
+      clientSecret: 5b5447bb5476b1c08fb1e6413ddffbe4e777dab9
+    rest:
+      image: ${rest_image:https://api-campaigns-e2e-cn-xcc.bmwgroup.net/campaigns/api/v2/image-infos}
+      serviceInformation: ${rest_serviceInformation:https://api-campaigns-e2e-cn-xcc.bmwgroup.net/campaigns/api/v2/campaigns/serviceinformation}
+      addVins: ${rest_addVins:https://api-manager-e2e-cn-xcc.bmwgroup.net/cmgr/api/v1/vininfos/campaign}
+      statistics: ${rest_statistics:https://api-statistics-e2e-cn-xcc.bmwgroup.net/statistics/api/v1/activities/conversion-rates}
+
+  int:
+    apiServer:
+      serverUrl: ${api_public_url:https://uowint-api.lingyue-digital.com}
+    app:
+      serverUrl: ${app_public_url:https://uowint-app.lingyue-digital.com}
+    oauth:
+      clientId: ocl01cf180cbd33b77
+      clientSecret: 5b5447bb5476b1c08fb1e6413ddffbe4e777dab9
+    rest:
+      image: ${rest_image:https://api-campaigns-e2e-cn-xcc.bmwgroup.net/campaigns/api/v2/image-infos}
+      serviceInformation: ${rest_serviceInformation:https://api-campaigns-e2e-cn-xcc.bmwgroup.net/campaigns/api/v2/campaigns/serviceinformation}
+      addVins: ${rest_addVins:https://api-manager-e2e-cn-xcc.bmwgroup.net/cmgr/api/v1/vininfos/campaign}
+      statistics: ${rest_statistics:https://api-statistics-e2e-cn-xcc.bmwgroup.net/statistics/api/v1/activities/conversion-rates}
+
+  stg:
+    apiServer:
+      serverUrl: ${api_public_url:https://uowstg-api.lingyue-digital.com}
+    app:
+      serverUrl: ${app_public_url:https://uowstg-app.lingyue-digital.com}
+    oauth:
+      clientId: ocl01cf180cbd33b77
+      clientSecret: 5b5447bb5476b1c08fb1e6413ddffbe4e777dab9
+    rest:
+      image: ${rest_image:https://api-campaigns-e2e-cn-xcc.bmwgroup.net/campaigns/api/v2/image-infos}
+      serviceInformation: ${rest_serviceInformation:https://api-campaigns-e2e-cn-xcc.bmwgroup.net/campaigns/api/v2/campaigns/serviceinformation}
+      addVins: ${rest_addVins:https://api-manager-e2e-cn-xcc.bmwgroup.net/cmgr/api/v1/vininfos/campaign}
+      statistics: ${rest_statistics:https://api-statistics-e2e-cn-xcc.bmwgroup.net/statistics/api/v1/activities/conversion-rates}
+
+  production:
+    apiServer:
+      serverUrl: ${api_public_url:https://uow-api.lingyue-digital.com}
+    app:
+      serverUrl: ${app_public_url:https://uow-app.lingyue-digital.com}
+    rest:
+      image: https://xcc-campaigns-cn-prod.cnap-19-cc-prod.bmwgroup.net/campaigns/api/v2/image-infos
+      serviceInformation: https://xcc-campaigns-cn-prod.cnap-19-cc-prod.bmwgroup.net/campaigns/api/v2/campaigns/serviceinformation
+      addVins: https://xcc-campaigns-manager-cn-prod.cnap-19-cc-prod.bmwgroup.net/cmgr/api/v1/vininfos/campaign
+      statistics: https://xcc-statistics-cn-prod.cnap-19-cc-prod.bmwgroup.net/statistics/api/v1/activities/conversion-rates

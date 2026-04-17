@@ -1,0 +1,43 @@
+.mms-send {
+    &-content {
+        display: flex;
+        &-img {
+            margin-right: 6px;
+            img {
+                width: 100px;
+                height: 100px;
+            }
+        }
+        &-main {
+            width: 100%;
+            height: 100%;
+            word-break: break-all;
+            overflow:hidden;
+            text-overflow:ellipsis;
+            display:-webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient:vertical;
+            &-title {
+                font-weight: 600;
+                font-size: 14px;
+            }
+        }
+    }
+    &-dialog {
+        .push-preview-detail {
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+    }
+    &-list {
+        &-table {
+            .ant-btn:hover, .ant-btn:focus {
+                border: none;
+            }
+        }
+    }
+}
+// override
+.ant-input-affix-wrapper {
+    margin-left: 0;
+}

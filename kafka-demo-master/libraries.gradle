@@ -1,0 +1,6 @@
+ext.libraries = [
+        sb_core     : "org.springframework.boot:spring-boot-starter",
+        kafka       : "org.springframework.kafka:spring-kafka",
+        guava       : "com.google.guava:guava:29.0-jre",
+        commons_lang: "org.apache.commons:commons-lang3:3.11",
+]

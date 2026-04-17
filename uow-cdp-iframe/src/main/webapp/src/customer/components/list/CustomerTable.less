@@ -1,0 +1,94 @@
+.crm-table {
+  .cl-description {
+    &:before {
+      content: '-';
+      margin: 0 10px;
+    }
+  }
+
+  // .ant-table-title {
+  //   padding: 0;
+  //   margin: 0;
+  // }
+
+  // .ant-table-tbody > tr > td,
+  // .ant-table-thead > tr > th {
+  //   &:first-child {
+  //     padding-left: 20px;
+  //   }
+  // }
+
+  // .ant-table-pagination {
+  //   margin-right: 15px;
+  // }
+
+  .combo-input {
+    padding-left: 8px;
+    padding-right: 24px;
+    width: 100%;
+
+    .ant-select-selection__rendered {
+      margin-right: 18px;
+      margin-left: 0;
+    }
+    .ant-select-arrow {
+      right: 6px;
+    }
+    .btn {
+      height: unset;
+      border-right: 24px solid #a2b4be;
+      bottom: 0px;
+
+      &:after {
+        left: 8px;
+      }
+    }
+
+    .ant-input-number-input,
+    .ant-input {
+      padding: 0;
+    }
+  }
+}
+
+.table-item {
+  .anticon-edit.anticon {
+    transform: translateY(50%);
+    cursor: pointer;
+  }
+}
+.table-item:hover {
+  .anticon-edit.anticon {
+    opacity: 1;
+  }
+}
+
+.maxwidth20em {
+  max-width: 20em;
+}
+
+.large-modal {
+  width: 900px !important;
+}
+
+.ant-table-thead > tr > th.f-toe {
+  overflow: hidden;
+  word-wrap: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+  max-height: 38px;
+}
+
+.ant-table-tbody > tr > td {
+  word-break: break-all;
+}
+
+.crm-table .combo-input .ant-calendar-picker {
+  min-width: unset !important;
+}
+.crm-table {
+  .ant-pagination-options-quick-jumper {
+    display: none;
+  }
+}

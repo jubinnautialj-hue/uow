@@ -1,0 +1,20 @@
+{
+  "messagetype": "control",
+  "eventtype": "kr",
+  "pday": 20220609,
+  "context": {
+    "count": 1
+  },
+  "status": "finished"
+}
+
+//控制流2
+{
+  "messagetype":"control",
+  "status":"finished",
+  "eventtype":"kr",
+  "context":{
+    "count":1
+  },
+  "pday":20220523
+}

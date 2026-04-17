@@ -1,0 +1,13 @@
+{
+  "省份、城市、区县": "Province, city, county",
+  "仅当客户B的这三个属性值都为空，才会取客户A的属性值": "Customer A's property value will be taken only when values of all these 3 properties are empty",
+  "创建时间、创建方式、创建自": "Create time, create method, create from",
+  "统一取创建时间更早的客户的属性值，都为空才取另一个客户的这些信息": "Take property values of the customer with earlier create time. Take the other customer's information only when they are all empty",
+  "来源相关的字段、营销活动": "Source related fields and marketing campaigns",
+  "取阶段更高的客户的属性值": "Take property values of the customer with more advanced stage",
+  "保留较早的时间": "Preserve earlier time",
+  "保留较晚的时间": "Preserve later time",
+  "保留较大的时间": "Preserve larger time",
+  "保留较小的时间": "Preserve smaller time",
+  "两个数值相加": "Add 2 numbers"
+}

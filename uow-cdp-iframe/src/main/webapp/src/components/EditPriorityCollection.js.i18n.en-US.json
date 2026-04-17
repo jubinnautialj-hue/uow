@@ -1,0 +1,12 @@
+{
+  "群组集名称不能为空": "priority group collection can not be none",
+  "请选择群组": "Please select group",
+  "群组不能超过50个": "group can not be more than 50",
+  "{}群组集成功": "{} priority group collection success",
+  "{}群组集": "{} priority group collection",
+  "群组集名称": "Name",
+  "群组描述": "Description",
+  "优先级设置": "Priority group collection setting",
+  "{}群组集失败, ": "{} priority group collection failed, ",
+  "群组集名称已存在": "priority group collection name already exists"
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "name": "uow-vehicle-mass-send-v1",
+    "consumerServices": [
+      "uow-xcc-push"
+    ],
+    "partitions": 1
+  },
+  {
+    "name": "uow-vehicle-group-updated",
+    "consumerServices": [
+      "uow-xcc-push"
+    ],
+    "partitions": 1
+  }
+]

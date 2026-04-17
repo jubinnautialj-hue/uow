@@ -1,0 +1,11 @@
+{
+  "提示：统计客户属性使用情况出错了！": "Alert: Customer property usage stats error!",
+  "该属性默认值是 '{}', ": "This property has a default value of '{}', ",
+  "{}所有客户该属性都是默认值，确定要删除吗？": "{}All customers have this property default value. Do you want to delete?",
+  "{}已有 {} 个客户被修改为 '{}'，删除可能存在风险，仍要删除吗？": "{0}There are already {1} customer(s) has this property modified to '{2}'. Deletion may be risky. Do you want to delete?",
+  "所有客户该属性都是空值，确定要删除吗？": "All customers have this property empty value. Do you want to delete?",
+  "已有 {} 个客户的属性不为空，删除可能存在风险，仍要删除吗？": "There are already {} customer(s) have this property not empty. Deletion may be risky. Do you want to delete?",
+  "删除客户属性": "Delete customer property",
+  "该客户属性已经使用，无法删除！": "This customer property is already in use, and cannot be deleted!",
+  "删除客户属性成功！": "Customer property deleted successfully!"
+}

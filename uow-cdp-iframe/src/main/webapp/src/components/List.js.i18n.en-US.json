@@ -1,0 +1,22 @@
+{
+  "{} - {}条记录，共{}条": "Record {0} - {1} of all {2} record(s)",
+  "查询群组人数失败": "Failed to query number of people in group",
+  "手动": "By manual",
+  "按天": "By day",
+  "按周": "By week",
+  "按月": "By month",
+  "按年": "By year",
+  "({}重算)": " (Recalculate {}) ",
+  "每天": "every day",
+  "圈选中": "Selecting",
+  "圈选失败": "Selection failed",
+  "圈选完成": "Selection complete",
+  "客户人数": "Number of customers",
+  "创建时间/最后更新时间": "Create time/Last update time",
+  "创建于：{}": "Created at: {}",
+  "更新于：{}": "Updated at: {}",
+  "确定要删除此群组吗？": "Do you want to delete this group?",
+  "复制_{}": "Copy_{}",
+  "搜索群组": "Search group",
+  "群组优先级": "Priority group"
+}

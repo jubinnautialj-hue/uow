@@ -1,0 +1,12 @@
+{
+  "获取客户打分设置记录失败": "Failed to get customer score setting record",
+  "新建客户打分设置记录成功": "Customer score setting record created successfully",
+  "新建客户打分设置记录失败": "Failed to create customer score setting record",
+  "数据正在保存中...请勿重复保存": "Data is being saved...Please do not save twice",
+  "修改客户打分设置记录成功": "Customer score setting record modified successfully",
+  "修改客户打分设置记录失败,请稍后再试": "Failed to modify customer score setting record. Please retry later",
+  "删除客户打分设置记录成功": "Customer score setting record deleted successfully",
+  "删除客户打分设置记录失败,请稍后再试": "Failed to delete customer score setting record. Please retry later",
+  "应用客户打分设置记录成功": "Customer score setting record applied successfully",
+  "应用客户打分设置记录失败,请稍后再试": "Failed to apply customer score setting record. Please retry later"
+}

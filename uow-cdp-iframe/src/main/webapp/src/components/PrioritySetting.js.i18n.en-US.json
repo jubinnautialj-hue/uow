@@ -1,0 +1,11 @@
+{
+  "群组集名称": "Collection name",
+  "群组优先级": "Priority",
+  "{}个群组": "{} groups",
+  "创建者": "Creator",
+  "创建时间/最后更新时间": "Create Date/Last Update Date",
+  "创建于：{}": "Created at: {}",
+  "更新于：{}": "Updated at: {}",
+  "确定要删除该群组集吗？": "Are you sure to delete priority group collection?",
+  "搜索群组集名称": "Search priority group collection by name"
+}

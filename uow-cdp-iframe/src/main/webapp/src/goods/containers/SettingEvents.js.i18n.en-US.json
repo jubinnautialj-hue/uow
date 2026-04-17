@@ -1,0 +1,12 @@
+{
+  "{}-事件设置": "{}-event settings",
+  "新建自定义事件": "Create custom event",
+  "事件名称": "Event name",
+  "事件属性": "Event property",
+  "事件ID": "Event ID",
+  "确定删除该事件吗?": "Do you want to delete this event?",
+  "在用商品事件是描述客户正在用使用的这款商品发生的一些事件， 以汽车为例，事件有：汽车保养、汽车维修、行驶里程达5000/10000公里等等。（点击查看{}）": "The goods event is a description of the event taking place on the goods that the customer is using. In the case of a car, the events include car maintenance, car repair, mileage reaching 5000/10000 km, etc. (Click to view {})",
+  "详细说明": "detailed introduction",
+  "{}事件列表": "{} event list",
+  "共{}个, 第{}-{}个": "Record {1}-{2} of all {0} record(s)"
+}

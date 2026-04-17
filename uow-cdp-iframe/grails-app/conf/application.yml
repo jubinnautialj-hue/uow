@@ -1,0 +1,391 @@
+---
+grails:
+  profile: web
+  codegen:
+    defaultPackage: iframe
+  gorm:
+    failOnError: true
+    multiTenancy:
+      mode: DISCRIMINATOR
+      tenantResolverClass: com.convertlab.multitenancy.resolver.ThreadLocalTenantResolver
+  mime:
+    disable:
+      accept:
+        header:
+          userAgents:
+            - Gecko
+            - WebKit
+            - Presto
+            - Trident
+    types:
+      all: '*/*'
+      atom: application/atom+xml
+      css: text/css
+      csv: text/csv
+      form: application/x-www-form-urlencoded
+      html:
+        - text/html
+        - application/xhtml+xml
+      js: text/javascript
+      json:
+        - application/json
+        - text/json
+      multipartForm: multipart/form-data
+      rss: application/rss+xml
+      text: text/plain
+      hal:
+        - application/hal+json
+        - application/hal+xml
+      xml:
+        - text/xml
+        - application/xml
+  urlmapping:
+    cache:
+      maxsize: 1000
+  controllers:
+    defaultScope: singleton
+  converters:
+    encoding: UTF-8
+  plugin:
+    databasemigration:
+      updateOnStart: true
+      updateOnStartFileName: changelog.groovy
+  hibernate:
+    cache:
+      queries: false
+  resources:
+    pattern: '/**'
+
+info:
+  app:
+    name: '@info.app.name@'
+    version: '@info.app.version@'
+    grailsVersion: '@info.app.grailsVersion@'
+spring:
+  main:
+    banner-mode: "off"
+  groovy:
+    template:
+      check-template-location: false
+
+# Spring Actuator Endpoints are Disabled by Default
+endpoints:
+  enabled: false
+  jmx:
+    enabled: true
+
+server:
+  port: 18023
+
+---
+endpoints:
+  jmx:
+    unique-names: true
+
+---
+service:
+  unit:
+    enable: ${service_unit_enable:true}
+goodsServer:
+  serverUrl: ${goods_internal_url:http://localhost:8069}
+customer:
+  serverUrl: ${customer_internal_url:http://localhost:8009}
+app:
+  serverUrl: ${app_internal_url:http://localhost:18011}
+redis:
+  host: 127.0.0.1
+  password:
+  port: 6379
+  poolConfig:
+    maxIdle: 10
+---
+hibernate:
+  cache:
+    queries: false
+    use_second_level_cache: false
+    use_query_cache: false
+dataSource:
+  driverClassName: com.mysql.jdbc.Driver
+  pooled: true
+  jmxExport: true
+  dbCreate: none
+  url: jdbc:mysql://localhost:3306/extapppush?useUnicode=yes&characterEncoding=UTF-8&useLegacyDatetimeCode=false&serverTimezone=UTC&zeroDateTimeBehavior=convertToNull
+  logSql: false
+  formatSql: false
+  properties:
+    jmxEnabled: true
+    initialSize: 5
+    maxActive: 25
+    minIdle: 5
+    maxIdle: 25
+    maxWait: 10000
+    maxAge: 600000
+    timeBetweenEvictionRunsMillis: 5000
+    minEvictableIdleTimeMillis: 60000
+    validationQuery: SELECT 1
+    validationQueryTimeout: 3
+    validationInterval: 15000
+    testOnBorrow: true
+    testWhileIdle: true
+    testOnReturn: false
+    jdbcInterceptors: ConnectionState
+    defaultTransactionIsolation: 2 # TRANSACTION_READ_COMMITTED
+    initSQL: "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;"
+
+---
+customerService:
+  serverUrl: ${customer_internal_url:http://localhost:8009}
+internalService:
+  serverUrl: ${internalapi_internal_url:http://localhost:8009}
+goodsServer:
+  serverUrl: ${goods_internal_url:http://localhost:8069}
+apiServer:
+  publicServerUrl: ${api_public_url:}
+  internalServerUrl: ${apiv2_internal_url:}
+
+rootDirectory:
+  asyncSegment: "/opt/spark_csv/async_segment"
+  asyncVehicle: "/opt/spark_csv/async_vehicle"
+  asyncCM: "/opt/spark_csv/async_customer"
+  returnValue: "/opt/spark_csv/return_value"
+kafkaServer:
+  bootstrap:
+    servers: ${kafkaServer_bootstrap_servers:localhost:9092}
+  asyncFile:
+    topic: "uow-async-file-v2"
+    groupId: "uow-async-file-v2-group"
+    numConsumers: 1
+  asyncList:
+    topic: "uow-async-list-v2"
+    groupId: "uow-async-list-v2-group"
+    numConsumers: 25
+  asyncVehicle:
+    topic: "uow-async-vehicle-v2"
+    groupId: "uow-async-vehicle-v2-group"
+    numConsumers: 25
+  asyncTask:
+    topic: "uow-async-task-v2"
+    groupId: "uow-async-task-v2-group"
+    numConsumers: 1
+  uowCdmIdChange:
+    topic: "uow-cdmid-change-v2"
+    groupId: "uow-cdmid-change-v2-group"
+    numConsumers: 25
+  eventNotification:
+    topic: "uow-event-notification-v2"
+    groupId: "uow-event-notification-v2-group"
+    numConsumers: 10
+  uowAsyncGoods:
+    topic: "uow-async-goods-v2"
+    groupId: "uow-async-goods-group"
+    numConsumers: 1
+  asyncCsvFile:
+    topic: "uow-async-csvFile-v2"
+    groupId: "uow-async-csvFile-v2-group"
+    numConsumers: 1
+  asyncCustomerOnce:
+    topic: "uow-async-customer-once-v2"
+    groupId: "uow-async-allPeople-v2-group"
+    numConsumers: 1
+  asyncCustomerList:
+    topic: "uow-async-customer-list-v2"
+    groupId: "uow-async-customer-list-v2-group"
+    numConsumers: 25
+  uowAsyncCsvFileCM:
+    topic: "uow-async-csvFileCM-v2"
+    groupId: "uow-async-csvFileCM-v2-group"
+    numConsumers: 1
+  uowAsyncCallBackCustomer:
+    topic: "uow-async-callBack-customer-v2"
+    groupId: "uow-async-callBack-customer-v2-group"
+    numConsumers: 1
+  uowCdmIdDelete:
+    topic: "uow-cdmid-delete-v2"
+    groupId: "uow-cdmid-delete-v2-group"
+    numConsumers: 25
+  asyncCustomerDeleteOnce:
+    topic: "uow-async-customer-delete-once-v2"
+    groupId: "uow-async-customer-delete-v2-group"
+    numConsumers: 1
+  asyncCustomerDeleteList:
+    topic: "uow-async-customer-delete-list-v2"
+    groupId: "uow-async-customer-delete-list-v2-group"
+    numConsumers: 25
+  asyncCustomerMergeOnce:
+    topic: "uow-async-customer-merge-once-v2"
+    groupId: "uow-async-customer-merge-v2-group"
+    numConsumers: 1
+  asyncCustomerMergeList:
+    topic: "uow-async-customer-merge-list-v2"
+    groupId: "uow-async-customer-merge-list-v2-group"
+    numConsumers: 15
+  cdpIdentityLog:
+    topic: "cdp-identity-log-v2"
+    groupId: "cdp-identity-log-v2-group"
+    numConsumers: 20
+  uowVehicleUpdated:
+    topic: "uow-vehicle-group-updated"
+    groupId: "uow-vehicle-group-updated-group"
+    numConsumers: 1
+
+environments:
+  development:
+    uow:
+      serviceUrl: https://uow-dev-api.lingyue-digital.com
+      tenantId: ${tenantId:2}
+    cdp:
+      serviceUrl: https://cdpdev-api.lingyue-digital.com/cdp-uow/api
+    cdpKafkaServer:
+      bootstrap:
+        servers: localhost:9092
+    cdpKafka:
+      notification:
+        topic: CDPINT_CAPP_UOW
+        groupId: cdpint-capp-uow
+        numConsumers: 1
+      asyncSegment:
+        topic: CDPDEV-UOW-NOTIFICATION
+        groupId: cdpdev-uow-notification_group
+        numConsumers: 1
+      uowCdmIdChange:
+        topic: CDPDEV-UOW-CDMID-CHANGE
+        groupId: cdpdev-uow-cdmid-change-group
+        numConsumers: 25
+  test:
+    uow:
+      serviceUrl: https://uow-dev-api.lingyue-digital.com
+      targetVehicleDestPath: "/hdfs/uow/cdp_uow_new/goods_uuid_mapping"
+      targetCustDestPath: "/hdfs/uow/cdp_uow_new/customer_identity_mapping"
+      tenantId: ${tenantId:2}
+    cdp:
+      serviceUrl: https://cdpdev-api.lingyue-digital.com/cdp-uow/api
+    cdpKafkaServer:
+      bootstrap:
+        servers: 10.85.24.113:9092,10.85.24.115:9092,10.85.24.114:9092
+    cdpKafka:
+      asyncSegment:
+        topic: CDPDEV-UOW-NOTIFICATION-V2
+        groupId: cdpdev-uow-notification_group
+        numConsumers: 1
+      uowCdmIdChange:
+        topic: CDPDEV-UOW-CDMID-CHANGE-V2
+        groupId: cdpdev-uow-cdmid-change-group
+        numConsumers: 25
+      eventNotification:
+        topic: CDPDEV-UOW-EVENT-NOTIFICATION-V2
+        groupId: cdpdev-uow-event-notification_group
+        numConsumers: 4
+      uowDataPush:
+        topic: CDPDEV-UOW-DATA-PUSH-V2
+        groupId: cdpdev-uow-data-push_group
+        numConsumers: 1
+  int:
+    uow:
+      serviceUrl: https://uowint-api.lingyue-digital.com
+      targetVehicleDestPath: "/user/root/hdfs/uow/cdp_int/goods_uuid_mapping"
+      targetCustDestPath: "/user/root/hdfs/uow/cdp_int/customer_identity_mapping"
+      tenantId: ${tenantId:2}
+    cdp:
+      serviceUrl: https://cdpint-api.lingyue-digital.com/cdp-uow/api
+    cdpKafkaServer:
+      bootstrap:
+        servers: 10.85.24.113:9092,10.85.24.115:9092,10.85.24.114:9092
+    cdpKafka:
+      asyncSegment:
+        topic: CDPINT-UOW-NOTIFICATION-V2
+        groupId: cdpint-uow-notification_group
+        numConsumers: 1
+      uowCdmIdChange:
+        topic: CDPINT-UOW-CDMID-CHANGE-V2
+        groupId: cdpint-uow-cdmid-change-group
+        numConsumers: 25
+      eventNotification:
+        topic: CDPINT-UOW-EVENT-NOTIFICATION-V2
+        groupId: cdpint-uow-event-notification_group
+        numConsumers: 4
+      uowDataPush:
+        topic: CDPINT-UOW-DATA-PUSH-V2
+        groupId: cdpint-uow-data-push_group
+        numConsumers: 1
+  stg:
+    uow:
+      serviceUrl: https://uowstg-api.lingyue-digital.com
+      targetVehicleDestPath: "/cdp_stg/goods_uuid_mapping"
+      targetCustDestPath: "/cdp_stg/customer_identity_mapping"
+      tenantId: ${tenantId:1}
+    cdp:
+      serviceUrl: https://cdpstg-api.lingyue-digital.com/cdp-uow/api
+    cdpKafkaServer:
+      bootstrap:
+        servers: 10.85.47.59:9092,10.85.47.60:9092,10.85.47.58:9092
+    cdpKafka:
+      asyncSegment:
+        topic: CDPSTG-UOW-NOTIFICATION-V2
+        groupId: cdpstg-uow-notification_group
+        numConsumers: 1
+      uowCdmIdChange:
+        topic: CDPSTG-UOW-CDMID-CHANGE-V2
+        groupId: cdpstg-uow-cdmid-change_group
+        numConsumers: 25
+      eventNotification:
+        topic: CDPSTG-UOW-EVENT-NOTIFICATION-V2
+        groupId: cdpstg-uow-event-notification_group
+        numConsumers: 4
+      uowDataPush:
+        topic: CDPSTG-UOW-DATA-PUSH-V2
+        groupId: cdpstg-uow-data-push_group
+        numConsumers: 1
+  production:
+    uow:
+      serviceUrl: https://uow-api.lingyue-digital.com
+      targetVehicleDestPath: "/user/uow_cdp2prod_EMRgw/cdp_uow/goods_uuid_mapping"
+      targetCustDestPath: "/user/uow_cdp2prod_EMRgw/cdp_uow/customer_identity_mapping"
+      tenantId: ${tenantId:5}
+    cdp:
+      serviceUrl: https://cdp-api.lingyue-digital.com/cdp-uow/api
+    cdpKafkaServer:
+      bootstrap:
+        servers: 10.85.25.215:9092,10.85.25.216:9092,10.85.25.214:9092
+    cdpKafka:
+      asyncSegment:
+        topic: CDPPROD-UOW-NOTIFICATION-V2
+        groupId: cdpprod-uow-notification_group
+        numConsumers: 1
+      uowCdmIdChange:
+        topic: CDPPROD-UOW-CDMID-CHANGE-V2
+        groupId: cdpprod-uow-cdmid-change_group
+        numConsumers: 25
+      eventNotification:
+        topic: CDPPROD-UOW-EVENT-NOTIFICATION-V2
+        groupId: cdpprod-uow-event-notification_group
+        numConsumers: 4
+      uowDataPush:
+        topic: CDPPROD-UOW-DATA-PUSH-V2
+        groupId: cdpprod-uow-data-push_group
+        numConsumers: 1
+
+hive:
+  db: ${hive_db:ods_test}
+
+hdfs:
+  master: ${hdfs_master:10.10.0.2}
+  port: ${hdfs_port:8020}
+  user: ${hdfs_user:}
+  dir: ${hdfs_dir:}
+  protection: ${hadoop_rpc_protection:authentication}
+
+kerberos:
+  enabled: ${kerberos_enabled:false}
+  krb5Path: ${krb5_conf_path:}
+  keytabPath: ${keytab_path:}
+  keytabUser: ${keytab_user:}
+
+
+
+uowSyncService:
+  idempotent:
+    enable: true
+
+vehicleGroup:
+  notify:
+    enabled: false

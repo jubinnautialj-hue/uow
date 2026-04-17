@@ -1,0 +1,23 @@
+{
+  "数值": "Number",
+  "{}属性名称": "{}Property name",
+  "属性ID ": "Property ID ",
+  "仅支持英文、数字和下划线": "Requires letters, numbers and underscores",
+  "请输入事件名称": "Please input event name",
+  "请输入事件ID": "Please input event ID",
+  "请输入正确的事件ID, 只能包含字母、数字和下划线": "Please enter the correct event ID, which can only contain letters, numbers and underscores",
+  "事件ID 已存在，请重新输入": "Event ID already exists. Please re-enter",
+  "请先输入{}属性名称": "Please input {} property name first",
+  "请输入正确的事件属性ID, 只能包含字母、数字和下划线": "Please enter the correct event property ID, which can only contain letters, numbers and underscores",
+  "存在相同的属性ID: {} ！": "Same property ID exists: {} !",
+  "已存在相同的系统属性ID: {} ！": "Same system property ID exists: {} ！",
+  "{}事件": "{} event",
+  "事件名称": "Event name",
+  "事件ID": "Event ID",
+  "事件附加属性": "Event additional property",
+  "添加文本属性": "Add text property",
+  "添加数值属性": "Add number property",
+  "添加日期属性": "Add date property",
+  "添加日期时间属性": "Add date and time property",
+  "还可以创建{}个事件属性": "You can still create {} event property(s)"
+}

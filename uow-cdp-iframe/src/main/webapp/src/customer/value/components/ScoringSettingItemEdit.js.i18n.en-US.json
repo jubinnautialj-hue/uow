@@ -1,0 +1,12 @@
+{
+  "请正确设置评分规则的参数": "Please set score rule parameter correctly",
+  "事件名称": "Event name",
+  "事件ID": "Event ID",
+  "个人邮箱": "Personal mailbox",
+  "企业邮箱": "Enterprise mailbox",
+  "配置规则": "Configure rule",
+  "评分标准": "Score standard",
+  "评分规则": "Score rule",
+  "删除该规则": "Delete this rule",
+  "{}新加一个规则": "{}Add a new rule"
+}

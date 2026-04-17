@@ -1,0 +1,59 @@
+
+@import '~@convertlab/c-design/src/color.less';
+
+.cl-layout.ext-tags {
+  background-color: @background-color;
+  .cl-layout-page{
+    padding: 0;
+  }
+}
+.cl-panel {
+  &-footer {
+    text-align: right;
+  }
+}
+
+
+.block {
+  margin-top: 20px;
+  border: solid #ffffff;
+  border-width: 1px 0 0 0;
+  // box-shadow: 0px -1px 0 0 #e2e0e0;
+  padding-bottom: 20px;
+}
+
+.setting {
+  &-title {
+    padding-top: 20px;
+    padding-left: 20px;
+    font-weight: 600;
+  }
+}
+
+.ant-input,
+.ant-select {
+  width: 200px;
+}
+
+.ant-btn-ghost {
+  color: #1C69D4;
+  background-color: transparent;
+  border-color: #1C69D4;
+}
+
+.ant-btn-ghost:hover {
+  color: rgba(57, 198, 205, 0.69);
+  border-color: rgba(57, 198, 205, 0.69);
+}
+.ext-tag-history-table {
+  .ant-pagination-options-quick-jumper {
+    display: none;
+  }
+}
+.history-result {
+  &-success {
+  }
+
+  &-failed {
+  }
+}

@@ -1,0 +1,58 @@
+@select-color: #60c6cf;
+.deal-list-item {
+  color: #444444;
+  padding: 0 25px;
+  .cus-tag {
+    font-size: 10px;
+  }
+  .deal-list-item-head {
+    cursor: pointer;
+    padding: 8px 0;
+    .ant-tag {
+      border-radius: 13px;
+    }
+    &:hover {
+      color: #7a7a7a;
+    }
+  }
+  &.deal-cancel {
+    color: #9a9a9a;
+    .deal-list-item-head:hover {
+      color: #bdbdbd;
+    }
+  }
+  .active-item {
+    color: @select-color;
+  }
+  .ant-table {
+    margin-left: 20px;
+    .ant-tag {
+      border-radius: 13px;
+    }
+    .align-left {
+      text-align: left;
+      padding-left: 12px;
+    }
+    .align-right {
+      text-align: right;
+      padding-left: 12px;
+    }
+    tr.ant-table-row:nth-child(odd) {
+      background-color: #fafbfa;
+    }
+  }
+  .space-offset {
+    margin-right: 8px;
+    display: inline-block;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    vertical-align: bottom;
+    &.wd110 {
+      max-width: 110px;
+    }
+    &.wd320 {
+      max-width: 320px;
+    }
+  }
+}

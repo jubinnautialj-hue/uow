@@ -1,0 +1,7 @@
+module.exports = require('./webpack.config.common.js')({
+    title: '彩信',
+    css: ['/css/pagev2/editor.css']
+});
+module.exports.entry.index = "./src/index.js";
+var HtmlWebpackPlugin = require('html-webpack-plugin');
+module.exports.plugins.find(p => p instanceof HtmlWebpackPlugin).options.filename = "index.html";

@@ -1,0 +1,1 @@
+export const VISUAL_MAP_MAX = 15000; // 地图标尺默认最大值

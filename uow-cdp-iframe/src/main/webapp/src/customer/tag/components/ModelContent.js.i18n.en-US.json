@@ -1,0 +1,10 @@
+{
+	"{}统计一段时间内客户身上某组内容标签的标记频次，将标记次数最高的内容标签转化为对应的客户标签": "{}Count the frequency of labeling a group of content tags on customers over a period of time, and convert the content tags with the highest number of tags into corresponding customer tags",
+	"点击查看详细说明": "Click to view detailed information",
+	"客户身上属于": "Content tags belonging to ",
+	"分组的内容标签": " group on customer",
+	"{}{}天内标记次数最多": "{0}that is tagged most in recent {1} day(s)",
+	"在最近": " ",
+	"{}{}次的将被转化为客户标签": "{0}{1} time(s) will be converted to customer tag",
+	"且至少被标记": " and is tagged at least "
+}

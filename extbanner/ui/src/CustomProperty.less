@@ -1,0 +1,22 @@
+.meta-form {
+	display: flex;
+	.ant-form-item {
+		display: flex;
+		&:not(:first-child){
+			margin-left: 20px;
+		}
+	}
+	.ant-form-item-control {
+		line-height: 44px;
+	}
+	.meta-form-item-value {
+		.ant-form-item-children {
+			.ant-select {
+				width: 240px;
+			}
+		}
+	}
+}
+.ant-radio-group:not(.cl-radio-group-vertical) .ant-radio-wrapper {
+	width: unset;
+}

@@ -1,0 +1,6 @@
+{
+  "DM Hub 电子邮件将为您提供个性化、自动化的邮件发送服务。": "DM Hub email will provide you with a personalized, automated mail delivery service.",
+  "个性化：邮件支持定时定向发送，你可以将合适的邮件内容发送至合适的人群，也可以进行邮件的A/B testing。同时DM Hub支持在邮件中插入客户属性，客户在邮件正文中能看到与自己切实相关的信息，适用于信息通知与客户关怀等场景": "Personalization: Email supports scheduled delivery, you can send the appropriate email content to the right people, or you can perform A/B testing of emails. At the same time, DM Hub supports inserting customer properties into emails, and customers can see information that is relevant to them in the email body, which is great for personalized notifications and customer care.",
+  "自动化：除了定时群发，你也可以在自动流程中选择发送邮件作为执行动作，当客户触发某个事件后自动发送邮件， 实时响应客户行为，提升营销效率": "Automation: In addition to scheduled mass sending, you can also choose to send emails as an execution action in the automation flow. When the client triggers an event, it will automatically send emails, respond to customer behavior in real time, improving marketing efficiency",
+  "申请开通": "Apply for subscription"
+}

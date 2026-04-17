@@ -1,0 +1,14 @@
+POST http://localhost:18023/email/template
+Content-Type: application/json
+
+{
+  "tenantId": 1024,
+  "templateId": "123",
+  "templateContent": "&#20320;&#22909;&#65292;&lt;span isprops=&quot;&quot;&gt;${name!&quot;&#23567;&#21487;&#29233;&quot;}&lt;/span&gt;&lt;br&gt;&lt;br&gt;&#20320;&#30340;&#37038;&#31665;&#22320;&#22336;&#26159;&#65306;&lt;span isprops=&quot;&quot;&gt;${email!&quot;&#19981;&#30693;&#36947;&#21703;&quot;}&lt;/span&gt;",
+  "emailType": "market",
+  "subject": "convertlab营销邮件",
+  "fromName": "info",
+  "aliasName": "info"
+}
+
+###

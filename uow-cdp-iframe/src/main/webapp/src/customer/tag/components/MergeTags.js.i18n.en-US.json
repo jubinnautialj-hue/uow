@@ -1,0 +1,9 @@
+{
+  "请选择要合并的标签!": "Please select the tags to be merged!",
+  "请选择合并到的标签!": "Please select the tag to merge into!",
+  "两个标签不能一样!": "The two tags cannot be the same!",
+  "合并标签": "Merge tags",
+  "将标签A合并到标签B，合并后保留B的标签规则。": "The tag A is merged into tag B, and the tag rules of B are retained after merging.",
+  "将标签：": "The tag:",
+  "合并到：": "will be merged to:"
+}

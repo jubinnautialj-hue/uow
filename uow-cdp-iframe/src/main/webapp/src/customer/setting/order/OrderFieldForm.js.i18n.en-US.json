@@ -1,0 +1,15 @@
+{
+  "订单头": "order header",
+  "订单行": "order line",
+  "请先输入字段名称": "Please enter field name first",
+  "请先输入字段ID": "Please enter field ID first",
+  "还可以创建 {} 个该类型字段": "You can still create {} more field(s) of this type",
+  "{}{}字段": "{0} {1} field",
+  "数值": "Number",
+  "时间类型": "Time type",
+  "如：1997-01-01": "e.g. 1997-01-01",
+  "如：1997-01-01 23:59:59": "e.g. 1997-01-01 23:59:59",
+  "日期和时间": "Date and time",
+  "字段名称": "Field name",
+  "字段ID": "Field ID"
+}

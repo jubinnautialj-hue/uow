@@ -1,0 +1,235 @@
+---
+grails:
+  profile: rest-api
+  codegen:
+    defaultPackage: minipush
+  gorm:
+    failOnError: true
+    multiTenancy:
+      mode: DISCRIMINATOR
+      tenantResolverClass: com.convertlab.multitenancy.resolver.ThreadLocalTenantResolver
+info:
+  app:
+    name: '@info.app.name@'
+    version: '@info.app.version@'
+    grailsVersion: '@info.app.grailsVersion@'
+spring:
+  main:
+    banner-mode: "off"
+  groovy:
+    template:
+      check-template-location: false
+
+# Spring Actuator Endpoints are Disabled by Default
+endpoints:
+  enabled: false
+  jmx:
+    enabled: true
+
+server:
+  port: 29046
+
+---
+grails:
+  databinding:
+    dateFormats:
+      - "yyyy-MM-dd'T'HH:mm:ss"
+  plugin:
+    databasemigration:
+      updateOnStart: true
+      updateOnStartFileName: changelog.groovy
+  mime:
+    disable:
+      accept:
+        header:
+          userAgents:
+            - Gecko
+            - WebKit
+            - Presto
+            - Trident
+    types:
+      all: '*/*'
+      atom: application/atom+xml
+      css: text/css
+      csv: text/csv
+      form: application/x-www-form-urlencoded
+      html:
+        - text/html
+        - application/xhtml+xml
+      js: text/javascript
+      json:
+        - application/json
+        - text/json
+      multipartForm: multipart/form-data
+      pdf: application/pdf
+      rss: application/rss+xml
+      text: text/plain
+      hal:
+        - application/hal+json
+        - application/hal+xml
+      xml:
+        - text/xml
+        - application/xml
+  urlmapping:
+    cache:
+      maxsize: 1000
+  controllers:
+    defaultScope: singleton
+  converters:
+    encoding: UTF-8
+  views:
+    default:
+      codec: html
+    gsp:
+      encoding: UTF-8
+      htmlcodec: xml
+      codecs:
+        expression: html
+        scriptlets: html
+        taglib: none
+        staticparts: none
+endpoints:
+  jmx:
+    unique-names: true
+
+---
+kafka:
+  massSendBatch:
+    topic: "uow_mini_push_mass_send_batch"
+    groupId: "uow_mini_push_mass_send_batch_group"
+    numConsumers: 5
+  massAppNotificationResult:
+    topic: "uow_mini_push_mass_send_single"
+    groupId: "uow_mini_push_mass_send_single_group"
+    numConsumers: 5
+  flowSendBatch:
+    topic: "uow_mini_push_flow_send_batch"
+    groupId: "uow_mini_push_flow_send_batch_group"
+    numConsumers: 5
+  flowSendRealtime:
+    topic: "uow_mini_push_flow_send_realtime"
+    groupId: "uow_mini_push_flow_send_realtime_group"
+    numConsumers: 5
+  massSendReport:
+    topic: "uow_mini_push_mass_send_report"
+    groupId: "uow_mini_push_mass_send_report_group"
+    numConsumers: 1
+
+---
+service:
+  unit:
+    enable: ${service_unit_enable:true}
+kafkaServer:
+  bootstrap:
+    servers: localhost:9092
+redis:
+  host: 127.0.0.1
+  password:
+  port: 6379
+  poolConfig:
+    maxIdle: 10
+suRedis:
+  host: 127.0.0.1
+  password:
+  port: 6379
+
+---
+hibernate:
+  cache:
+    queries: false
+    use_second_level_cache: false
+    use_query_cache: false
+dataSource:
+  driverClassName: com.mysql.jdbc.Driver
+  pooled: true
+  jmxExport: true
+  dbCreate: none
+  url: jdbc:mysql://localhost:3306/extapppush?useUnicode=yes&characterEncoding=UTF-8&useSSL=false&useLegacyDatetimeCode=false&serverTimezone=UTC&zeroDateTimeBehavior=convertToNull
+  logSql: false
+  formatSql: false
+  properties:
+    jmxEnabled: true
+    initialSize: 5
+    maxActive: 25
+    minIdle: 5
+    maxIdle: 25
+    maxWait: 10000
+    maxAge: 600000
+    timeBetweenEvictionRunsMillis: 5000
+    minEvictableIdleTimeMillis: 60000
+    validationQuery: SELECT 1
+    validationQueryTimeout: 3
+    validationInterval: 15000
+    testOnBorrow: true
+    testWhileIdle: true
+    testOnReturn: false
+    jdbcInterceptors: ConnectionState
+    defaultTransactionIsolation: 2 # TRANSACTION_READ_COMMITTED
+    initSQL: "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;"
+
+---
+customerService:
+  serverUrl: ${customer_internal_url:http://localhost:8009}
+
+dataExtractor:
+  serverUrl: ${data-extractor_internal_url:http://localhost:8192}
+
+cmsServer:
+  serverUrl: ${cms_internal_url:http://localhost:8067}
+---
+environments:
+  development:
+    uow:
+      tenantId: 2
+      appIdv2: cl01c41764668c65f
+      appSecretv2: 10347110aefe882691b8bb7c90f457cb0b043f62
+      serviceUrl: https://uow-dev-api.lingyue-digital.com
+      appPushKey: cl0319175b682d393
+    miniapi:
+      url: https://mybmw25api-dev.bmw-emall.cn/partner/notificationcenter/api/v2/notification/send_uow_notification
+      batchUrl: https://mybmwapi-dev.bmw-emall.cn/partner/notification/api/v2/notification/batch-send-mixed
+
+  test:
+    uow:
+      tenantId: 2
+      appIdv2: cl01c41764668c65f
+      appSecretv2: 10347110aefe882691b8bb7c90f457cb0b043f62
+      serviceUrl: https://uow-dev-api.lingyue-digital.com
+      appPushKey: cl0319175b682d393
+    miniapi:
+      url: https://mybmw25api-dev.bmw-emall.cn/partner/notificationcenter/api/v2/notification/send_uow_notification
+      batchUrl: https://mybmwapi-dev.bmw-emall.cn/partner/notification/api/v2/notification/batch-send-mixed
+  int:
+    uow:
+      tenantId: 2
+      appIdv2: cl00281777fb04ec5
+      appSecretv2: e59971cfd8e76f2109aa94d09ba2af653100b083
+      serviceUrl: https://uowint-api.lingyue-digital.com
+      appPushKey: cl0133176413d2954
+    miniapi:
+      url: https://mybmw25api-int.bmw-emall.cn/partner/notificationcenter/api/v2/notification/send_uow_notification
+      batchUrl: https://mybmwapi-int.bmw-emall.cn/partner/notification/api/v2/notification/batch-send-mixed
+
+  stg:
+    uow:
+      tenantId: 1
+      appIdv2: cl00081771ea66931
+      appSecretv2: 0d4d6cc9959e799f0fa3e7a495a4909d9ab6a9dd
+      serviceUrl: https://uowstg-api.lingyue-digital.com
+      appPushKey: cl00371771dc9e770
+    miniapi:
+      url: https://mybmw25api-stg.bmw-emall.cn/partner/notificationcenter/api/v2/notification/send_uow_notification
+      batchUrl: https://mybmwapi-stg.bmw-emall.cn/partner/notification/api/v2/notification/batch-send-mixed
+
+  production:
+    uow:
+      tenantId: 5
+      appIdv2: cl01551764677e16b
+      appSecretv2: 640a8d18e24bb58ea77c3d3b0c4751a77b015ebf
+      serviceUrl: https://uow-api.lingyue-digital.com
+      appPushKey: cl02eb1764676ea5a
+    miniapi:
+      url: https://mybmw25api.bmw-emall.cn/partner/notificationcenter/api/v2/notification/send_uow_notification
+      batchUrl: https://mybmw25api.bmw-emall.cn/partner/notification/api/v2/notification/batch-send-mixed
+
+

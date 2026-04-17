@@ -1,0 +1,59 @@
+@import '~@convertlab/c-design/src/color.less';
+
+.module-preview-block {
+  position: relative;
+  outline: 2px solid transparent;
+  cursor: pointer;
+
+  &-hover {
+    outline-color: yellow;
+  }
+
+  &-empty {
+    color: #888;
+    border-width: 2px;
+    border-style: dashed;
+    text-align: center;
+    padding: 10px;
+    cursor: pointer;
+    background-color: #ccc;
+
+    &:hover {
+      color: @primary-color;
+    }
+  }
+
+  &-insert-line-before,
+  &-insert-line-after {
+    text-align: center;
+    background: @primary-color;
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 4px;
+    opacity: 0;
+    &:before {
+      content: attr(data-content);
+      width: 100%;
+      left: 0;
+      right: 0;
+      position: absolute;
+      top: -7px;
+      width: 7em;
+      margin: auto;
+      background: @primary-color;
+      color: #fff;
+      text-align: center;
+      border-radius: 5px;
+    }
+  }
+
+  &-insert-line-after {
+    bottom: -2px;
+    // z-index: 1;
+  }
+
+  &-insert-line-before {
+    top: -2px;
+  }
+}

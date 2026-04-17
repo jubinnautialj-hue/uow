@@ -1,0 +1,24 @@
+POST http://localhost:18023/email/batch
+Content-Type: application/json
+
+{
+  "tenantId": 1024,
+  "campaignUuid": "{{$uuid}}",
+  "templateId": "123",
+  "batchId": "1223",
+  "audienceIdType": "email",
+  "domain": "edm.bmw.com.cn",
+  "data": [
+    {
+      "_audienceId": "jitao81@163.com",
+      "var1": "1234556",
+      "name": "Michael",
+      "其他变量": "其他变量的值",
+      "attr": {
+        "attr1": "1234"
+      }
+    }
+  ]
+}
+
+###

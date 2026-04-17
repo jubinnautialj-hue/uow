@@ -1,0 +1,14 @@
+{
+	"确定删除?": "Do you want to delete?",
+	"规则删除后，将删除该标签分组及包含的所有模型标签": "After the rule is deleted, the tag group and all model tags included will be deleted.",
+	"静态标签": "Static tag",
+	"手动创建或文件上传": "Manually create or file upload",
+	"智能标签": "Smart tag",
+	"规则创建，可固定周期计算": "Rule creation, fixed period calculation",
+	"模型标签": "Model tag",
+	"模型创建，可固定周期计算": "Model creation, fixed period calculation",
+	"外部标签": "External tag",
+	"外部系统生成，文件导入系统": "External system generation, file import system",
+	"如何设置": "How to set",
+	"新建标签": "Create tag"
+}

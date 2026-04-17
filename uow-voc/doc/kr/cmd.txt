@@ -1,0 +1,1 @@
+kafka-console-producer --topic dev-uow-event-KR-notification-v2 --bootstrap-server localhost:9092

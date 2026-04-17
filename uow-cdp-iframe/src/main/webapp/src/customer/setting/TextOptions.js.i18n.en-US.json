@@ -1,0 +1,16 @@
+{
+  "请输入名称": "Please enter name",
+  "名称不能重复": "Name cannot duplicate",
+  "请输入ID": "Please enter ID",
+  "ID不能重复": "ID cannot duplicate",
+  "ID和名称数量不一致": "ID and name does not match in number",
+  "增加可选项": "Add optional",
+  "仅名称{}": "Name only{}",
+  "如【喜欢的国家】：中国，美国，日本": "Such as [favorite country]: China, America, Japan",
+  "名称和ID{}": "Name and ID{}",
+  "如【喜欢的国家】，值有：CN、US、JP，可选项名称填写：中国、美国、日本，ID填写：CN、US、JP，这样筛选和分析的时候支持显示对应的名称": "Such as [Favorite country], with values: CN, US, JP, optional names: China, America, Japan, and ID: CN, US, JP, and corresponding name can be displayed in filtering and analysis",
+  "名称列表": "Name list",
+  "ID列表": "ID list:",
+  "请输入名称，每行一个": "Enter names, one on each line",
+  "请输入ID，每行一个": "Enter IDs, one on each line"
+}

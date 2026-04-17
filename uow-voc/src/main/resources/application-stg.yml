@@ -1,0 +1,22 @@
+dmhub:
+  openApi:
+    url: https://uowstg-api.lingyue-digital.com
+
+ssc:
+  tokenHost: https://service-center-api-stg.lingyue-digital.com
+  apiHost: https://business-survey-api-stg.lingyue-digital.com/business
+
+lop:
+  tokenUrl: http://10.85.40.70:8082/lopInterfacesApi/questionImport/getToken
+  apiUrl: http://10.85.40.70:8082/lopInterfacesApi/questionImport/pushData
+
+cdp:
+  kafka-bootstrap-servers: "10.85.47.59:9092,10.85.47.60:9092,10.85.47.58:9092"
+  krTenantId: 1
+  krEvent:
+    topic: "CDPSTG-UOW-EVENT-KR-NOTIFICATION-V2"
+    partitions: 10
+    replicas: 1
+    groupId: "cdpstg-uow-event-notification_group"
+    concurrency: 5
+    maxPollRecords: 100

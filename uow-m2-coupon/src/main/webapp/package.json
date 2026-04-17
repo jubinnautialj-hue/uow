@@ -1,0 +1,58 @@
+{
+  "name": "uow-m2-coupon",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "webpack",
+    "mount": "node mount.js uow-m2-coupon"
+  },
+  "files": [
+    "src"
+  ],
+  "devDependencies": {
+    "@babel/core": "^7.0.0",
+    "@babel/preset-react": "^7.0.0",
+    "@convertlab/babel-preset-es": "1.1",
+    "babel-eslint": "^9.0.0",
+    "babel-loader": "^8.0.0",
+    "css-loader": "^0.28.7",
+    "file-loader": "^1.1.11",
+    "html-webpack-plugin": "^4.4.0",
+    "less": "^2.7.3",
+    "less-loader": "^4.0.5",
+    "style-loader": "^0.19.0",
+    "uglifyjs-webpack-plugin": "^1.2.4",
+    "url-loader": "^1.0.1",
+    "eslint": "^6.7.0",
+    "eslint-plugin-babel": "^4.1.2",
+    "husky": "^1.0.0-rc.1",
+    "lint-staged": "^7.0.0",
+    "prettier": "1.11.1",
+    "prop-types": "^15.6.0",
+    "webpack": "^4.43.0",
+    "webpack-cli": "^3.3.11",
+    "webpack-dev-server": "^3.11.0",
+    "request": "*"
+  },
+  "dependencies": {
+    "@convertlab/ui_shell": "1.75",
+    "@convertlab/ui-common": "1.81",
+    "@convertlab/uilib": "1.81",
+    "@convertlab/c-design": "0.0.0",
+    "antd": "3.24.3",
+    "array-move": "^2.2.1",
+    "clipboard": "^2.0.1",
+    "echarts": "^4.2.1",
+    "jquery": "^3.5.1",
+    "jquery-ui": "^1.12.1",
+    "lodash": "^4.17.21",
+    "moment": "^2.19.1",
+    "react": "^16.11.0",
+    "react-dom": "16.11.0",
+    "react-router": "^3.0.0",
+    "react-sortable-hoc": "^1.11.0",
+    "react-table": "6.8.6",
+    "webpack-jquery-ui": "^1.0.0",
+    "react-redux": "5.0.6",
+    "redux": "^3.7.0"
+  }
+}

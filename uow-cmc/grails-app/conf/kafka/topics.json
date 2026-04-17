@@ -1,0 +1,9 @@
+[
+  {
+    "name": "cmc_msg_process",
+    "consumerServices": [
+      "uow-cmc"
+    ],
+    "partitions": 1
+  }
+]

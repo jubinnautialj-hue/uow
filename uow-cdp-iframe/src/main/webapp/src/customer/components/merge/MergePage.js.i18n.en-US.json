@@ -1,0 +1,11 @@
+{
+  "{}{} 分组,{} 客户": "{}{} group(s),{} customer(s)",
+  "{}{}相同客户 剩余待合并：": "{0} customers of same {1}, Remaining to merge:",
+  "合并": "Merge",
+  "批量合并": "Bulk merge",
+  "确定要结束本次合并吗?": "Do you want to end current merge?",
+  "结束本次合并": "End current merge",
+  "通过\"{}\"选择需要合并的客户,直接点击属性值,可选择作为合并后的保留内容": "Use \"{}\" to select the customers you want to delete. Click the property value directly to select as the remaining content after merge",
+  "输入{}查询": "Type {} to search",
+  "共{}组客户, 第{}-{}组": "Group {1}-{2} of all {0} group(s)"
+}

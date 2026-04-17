@@ -1,0 +1,9 @@
+[
+  {
+    "name": "bmwsms-batch-exchange",
+    "type": "topic"
+  },{
+    "name": "bmwsms-report-exchange",
+    "type": "topic"
+  }
+]

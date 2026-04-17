@@ -1,0 +1,23 @@
+dmhub:
+  openApi:
+    url: https://uow-dev-api.lingyue-digital.com
+
+ssc:
+  tokenHost: https://service-center-api-dev.lingyue-digital.com
+  apiHost: https://business-survey-api-dev.lingyue-digital.com/business
+
+lop:
+  tokenUrl: http://10.85.40.70:8082/lopInterfacesApi/questionImport/getToken
+  apiUrl: http://10.85.40.70:8082/lopInterfacesApi/questionImport/pushData
+
+  #cdp dev 和INT集群ip一致
+cdp:
+  kafka-bootstrap-servers: "10.85.24.113:9092,10.85.24.115:9092,10.85.24.114:9092"
+  krTenantId: 2
+  krEvent:
+    topic: "CDPDEV-UOW-EVENT-KR-NOTIFICATION-V2"
+    partitions: 10
+    replicas: 1
+    groupId: "cdpdev-uow-event-notification_group"
+    concurrency: 5
+    maxPollRecords: 100

@@ -1,0 +1,19 @@
+
+POST http://localhost:29004/flow/send
+Content-Type: application/json
+x_tenant_id: 2
+
+{
+  "hello":"xiaoman"
+}
+
+###
+
+POST https://uow-dev-app.lingyue-digital.com/dynamic/uow-modal/flow/send
+Content-Type: application/json
+Cookie:_ga=GA1.2.399075447.1625204976; _icla=9162087158361225326.1816499896; sfbShellAppLaunched=yes; sfbShellAppVersion=16.2.0.511; clientchoice=LwaClient; c__utma=9162087158361225326.1816499896.1238467299.1648540039.1649816145.4; acw_tc=2760823016531438201934044e9adb67acc1118dc8694429f1926fe803cf48; SESSION=3ac2a019-1ba1-4ac9-8663-ec76c2a7b8ff
+
+{
+  "hello":"xiaoman"
+}
+###

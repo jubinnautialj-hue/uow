@@ -1,0 +1,8 @@
+{
+  "修改为": "Modify to",
+  "置空": "Set empty",
+  "批量修改失败": "Bulk modification failed",
+  "请在输入框填写对应值": "Please fill in the corresponding value in the input box",
+  "修改客户属性可能导致满足该智能群组筛选条件的客户发生变化": "Modifying customer properties may cause customers who meet the smart group filter criteria to change",
+  "添加修改属性": "Add property modification"
+}

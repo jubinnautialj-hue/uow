@@ -1,0 +1,9 @@
+[
+  {
+    "name": "uow-async-nlp",
+    "consumerServices": [
+      "uow-common"
+    ],
+    "partitions": 4
+  }
+]

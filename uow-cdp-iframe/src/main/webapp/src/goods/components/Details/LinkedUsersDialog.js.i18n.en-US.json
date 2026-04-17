@@ -1,0 +1,8 @@
+{
+	"解除关联关系成功": "Disconnection successful",
+	"解除关联关系失败": "Failure to disassociate the association",
+	"解除关联": "dissociated",
+	"确定要解除关联关系吗？": "Are you sure you want to break the association?",
+	"关联客户({}位)": "Related customers({})",
+	"共 {} 个, 第 {}-{} 个": "Record {1}-{2} of all {0} record(s)"
+}

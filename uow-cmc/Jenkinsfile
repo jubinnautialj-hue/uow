@@ -1,0 +1,62 @@
+node {
+        def ENV = 'prod'                                 //测试为test正式为prod
+        def MODULE = 'uow-cmc'                     //服务名称
+        def REPO = 'base'                            //仓库名称
+        def IMAGE_PATH = "${ENV}/${REPO}"
+        def JAR = "uow-cmc.war"                 //需要与项目dockerfile内的包名相同
+
+        stage ('checkout'){
+            sh """
+                pwd
+                rm -rf *
+            """
+            git branch: 'master', credentialsId: 'xsio', url: 'ssh://git@gitlab.cd.xsio.cn:22222/bmw-uow/uow-cmc-test.git'       //仓库地址和分支
+            commitId = sh returnStdout: true, script: 'git rev-parse HEAD'
+            commitId = commitId.trim()
+
+            IMAGE = "${env.REGISTRY_SNAPSHOT}/${IMAGE_PATH}:${commitId}"
+        }
+
+
+        /*  stage ('build front'){                              //前端项目编译（没有可以删掉）具体编译命令可以联系项目组
+           sh '''
+                export HOME=/opt/hudson
+                . ${HOME}/.bashrc
+                cd src/main/webapp                           //前端项目相对路径
+                npm install
+                NODE_ENV=production npm run build             //NODE_ENV需要问项目组
+                rm -rf node_modules
+                cd -
+            '''
+        } */
+
+
+        stage ('build backend'){                             //后端项目编译（没有可以删掉）具体编译命令可以联系项目组
+           sh '''
+                #bypass jenkins $HOME bug
+                export HOME=/opt/hudson
+                . ${HOME}/.bashrc
+                chmod +x ./gradlew
+                ./gradlew clean
+                ./gradlew bootRepackage
+            '''
+        }
+
+
+        stage ('fasttest'){
+            echo 'fasttest for test'
+        }
+
+        stage ('package'){
+            sh """
+                export HOME=/opt/hudson
+                tree
+                docker build -t ${IMAGE} .
+                docker push ${IMAGE}
+                docker rmi ${IMAGE} || echo
+            """
+        }
+        stage ('deploy'){
+        build job: "deploycdk8withcm/master", parameters: [string(name: 'IMAGE_TAG', value: commitId), string(name: 'SERVICE_NAMES', value: REPO), string(name: 'ENV', value: ENV)]
+        }
+}

@@ -1,0 +1,14 @@
+{
+  "数值": "Number",
+  "日期和时间": "Date and time",
+  "是或否": "Yes or No",
+  "{}常用属性": "{} Regular props",
+  "{}非常用属性": "{} Normal props",
+  "{} - 手机号码是否验证": "{} - mobile is verified",
+  "{} - 邮箱是否验证": "{} - email is verified",
+  "（只读）": "(read only)",
+  "（管理来源）": "(Manage source)",
+  "设为非常用": "Set as rarely used",
+  "设为常用": "Set as frequently used",
+  "请输入属性名称或ID": "Enter property name or ID"
+}

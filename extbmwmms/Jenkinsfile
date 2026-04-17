@@ -1,0 +1,52 @@
+pipeline {
+  agent any
+  parameters {
+        choice(name: 'namespace', choices: ['test', 'prod'], description: '镜像命名空间')
+        string(name: 'tag_input', defaultValue: '', description: '部署的服务的镜像标签，一般请留空，会使用commitid)
+        booleanParam(name: 'deploy_k8s', defaultValue: true, description: '是否在Kubernetes集群发布')
+    }
+  stages {
+    stage('build frontend') {
+      steps {
+        dir('src/main/webapp') {
+          	sh '''
+                #bypass jenkins $HOME bug
+                export HOME=/opt/hudson
+                . ${HOME}/.bashrc
+                npm install
+                npm run build
+            '''
+
+        }
+      }
+    }
+    stage('build backend') {
+      steps {
+        sh '''
+        ./gradlew clean
+        ./gradlew bootRepackage'''
+      }
+    }
+    stage ('def impage_path ') {
+      steps {
+          script {
+          def gitURLcommand = 'git config --local remote.origin.url'
+          tag = tag_input ?: GIT_COMMIT
+          gitURL = sh(returnStdout: true, script: gitURLcommand).trim()
+          repoName = gitURL.split('/')[-1].split('\\.')[0]
+          IMAGE_PATH = "192.168.217.70:5101/${namespace}/extmms-extmms:${tag}"
+          echo IMAGE_PATH
+          }
+      }
+    }
+    stage ('docker') {
+      steps {
+        sh """
+            docker build -t ${IMAGE_PATH} .
+            docker push ${IMAGE_PATH}
+            docker rmi ${IMAGE_PATH} || echo
+        """
+      }
+    }
+  }
+}

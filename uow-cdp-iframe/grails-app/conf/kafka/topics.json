@@ -1,0 +1,135 @@
+[
+  {
+    "name": "uow-async-file-v2",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 1
+  },
+  {
+    "name": "uow-async-list-v2",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 50
+  },
+  {
+    "name": "uow-async-vehicle-v2",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 50
+  },
+  {
+    "name": "uow-async-task-v2",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 1
+  },
+  {
+    "name": "uow-cdmid-change-v2",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 50
+  },
+  {
+    "name": "uow-event-notification-v2",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 10
+  },
+  {
+    "name": "uow-async-goods-v2",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 1
+  },
+  {
+    "name": "uow-async-csvFile-v2",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 1
+  },
+  {
+    "name": "uow-async-customer-once-v2",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 1
+  },
+  {
+    "name": "uow-async-customer-list-v2",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 50
+  },
+  {
+    "name": "uow-async-csvFileCM-v2",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 1
+  },
+  {
+    "name": "uow-async-callBack-customer-v2",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 1
+  },
+  {
+    "name": "uow-cdmid-delete-v2",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 50
+  },
+  {
+    "name": "uow-async-customer-delete-once-v2",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 1
+  },
+  {
+    "name": "uow-async-customer-delete-list-v2",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 50
+  },
+  {
+    "name": "uow-async-customer-merge-once-v2",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 1
+  },
+  {
+    "name": "uow-async-customer-merge-list-v2",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 30
+  },
+  {
+    "name": "cdp-identity-log-v2",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 40
+  },
+  {
+    "name": "uow-vehicle-group-updated",
+    "consumerServices": [
+      "uow-cdp-iframe"
+    ],
+    "partitions": 1
+  }
+]

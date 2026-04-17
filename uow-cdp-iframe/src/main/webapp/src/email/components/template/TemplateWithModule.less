@@ -1,0 +1,74 @@
+@import '../../../mktapp/fix.less';
+
+.cl-layout-content-vertical {
+  height: 100%;
+}
+
+.template-with-module {
+  &-title-bar {
+    height: 82px;
+    min-width: 100px;
+    background-color: #fff;
+    box-shadow: 0px 2px 3px 0px rgba(0, 0, 0, 0.05);
+    z-index: 1;
+    flex-wrap: nowrap;
+
+    .template-with-module-left {
+      height: 100%;
+      flex-wrap: nowrap;
+      padding: 10px;
+
+      .ant-typography {
+        margin-left: 5px;
+      }
+
+      .icon-button {
+        display: flex;
+        align-items: center;
+      }
+    }
+  }
+
+  &-left,
+  &-right {
+    max-width: 500px;
+    min-width: 280px;
+    width: 15%;
+  }
+
+  &-center {
+    width: 60%;
+    // min-width: 500px;
+    flex: 1;
+  }
+
+  &-step0 {
+    .template-with-module-right,
+    .ant-divider.full {
+      visibility: hidden;
+    }
+  }
+
+  .ant-divider.full {
+    height: 100%;
+    border-right: 1px solid #dde6e9;
+    margin: 0;
+  }
+
+  .cke_editor_cl-email-editor {
+    box-shadow: none;
+    border: none;
+
+    .cke_bottom {
+      display: none;
+    }
+  }
+
+  .ant-steps {
+    padding: 10px 0;
+
+    .ant-steps-item-title {
+      line-height: 1;
+    }
+  }
+}

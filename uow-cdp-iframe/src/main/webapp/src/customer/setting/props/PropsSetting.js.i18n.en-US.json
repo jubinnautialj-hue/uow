@@ -1,0 +1,6 @@
+{
+  "程心": "程心",
+  "中国": "China",
+  "客户属性主要是利用一些字段来完善客户名片信息，你可以根据企业实际营销场景添加新的属性。 支持的属性字段类型主要有文本类型、数字类型和日期类型，系统提供的默认属性不允许修改。": "Customer property basically use some fields to complete customer namecard information. You can add new properties based on your enterprise' actual marketing scenes. Text, number and date types are supported as property types. System default properties cannot be modified.",
+  "如左图所示，常用的属性将直接展示，而未被设为常用的属性将被折叠到『显示更多属性』中，需要通过展开的方式查看。（部分属性如姓名、手机号、客户阶段将直接显示在显著位置）": "As shown in the figure on the left, frequently used properties will be displayed directly, while those properties not set as frequently used will be folded to display more properties, and you will need expand to view them. (some properties such as name, mobile number and customer stage will be displayed in a prominent position directly)"
+}

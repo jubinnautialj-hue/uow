@@ -1,0 +1,12 @@
+{
+  "群组名称不能为空": "Group name cannot be empty",
+  "编辑智能群组": "Edit smart group",
+  "新建智能群组": "Create smart group",
+  "• {}筛选条件以及关联客户的条件将作为智能群组过滤条件，每天凌晨进行计算圈群，保存的智能群组既有{}，也有关联的客户": "• {} filter criteria and associated customer criteria will be used as smart group filter criteria. It will be calculated every morning. The saved smart group contains both goods and associated customers",
+  "• {}存在满足以下条件的关联客户时，才会被添加至群组": "• {} will only be added to group when it has associated customers meeting following criteria",
+  "智能群组名称": "Smart group name",
+  "请输入群组名称": "Enter group name",
+  "智能群组条件": "Smart group criteria",
+  "选择关联客户": "Select associated customers",
+  "限制关联的客户": "Constrain associated customers"
+}

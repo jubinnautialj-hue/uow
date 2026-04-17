@@ -1,0 +1,50 @@
+@import 'view';
+@import '~@convertlab/c-design/src/color.less';
+@import '~@convertlab/c-design/src/size.less';
+
+.target-group-ab-test {
+  p {
+    line-height: 26px;
+  }
+
+  .abTest-title {
+    font-weight: bold;
+    text-align: right;
+  }
+
+  .ant-alert {
+    margin-bottom: @cl-margin-base;
+  }
+  .p-l-0{
+    padding-left: 0;
+  }
+}
+
+.move-out {
+  .ant-alert {
+    margin-bottom: @cl-margin-base;
+  }
+}
+
+.status-processing {
+  color: @processing-color;
+}
+
+[contenteditable]:focus {
+  outline: none;
+}
+
+.export-customer-props {
+  .ant-checkbox-wrapper {
+    line-height: 32px;
+    margin-top: 5px;
+
+    .ant-checkbox + span {
+      padding-right: 0;
+    }
+  }
+}
+
+.m-b-10 {
+  margin-bottom: @cl-margin-small;
+}

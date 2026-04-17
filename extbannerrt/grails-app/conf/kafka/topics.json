@@ -1,0 +1,10 @@
+[
+  {
+    "name": "extbanner_refresh_model",
+    "consumerServices": [
+      "extbannerrt"
+    ],
+    "partitions": 1,
+    "broadcast": true
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "保留较早的时间": "Preserve earlier time",
+  "保留较晚的时间": "Preserve later time",
+  "保留较大的数值": "Preserve larger number",
+  "保留较小的数值": "Preserve smaller number",
+  "两个数值相加": "Add 2 numbers",
+  "靠上面的属性值在客户合并时将优先保留": "Upper property values will be preserved",
+  "请输入属性值！": "Please enter property value!",
+  "请输入发送规则！": "Please enter send rule!",
+  "修改成功！": "Modified successfully!",
+  "添加成功！": "Added successfully!",
+  "{}{}属性规则": "{0}{1} property rule",
+  "客户属性": "Customer properties",
+  "合并规则": "Merge rule",
+  "请输入属性值": "Please enter property value"
+}

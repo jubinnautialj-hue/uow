@@ -1,0 +1,193 @@
+---
+grails:
+  profile: web
+  codegen:
+    defaultPackage: cmc
+  gorm:
+    reactor:
+      # Whether to translate GORM events into Reactor events
+      # Disabled by default for performance reasons
+      events: false
+  resources:
+    pattern: '/**'
+info:
+  app:
+    name: '@info.app.name@'
+    version: '@info.app.version@'
+    grailsVersion: '@info.app.grailsVersion@'
+spring:
+  jmx:
+    unique-names: true
+  main:
+    banner-mode: "off"
+  groovy:
+    template:
+      check-template-location: false
+  devtools:
+    restart:
+      additional-exclude:
+        - '*.gsp'
+        - '**/*.gsp'
+        - '*.gson'
+        - '**/*.gson'
+        - 'logback.groovy'
+        - '*.properties'
+
+---
+grails:
+  databinding:
+    dateFormats:
+      - "yyyy-MM-dd'T'HH:mm:ss"
+  plugin:
+    databasemigration:
+      updateOnStart: true
+      updateOnStartFileName: changelog.groovy
+  mime:
+    disable:
+      accept:
+        header:
+          userAgents:
+            - Gecko
+            - WebKit
+            - Presto
+            - Trident
+    types:
+      all: '*/*'
+      atom: application/atom+xml
+      css: text/css
+      csv: text/csv
+      form: application/x-www-form-urlencoded
+      html:
+        - text/html
+        - application/xhtml+xml
+      js: text/javascript
+      json:
+        - application/json
+        - text/json
+      multipartForm: multipart/form-data
+      pdf: application/pdf
+      rss: application/rss+xml
+      text: text/plain
+      hal:
+        - application/hal+json
+        - application/hal+xml
+      xml:
+        - text/xml
+        - application/xml
+  urlmapping:
+    cache:
+      maxsize: 1000
+  controllers:
+    defaultScope: singleton
+  converters:
+    encoding: UTF-8
+  views:
+    default:
+      codec: html
+    gsp:
+      encoding: UTF-8
+      htmlcodec: xml
+      codecs:
+        expression: html
+        scriptlet: html
+        taglib: none
+        staticparts: none
+management:
+  endpoints:
+    jmx:
+      unique-names: true
+
+---
+management:
+  endpoints:
+    enabled-by-default: true
+    web:
+      exposure:
+        include: prometheus,health,info
+    metrics:
+      tags:
+        application: uow-cmc
+server:
+  port: 18029
+
+redis:
+  host: 127.0.0.1
+  password:
+  port: 6379
+  poolConfig:
+    maxIdle: 10
+
+hibernate:
+  cache:
+    queries: false
+    use_second_level_cache: false
+    use_query_cache: false
+dataSource:
+  driverClassName: com.mysql.jdbc.Driver
+  pooled: true
+  jmxExport: true
+  dbCreate: none
+  url: jdbc:mysql://localhost:3306/extplugin?useUnicode=yes&useSSL=false&characterEncoding=UTF-8&useLegacyDatetimeCode=false&serverTimezone=UTC&zeroDateTimeBehavior=convertToNull
+  logSql: false
+  formatSql: false
+  properties:
+    jmxEnabled: true
+    initialSize: 5
+    maxActive: 25
+    minIdle: 5
+    maxIdle: 25
+    maxWait: 10000
+    maxAge: 600000
+    timeBetweenEvictionRunsMillis: 5000
+    minEvictableIdleTimeMillis: 60000
+    validationQuery: SELECT 1
+    validationQueryTimeout: 3
+    validationInterval: 15000
+    testOnBorrow: true
+    testWhileIdle: true
+    testOnReturn: false
+    jdbcInterceptors: ConnectionState
+    defaultTransactionIsolation: 2 # TRANSACTION_READ_COMMITTED
+    initSQL: "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;"
+
+kafkaServer:
+  bootstrap:
+    servers: ${kafkaServer_bootstrap_servers:localhost:9092}
+  cmc:
+    topic: "cmc_msg_process"
+    groupId: "cmc_msg_process-group"
+    numConsumers: 1
+dmhub:
+  serverUrl: ${dmhub_serverUrl:demo}
+  clientId: ${dmhub_clientId:demo}
+  clientSecret: ${dmhub_clientSecret:demo}
+
+dataKeyAdapter:
+  serverUrl: ${data-keyadapter_internal_url:http://localhost:13336}
+cmsService:
+  serverUrl: ${cms_internal_url:http://localhost:8067}
+
+
+
+
+environments:
+  development:
+    uow:
+      serviceUrl: https://uow-dev-api.lingyue-digital.com
+      tenantId: 2
+  test:
+    uow:
+      serviceUrl: https://uow-dev-api.lingyue-digital.com
+      tenantId: 2
+  int:
+    uow:
+      serviceUrl: https://uowint-api.lingyue-digital.com
+      tenantId: 2
+  stg:
+    uow:
+      serviceUrl: https://uowstg-api.lingyue-digital.com
+      tenantId: 1
+  production:
+    uow:
+      serviceUrl: https://uow-api.lingyue-digital.com
+      tenantId: 5

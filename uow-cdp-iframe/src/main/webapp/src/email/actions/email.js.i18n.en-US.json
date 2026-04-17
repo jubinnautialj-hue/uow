@@ -1,0 +1,10 @@
+{
+  "邮件发送配额不足, 请充值": "Mail quota has run out. Please recharge",
+  "未知异常，请联系管理员协助处理。": "Unknown error. Please contact the administrator.",
+  "邮件地址错误，发送失败。": "Mail address error. Send failed.",
+  "邮件发送额度不足，请充值。": "Mail quota has run out. Please recharge.",
+  "申请充值邮件配额": "Apply for mail quota recharge",
+  "你好，我是XXXXX公司的DM Hub用户，我的登陆用户名是：xxxxxxxx，在使用的时候发现邮件配额不足，现申请充值邮件1,000,000封，谢谢。": "Hello, I am a DM Hub user of XXXXX company. My login user name is: xxxxxxxx. I found that the mail quota is insufficient. I am applying for a 1,000,000 recharge. Thank you.",
+  "打开邮件": "Open mail",
+  "点击链接": "Click link"
+}

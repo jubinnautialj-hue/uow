@@ -1,0 +1,15 @@
+{
+	"客户活跃度": "Customer activity",
+	"客户7天活跃度": "Customer 7-day activity",
+	"客户30天活跃度": "Customer 30-day activity",
+	"计算失败": "Calculation failed",
+	"使用该模型标签需要计算人数超过100人。": "This model tag requires a people number larger than 100.",
+	"该模型按照活跃度的排名从高到低进行排列，客户可以根据排名进行活跃度标签的设置。": "The model is ranked from high to low according to the ranking of the activity, and the customer can set the activity tag according to the ranking.",
+	"选择计算的活跃度类型": "Select the calculated activity type",
+	"标签设置：": "Tag setting:",
+	"显示区间对应活跃度": "Show range corresponding activity",
+	"区间{}:": "Range{}:",
+	"活跃度排名前{}": "Top active {}",
+	"活跃度分数：{} ~ {}": "Activity score：{0} ~ {1}",
+	"增加区间": "Add range"
+}

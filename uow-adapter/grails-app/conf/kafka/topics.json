@@ -1,0 +1,51 @@
+[
+  {
+    "name": "uow-message_send",
+    "consumerServices": [
+      "uow-adapter"
+    ],
+    "partitions": 4
+  },
+  {
+    "name": "uow-user_car",
+    "consumerServices": [
+      "uow-adapter"
+    ],
+    "partitions": 4
+  },
+  {
+    "name": "uow-event-map",
+    "consumerServices": [
+      "uow-adapter"
+    ],
+    "partitions": 4
+  },
+  {
+    "name": "uow-voucher_event",
+    "consumerServices": [
+      "uow-adapter"
+    ],
+    "partitions": 4
+  },
+  {
+    "name": "uow-trigger",
+    "consumerServices": [
+      "uow-adapter"
+    ],
+    "partitions": 1
+  },
+  {
+    "name": "uow-spring-campaign",
+    "consumerServices": [
+      "uow-adapter"
+    ],
+    "partitions": 1
+  },
+  {
+    "name": "uow-ubr",
+    "consumerServices": [
+      "uow-adapter"
+    ],
+    "partitions": 4
+  }
+]

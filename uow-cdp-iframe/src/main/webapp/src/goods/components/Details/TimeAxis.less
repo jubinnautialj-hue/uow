@@ -1,0 +1,238 @@
+@import '~@convertlab/c-design/src/color.less';
+.vertical-timeline {
+  position: relative;
+
+  &:before {
+    content: '';
+    left: 157px;
+    width: 2px;
+    top: 25px;
+    bottom: 0;
+    background-color: @border-color-split;
+    position: absolute;
+  }
+
+  .timeline-group {
+    margin: 10px 0;
+  }
+
+  p {
+    word-break: break-all;
+  }
+}
+
+.axis-title {
+  line-height: 38px;
+  font-size: 14px;
+  color: #999;
+  margin-bottom: 20px;
+}
+
+.ant-cascader-menu {
+  max-width: 200px;
+}
+
+.selected-event {
+  margin: 5px 0;
+  padding: 10px;
+  border: 1px solid #e7eaec;
+  background: @background-color-thin;
+  border-radius: 3px;
+  border-left: 3px solid #1c84c6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  span {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    width: 180px;
+    white-space: pre;
+  }
+}
+
+.data-filter.ant-popover {
+  z-index: 1030;
+}
+
+.vertical-timeline-block {
+  display: flex;
+  margin: 10px 0;
+
+  .vertical-date {
+    margin: 0 4px;
+    flex: 0 0 130px;
+
+    &.time {
+      text-align: right;
+      font-size: 12px;
+      padding-right: 10px;
+      margin-top: 10px;
+      color: @heading-color;
+    }
+
+    &.day {
+      height: 30px;
+      line-height: 30px;
+      background-color: @background-color-thin;
+      text-align: center;
+      font-size: 14px;
+      color: #4f7278;
+      border-radius: 3px;
+    }
+
+    .fa {
+      margin: 0 5px;
+    }
+  }
+
+  .vertical-timeline-icon {
+    position: relative;
+    vertical-align: top;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 40px;
+    margin-right: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    background: #fff;
+    color: #f1f1f1;
+
+    &.noicon {
+      margin: 15px 38px 0px 14px;
+      flex: 0 0 12px;
+      width: 12px;
+      height: 12px;
+      background-color: @border-color-split;
+      border: 2px solid #fff;
+
+      &.time-node {
+        background: #76bad5;
+        width: 10px;
+        height: 10px;
+        flex: 0 0 10px;
+      }
+    }
+  }
+
+  .vertical-timeline-content {
+    position: relative;
+    margin-left: 0px;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    background: @background-color-thin;
+    border-radius: 0.25em;
+    padding: 20px;
+
+    &.is_system {
+      background: #eff3f6;
+      padding: 10px 20px;
+
+      .credit {
+        top: 17px;
+      }
+    }
+
+    &:before {
+      content: '';
+      position: absolute;
+      top: 16px;
+      right: 100%;
+      height: 0;
+      width: 0;
+      border: 7px solid transparent;
+      border-right: 7px solid #f5f5f5;
+    }
+
+    &-label {
+      margin-top: 10px;
+      border-top: 1px solid @border-color-split;
+      padding-top: 10px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+
+      .anticon {
+        font-size: 16px;
+        color: #a5cdcd;
+        margin-bottom: 3px;
+      }
+
+      .ant-tag {
+        background-color: #a5cdcd;
+        color: #fff;
+        border-radius: 20px;
+        border-color: #a5cdcd;
+        font-size: 10px;
+        line-height: 16px;
+        height: 18px;
+        margin-bottom: 3px;
+      }
+    }
+
+    .evtype {
+      font-size: 12px;
+      width: 50%;
+      margin: 2px 0;
+    }
+
+    .evt-name {
+      font-size: 14px;
+      padding-right: 25px;
+      word-break: break-all;
+      color: @text-color;
+    }
+
+    .source-line {
+      color: @heading-color;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: start;
+
+      span {
+        padding-right: 40px;
+      }
+    }
+
+    .credit {
+      position: absolute;
+      right: 5px;
+      padding: 0 6px;
+      border-radius: 5px;
+      height: 16px;
+      font-size: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      &,
+      i {
+        cursor: default;
+      }
+    }
+
+    p {
+      width: 100%;
+      margin: 2px 0;
+    }
+  }
+
+  .anticon {
+    margin-right: 10px;
+  }
+
+  .can-click {
+    cursor: pointer;
+  }
+}
+
+.ant-popover-inner-content {
+  min-width: 400px;
+  max-width: 500px;
+  word-break: break-all;
+}

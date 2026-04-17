@@ -1,0 +1,18 @@
+{
+  "域名不合法": "Domain name is invalid",
+  "手机格式不合法": "Phone number format is invalid",
+  "如何配置": "How to configure",
+  "导出配置信息": "Export configuration",
+  "提交验证": "Submit for verification",
+  "验证结果将在1-3天内以短信的方式通知到下方填写到联系人{}": "The verification result will be notified by SMS within 1-3 days to the contact below.{}",
+  "联系人手机": "Contact phone",
+  "域名：{}": "Domain: {}",
+  "设置发信域名， 如：convertlab.com": "Set outgoing domain name, such as: convertlab.com",
+  "添加域名": "Add domain",
+  "设置域名": "Set domain",
+  "只有SPF、DKIM、MX三项全部验证通过才能使用该发信域名": "This mailing domain is only available when SPF, DKIM, and MX are all verified",
+  "域名DNS配置和验证不会即时生效，可能需要几十分钟或几小时": "Domain name DNS configuration and verification will not take effect immediately and may take some time (from 10 mins to a couple of hours)",
+  "邮件 - 域名配置": "Mail - Domain configuration",
+  "域名可由英文字母、数字、-（中横线）构成，不能使用空格及特殊字符（如!、$、&、？、_等）, 不能含有中文": "The domain name can be composed of English letters, numbers, and - (dash). Spaces and special characters (such as !, $, &, ?, _, etc.) are not allowed. Chinese characters are also not allowed",
+  "由于企业有效域名等特殊性，不建议您创建企业邮箱域名作为发信域名，可以创建与企业有效域名不同的子域": "Due to the special nature of the enterprise's valid domain name, it is not recommended that you create a corporate email domain name as the outgoing domain name. You can create a subdomain that is different from the valid domain name of the enterprise"
+}

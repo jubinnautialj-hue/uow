@@ -1,0 +1,22 @@
+{
+  "数值": "Number",
+  "订单头": "order header",
+  "订单行": "order line",
+  "字段名称已经存在": "Field name already exists",
+  "字段ID已经存在": "Field ID already exists",
+  "{}{}字段成功": "{1} field {0}ed successfully",
+  "删除{}字段成功": "{} field deleted successfully",
+  "字段名称": "Field name",
+  "字段ID": "Field ID",
+  "确定删除{}字段？": "Do you want to delete {} field?",
+  "如何设置": "How to set",
+  "订单设置": "Order setting",
+  "DM Hub支持接入多个渠道的客户订单，系统预设了一些订单字段信息，为了支持更多商城的订单信息收集，DM Hub也支持了用户自定义订单的字段信息。": "DM hub supports connection with customer orders from multiple channels. The system preset some order field information. In order to support the collection of order information from more shopping malls, DM hub also supports the user-defined order field information.",
+  "订单头字段": "Order header field",
+  "显示设置": "Display setting",
+  "新建订单头字段": "New order header field",
+  "订单行字段": "Order line field",
+  "新建订单行字段": "New order line field",
+  "删除字段": "delete field",
+  "检测到分析自定义指标中存在该字段，删除该字段会同时删除对应的自定义指标，确定是否删除。删除后无法恢复": "Detect the presence of this field in the analysis custom measures, delete this field will delete the corresponding custom measures, determine whether to delete. Unable to recover after deletion"
+}

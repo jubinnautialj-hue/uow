@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: kafka-consumer
+  profiles:
+    active: default
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: demo
+

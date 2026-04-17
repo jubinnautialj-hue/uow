@@ -1,0 +1,251 @@
+@import '~@convertlab/c-design/src/size';
+@import '~@convertlab/c-design/src/color.less';
+
+.hide {
+  display: none;
+}
+
+.mb10 {
+  margin-bottom: 10px;
+}
+
+.mb20 {
+  margin-bottom: 20px;
+}
+
+p {
+  margin: 0;
+}
+
+.page-button-bar.cl-button-group {
+  text-align: right;
+  margin-bottom: @cl-margin-base;
+}
+
+.cl-customer-list {
+  .cl-panel-head-title {
+    margin-bottom: 0;
+  }
+
+  .cl-panel-head {
+    font-size: 14px;
+  }
+}
+
+.f-cb::after {
+  content: '';
+  clear: both;
+  display: block;
+  visibility: hidden;
+  height: 0;
+}
+
+.f-fl {
+  float: left;
+}
+
+.f-fr {
+  float: right;
+}
+
+.f-dib {
+  display: inline-block;
+}
+
+.f-db {
+  display: block;
+}
+
+.f-tar {
+  text-align: right;
+}
+
+.f-tac {
+  text-align: center;
+}
+
+.f-vm {
+  vertical-align: middle;
+}
+
+.f-curd {
+  cursor: default;
+}
+
+.f-toe {
+  overflow: hidden;
+  word-wrap: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+}
+
+.color-blue {
+  color: #1C69D4;
+}
+
+.color-red {
+  color: #ff7373;
+}
+
+.marL10 {
+  margin-left: 10px;
+}
+
+.marL5 {
+  margin-left: 5px;
+}
+
+.marB10 {
+  margin-bottom: 10px;
+}
+
+.marB20 {
+  margin-bottom: 20px;
+}
+
+.marB40 {
+  margin-bottom: 40px;
+}
+
+.marB5 {
+  margin-bottom: 5px;
+}
+
+.fz14 {
+  font-size: 14px;
+}
+
+.w80 {
+  width: 80px;
+}
+
+.w120 {
+  width: 120px;
+}
+
+.fade-in-right {
+  animation-duration: 0.4s;
+  animation-name: fade-in-right;
+}
+
+@keyframes fade-in-right {
+  0% {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fade-out-right {
+  animation-duration: 0.4s;
+  animation-name: fade-out-right;
+}
+
+@keyframes fade-out-right {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}
+
+.cl-avatar {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+
+  .wechat-icon {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    text-align: center;
+    margin-right: 10px;
+
+    img {
+      width: 42px;
+      height: 42px;
+      margin-left: -2px;
+      margin-top: -2px;
+      border: 2px solid #fff;
+      -moz-box-shadow: 0px 3px 8px #b3b2b2;
+      -webkit-box-shadow: 0px 3px 8px #b3b2b2;
+      box-shadow: 0px 3px 8px #b3b2b2;
+      border-radius: 50%;
+    }
+  }
+}
+
+.goods-avatar {
+  display: flex;
+  align-items: center;
+
+  .ant-avatar {
+    margin-right: 10px;
+  }
+
+  .wechat-icon {
+    position: relative;
+    max-width: 90px;
+    height: 40px;
+    text-align: center;
+    margin-right: 10px;
+    border-radius: 2px;
+
+    img {
+      max-width: 90px;
+      height: 42px;
+      margin-left: -2px;
+      margin-top: -2px;
+      border: 2px solid #fff;
+      -moz-box-shadow: 0px 3px 8px #b3b2b2;
+      -webkit-box-shadow: 0px 3px 8px #b3b2b2;
+      box-shadow: 0px 3px 8px #b3b2b2;
+      border-radius: 2px;
+    }
+  }
+}
+
+.w60p {
+  width: 60%;
+}
+
+.cl-left-menu.expand .ant-menu-dark.ant-menu-inline .ant-menu-item-selected {
+  width: unset;
+}
+
+.customer-filter {
+  margin-bottom: @cl-margin-base;
+
+  .ant-card-body {
+    .simple-area {
+      background-color: #eef7fe;
+      padding: @cl-margin-base;
+      border: 1px solid #d8e3eb;
+    }
+  }
+
+  .ant-card-actions {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+.ant-card,
+.ant-table-wrapper {
+  margin-bottom: @cl-margin-base;
+}
+
+.inmodal .ant-form-horizontal .cl-analytics-filter  .cl-date-selection {
+    margin-top: 0.5em;
+    margin-left: 5px;
+}

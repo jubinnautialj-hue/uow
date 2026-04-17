@@ -1,0 +1,168 @@
+buildscript {
+    repositories {
+        mavenLocal()
+        maven { url "https://repo.grails.org/grails/core" }
+        mavenCentral()
+    }
+    dependencies {
+        classpath "org.grails:grails-gradle-plugin:$grailsVersion"
+        classpath "org.grails.plugins:hibernate5:${gormVersion - ".RELEASE"}"
+        classpath "com.bertramlabs.plugins:asset-pipeline-gradle:2.15.1"
+        classpath 'org.grails.plugins:database-migration:3.1.0'
+    }
+}
+
+version "0.1"
+group "uow.common.test"
+
+apply plugin: "eclipse"
+apply plugin: "idea"
+apply plugin: "war"
+apply plugin: "org.grails.grails-web"
+apply plugin: "asset-pipeline"
+apply plugin: "org.grails.grails-gsp"
+
+def branch = System.getProperty("branch") ?: "master"
+def repo = branch == "master" ? "xsio-test" : "xsio-jar"
+
+
+repositories {
+    mavenLocal()
+    maven { url "https://repo.grails.org/grails/core" }
+    maven { url "http://mvn.gt.igexin.com/nexus/content/repositories/releases" }
+    maven { url "https://maven.aliyun.com/repository/public" }
+    mavenCentral()
+    maven {
+        name "public"
+        credentials {
+            username System.getenv("MAVEN_USR")
+            password System.getenv("MAVEN_PSW")
+        }
+        url "http://nexus.xsio.cn/repository/xsio-jar"
+    }
+    maven {
+        name "public"
+        credentials {
+            username System.getenv("MAVENCD_USR")
+            password System.getenv("MAVENCD_PSW")
+        }
+        url "http://nexus.xsio.cn/repository/${repo}"
+    }
+    maven {
+        name "public"
+        credentials {
+            username System.getenv("MAVENCD_USR")
+            password System.getenv("MAVENCD_PSW")
+        }
+        url "http://nexus.cd.xsio.cn/repository/xsio-cd"
+    }
+}
+
+configurations {
+    developmentOnly
+    runtimeClasspath {
+        extendsFrom developmentOnly
+    }
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "com.convertlab:hub-bom:1.92.0"
+    }
+}
+dependencies {
+//    compile "com.convertlab.cd:common:0.2.+"
+    compile("com.convertlab:common:1.92.0")
+    compile("com.convertlab:error-code:1.92.0")
+//    compile "com.convertlab:common:${branch}.+"
+//    compile "com.convertlab.cd:common:0.2.+"
+//    compile "com.convertlab:error-code:${branch}.+"
+
+//    compile("net.wemediacn:moreMmsPackage:1.0.0@jar")
+//    compile("net.wemediacn:test:1.0.0@jar")
+//    compile("net.wemediacn:mms-td:1.0.0@jar")
+
+    compile "org.springframework.boot:spring-boot-starter-logging"
+//    compile "redis.clients:jedis:3.7.0"
+    compile "org.springframework.boot:spring-boot-autoconfigure"
+    compile "org.grails:grails-core"
+    compile "org.springframework.boot:spring-boot-starter-actuator"
+    compile "org.springframework.boot:spring-boot-starter-tomcat"
+    compile "org.grails:grails-web-boot"
+    compile "org.grails:grails-logging"
+    compile "org.grails:grails-plugin-rest"
+    compile "org.grails:grails-plugin-databinding"
+    compile "org.grails:grails-plugin-i18n"
+    compile "org.grails:grails-plugin-services"
+    compile "org.grails:grails-plugin-url-mappings"
+    compile "org.grails:grails-plugin-interceptors"
+    compile "org.grails.plugins:cache"
+    compile "org.grails.plugins:async"
+    compile "org.grails.plugins:scaffolding"
+    compile "org.grails.plugins:events"
+    compile "org.grails.plugins:hibernate5"
+    compile "org.hibernate:hibernate-core:5.1.16.Final"
+    compile "org.grails.plugins:gsp"
+    console "org.grails:grails-console"
+    profile "org.grails.profiles:web"
+    runtime "org.glassfish.web:el-impl:2.1.2-b03"
+    runtime "com.h2database:h2"
+    runtime "org.apache.tomcat:tomcat-jdbc"
+    runtime "com.bertramlabs.plugins:asset-pipeline-grails:2.15.1"
+    testCompile "org.grails:grails-gorm-testing-support"
+    testCompile "org.grails.plugins:geb"
+    testCompile "org.grails:grails-web-testing-support"
+    testCompile "org.grails.plugins:geb:1.1.2"
+    testRuntime "org.seleniumhq.selenium:selenium-htmlunit-driver:2.47.1"
+    testRuntime "net.sourceforge.htmlunit:htmlunit:2.18"
+    testRuntime "org.seleniumhq.selenium:selenium-chrome-driver:2.47.1"
+    compile "org.grails.plugins:quartz:2.0.12"
+
+    compile 'mysql:mysql-connector-java'
+    compile "net.logstash.logback:logstash-logback-encoder"
+    compile "ch.qos.logback:logback-classic"
+    compile "org.apache.kafka:kafka-clients"
+    compile 'io.micrometer:micrometer-registry-prometheus:1.7.0'
+    compile 'io.micrometer:micrometer-core:1.7.1'
+    compile 'com.pasam.gradle.buildinfo:com.pasam.gradle.buildinfo.gradle.plugin:0.1.3'
+    compile("com.convertlab:api-sdk:1.92.0")
+    compile 'org.grails.plugins:database-migration:3.1.0'
+    compile 'org.liquibase:liquibase-core:3.10.1'
+    compile "com.convertlab:common-crypto-client:2.2-lts.2"
+
+}
+
+bootRun {
+    jvmArgs('-Dspring.output.ansi.enabled=always')
+    addResources = true
+    String springProfilesActive = 'spring.profiles.active'
+    systemProperty springProfilesActive, System.getProperty(springProfilesActive)
+}
+
+tasks.withType(Test) {
+    systemProperty "geb.env", System.getProperty('geb.env')
+    systemProperty "geb.build.reportsDir", reporting.file("geb/integrationTest")
+    systemProperty "webdriver.chrome.driver", System.getProperty('webdriver.chrome.driver')
+    systemProperty "webdriver.gecko.driver", System.getProperty('webdriver.gecko.driver')
+}
+
+war {
+    baseName = "uow-common"
+    version = "latest"
+}
+
+
+assets {
+    minifyJs = true
+    minifyCss = true
+}
+sourceSets {
+    main {
+        resources {
+            srcDir 'grails-app/migrations'
+        }
+    }
+}
+grails {
+    pathingJar = true
+}

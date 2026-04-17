@@ -1,0 +1,57 @@
+[
+  {
+    "name": "mms_import_customers",
+    "consumerServices": [
+      "uow-mms"
+    ],
+    "partitions": 20
+  },{
+  "name": "mms_template_send",
+  "consumerServices": [
+    "uow-mms"
+  ],
+  "partitions": 20
+},{
+  "name": "mms_person_send",
+  "consumerServices": [
+    "uow-mms"
+  ],
+  "partitions": 20
+},{
+  "name": "mms_update_report",
+  "consumerServices": [
+    "uow-mms"
+  ],
+  "partitions": 20
+},{
+  "name": "mms_td_report",
+  "consumerServices": [
+    "uow-mms"
+  ],
+  "partitions": 20
+},{
+  "name": "mms_flow_send",
+  "consumerServices": [
+    "uow-mms"
+  ],
+  "partitions": 20
+},{
+  "name": "mms_statistics_update",
+  "consumerServices": [
+    "uow-mms"
+  ],
+  "partitions": 20
+},{
+  "name": "mms_upload_file",
+  "consumerServices": [
+    "uow-mms"
+  ],
+  "partitions": 20
+},{
+  "name": "mms_receipt_report",
+  "consumerServices": [
+    "uow-mms"
+  ],
+  "partitions": 20
+}
+]

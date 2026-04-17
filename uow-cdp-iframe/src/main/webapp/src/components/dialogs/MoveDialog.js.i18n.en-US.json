@@ -1,0 +1,13 @@
+{
+  "请选择群组!": "Please select group!",
+  "移动到群组": "Move to group",
+  "复制到群组": "Copy to group",
+  "群组操作会针对\"过滤筛选\"出来的所有用户进行操作": "Group operations will be performed for all users who are \"filtered\"",
+  "没有设置\"过滤筛选\"则针对整个群组客户": "And it will be for all customers in group if \"filter\" is not set",
+  "客户人数": "Number of customers",
+  "移动方式": "Move method",
+  "移动到其他静态群组": "Move to other static group",
+  "从当前群组移除": "Remove from current group",
+  "选择群组": "Select group",
+  "请选择群组": "Please select group"
+}

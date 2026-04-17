@@ -1,0 +1,12 @@
+{
+  "批量合并": "Bulk merge",
+  "一键合并": "One-click merge",
+  "合并完毕": "Merge finished",
+  "正在合并客户...": "Merging customers...",
+  "关闭当前窗口不会影响后台客户数据合并": "Closing current window will not abort customer merging in background",
+  "批量合并将直接按照系统默认的规则进行合并，可能会对分析统计和已进入自动流程的客户造成一定影响，建议谨慎操作。点击{}": "Bulk merge will merge according to system default rules. It might have some impact over analysis stats and customers who have already entered an automation flow. We recommend you be careful. Click {}",
+  "查看详细说明": "View detailed information",
+  "分组数": "Number of groups",
+  "客户数": "Number of customers",
+  "我已了解并愿意承担批量合并可能带来的相关风险": "I am awared of and willing to take the risks associated with the bulk merger"
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "name": "UOW_MEMBERSHIP_VOUCHER_PUSH",
+    "consumerServices": [
+      "uow-m2-coupon"
+    ],
+    "partitions": 4
+  },
+  {
+    "name": "UOW-M2COUPON",
+    "consumerServices": [
+      "uow-m2-coupon"
+    ],
+    "partitions": 4
+  }
+]

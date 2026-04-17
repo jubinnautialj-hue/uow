@@ -1,0 +1,12 @@
+{
+  "{}内部ID不存在，请核对后重试": "{} inner ID does not exist, please check it and try again",
+  "角色不能为空": "Role cannot be empty",
+  "保存关联关系成功": "Saved association successfully",
+  "保存关联关系失败": "Failed to save the association",
+  "添加关联{}": "Adding associated {}",
+  "修改关联关系": "Modify association relationship",
+  "输入客户id": "Enter the customer ID",
+  "输入{}内部ID": "Enter a {} inner ID",
+  "当前客户已关联": "The customer has been added",
+  "当前商品已关联": "The goods has been added"
+}

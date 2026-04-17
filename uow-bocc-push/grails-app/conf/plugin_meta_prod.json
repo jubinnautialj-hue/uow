@@ -1,0 +1,132 @@
+{
+  "channel": {
+    "provider": "bocc",
+    "providerLabel": "BOCC APP",
+    "appId": "812a407ef6f4ad6e19e6de5c",
+    "masterSecret": "b6c558f1c183e77402e4a4ce",
+    "aliasPrefix": "PROD",
+    "production": true
+  },
+  "broadcastSetting": {
+    "url": "http://uow-boccpush:18023",
+    "authType": "none"
+  },
+  "clabapp": {
+    "url": "https://uow-api.lingyue-digital.com",
+    "appId": "cl0304175495d8235",
+    "secret": "3c8e4fe433572c3ae7b0793e9a65247ce0ac72d1"
+  },
+  "notification": {
+    "url": "https://mybmwclub-gateway.bmw-emall.cn",
+    "source": "LETTERSource",
+    "salt": "LYBoccAppLetter"
+  },
+  "ui": [
+    {
+      "name": "pushType",
+      "label": "Push Type",
+      "type": "string",
+      "displayType": "radio",
+      "value": "push",
+      "options": [
+        {
+          "key": "push",
+          "label": "App Push"
+        },
+        {
+          "key": "notification",
+          "label": "Notification Center"
+        }
+      ]
+    },
+    {
+      "name": "pushMenu",
+      "label": "Menu",
+      "type": "string",
+      "displayType": "dropdown",
+      "value": "MSG_CMS_01",
+      "options": [
+        {
+          "label": "文章详情",
+          "key": "MSG_CMS_01"
+        },
+        {
+          "label": "个人中心",
+          "key": "MSG_CMS_02"
+        },
+        {
+          "label": "勋章",
+          "key": "MSG_CMS_06"
+        },
+        {
+          "label": "我的粉丝",
+          "key": "MSG_CMS_08"
+        },
+        {
+          "label": "活动详情",
+          "key": "MSG_CMS_09"
+        }
+      ],
+      "dependsOn": [
+        {
+          "key": "pushType",
+          "value": "push"
+        }
+      ]
+    },
+    {
+      "name": "notificationAccount",
+      "label": "Account",
+      "type": "string",
+      "displayType": "dropdown",
+      "value": "f4482de6fe1511eaa5bf0242ac110003",
+      "options": [
+        {
+          "label": "UOW官方",
+          "key": "f4482de6fe1511eaa5bf0242ac110003"
+        }
+      ],
+      "dependsOn": [
+        {
+          "key": "pushType",
+          "value": "notification"
+        }
+      ]
+    },
+    {
+      "name": "notificationMenu",
+      "label": "Menu",
+      "type": "string",
+      "displayType": "dropdown",
+      "value": "POST",
+      "options": [
+        {
+          "label": "文章",
+          "key": "POST"
+        },
+        {
+          "label": "活动",
+          "key": "ACTIVITY"
+        },
+        {
+          "label": "此时",
+          "key": "MOMENT"
+        },
+        {
+          "label": "勋章",
+          "key": "MEDAL"
+        },
+        {
+          "label": "我的粉丝",
+          "key": "FOLLOW"
+        }
+      ],
+      "dependsOn": [
+        {
+          "key": "pushType",
+          "value": "notification"
+        }
+      ]
+    }
+  ]
+}

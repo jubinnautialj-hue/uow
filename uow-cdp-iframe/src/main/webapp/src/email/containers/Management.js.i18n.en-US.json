@@ -1,0 +1,12 @@
+{
+  "格式非法": "Invalid format",
+  "垃圾举报": "Spam report",
+  "地址不存在": "Address does not exist",
+  "删除完毕！": "Deletion finished!",
+  "邮件 - 问题邮件管理": "Mail - Problematic mail management",
+  "为了将您的信誉度维护在一个良好的水平，群发时将自动过滤掉所有的问题邮箱": "In order to maintain your credibility at a good level, all problematic mailboxes will be automatically filtered out when sending",
+  "将相关客户加入群组": "Add associated customers into group",
+  "检测格式非法的邮箱": "Check mailboxes for invalid formats",
+  "确定删除当前所有客户的非法邮箱吗？": "Do you want to delete all invalid mailboxes of current customer?",
+  "删除邮箱地址": "Delete mail address"
+}

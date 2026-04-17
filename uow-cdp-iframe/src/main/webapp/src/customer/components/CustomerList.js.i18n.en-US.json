@@ -1,0 +1,7 @@
+{
+  "最多只能查看前10000个客户，请缩小查询范围！": "You are only able to view top 10000 customers. Please narrow the query!",
+  "批量删除客户": "Bulk delete customers",
+  "批量修改": "Bulk modify",
+  "共{}个客户": "{} customer(s) in total",
+  "共{}个客户, 第{}-{}条数据": "Customer {1}-{2} of all {0} customers"
+}

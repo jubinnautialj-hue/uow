@@ -1,0 +1,70 @@
+.combo-input {
+  position: relative;
+  padding: 2px 34px 2px 12px;
+  width: 200px;
+  height: 34px;
+  cursor: text;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #666;
+  background: #f3f5f7;
+  border: 1px solid #e5e5e5;
+  border-radius: 28px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+
+  .btn {
+    position: absolute;
+    padding: 0;
+    top: 0px;
+    right: 0;
+    bottom: -1px;
+    border-right: 30px solid #a2b4be;
+    border-radius: 28px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    cursor: pointer;
+    height: 34px;
+
+    &:after {
+      content: '';
+      width: 6px;
+      height: 13px;
+      border: 2px solid #fff;
+      transform: rotate(45deg);
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      margin-top: -9px;
+      border-top: transparent;
+      border-left: transparent;
+    }
+  }
+
+  .ant-input {
+    border: none;
+    padding: 0;
+  }
+
+  .ant-input-number {
+    border: none;
+    width: 100%;
+  }
+
+  .ant-calendar-picker {
+    min-width: 160px !important;
+  }
+
+  .ant-select-selection {
+    background: transparent;
+    border: none;
+  }
+
+  *,
+  *:focus {
+    box-shadow: none !important;
+    outline: 0;
+    background-color: #f3f5f7;
+  }
+}

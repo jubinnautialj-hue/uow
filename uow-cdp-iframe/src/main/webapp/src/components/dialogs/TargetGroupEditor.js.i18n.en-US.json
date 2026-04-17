@@ -1,0 +1,9 @@
+{
+  "事件添加成功!": "Event added successfully!",
+  "批量操作（人数{}）": "Batch operation (number of people {})",
+  "修改客户属性": "Modify customer property",
+  "增减标签": "Add/remove tags",
+  "记录事件": "Record event",
+  "随机分组": "Random group",
+  "组间运算": "Between groups"
+}

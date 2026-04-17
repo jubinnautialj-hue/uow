@@ -1,0 +1,390 @@
+---
+grails:
+  profile: web
+  codegen:
+    defaultPackage: uow.job
+  gorm:
+    reactor:
+      # Whether to translate GORM events into Reactor events
+      # Disabled by default for performance reasons
+      events: false
+info:
+  app:
+    name: '@info.app.name@'
+    version: '@info.app.version@'
+    grailsVersion: '@info.app.grailsVersion@'
+spring:
+  main:
+    banner-mode: "off"
+  jmx:
+    unique-names: true
+  groovy:
+    template:
+      check-template-location: false
+  devtools:
+    restart:
+      exclude:
+        - grails-app/views/**
+        - grails-app/i18n/**
+        - grails-app/conf/**
+management:
+  endpoints:
+    enabled-by-default: false
+
+# Spring Actuator Endpoints are Disabled by Default
+#endpoints:
+#  enabled: false
+#  jmx:
+#    enabled: true
+
+---
+grails:
+  mime:
+    disable:
+      accept:
+        header:
+          userAgents:
+            - Gecko
+            - WebKit
+            - Presto
+            - Trident
+    types:
+      all: '*/*'
+      atom: application/atom+xml
+      css: text/css
+      csv: text/csv
+      form: application/x-www-form-urlencoded
+      html:
+        - text/html
+        - application/xhtml+xml
+      js: text/javascript
+      json:
+        - application/json
+        - text/json
+      multipartForm: multipart/form-data
+      pdf: application/pdf
+      rss: application/rss+xml
+      text: text/plain
+      hal:
+        - application/hal+json
+        - application/hal+xml
+      xml:
+        - text/xml
+        - application/xml
+  urlmapping:
+    cache:
+      maxsize: 1000
+  controllers:
+    defaultScope: singleton
+  converters:
+    encoding: UTF-8
+  views:
+    default:
+      codec: html
+    gsp:
+      encoding: UTF-8
+      htmlcodec: xml
+      codecs:
+        expression: html
+        scriptlets: html
+        taglib: none
+        staticparts: none
+  plugin:
+    databasemigration:
+      updateOnStart: true
+      updateOnStartFileName: changelog.groovy
+#endpoints:
+#  jmx:
+#    unique-names: true
+
+server:
+  port: 8089
+
+redis:
+  host: 127.0.0.1
+  password:
+  port: 6379
+  poolConfig:
+    maxIdle: 10
+---
+hibernate:
+  dialect: org.hibernate.dialect.MySQLDialect
+  cache:
+    queries: false
+    use_second_level_cache: false
+    use_query_cache: false
+
+dataSource:
+  driverClassName: com.mysql.jdbc.Driver
+  pooled: true
+  jmxExport: true
+  dbCreate: none
+  url: jdbc:mysql://localhost:3306/bmw?useUnicode=yes&characterEncoding=UTF-8&useLegacyDatetimeCode=false&serverTimezone=UTC&zeroDateTimeBehavior=convertToNull
+  logSql: false
+  formatSql: false
+  properties:
+    jmxEnabled: true
+    initialSize: 10
+    maxActive: 100
+    minIdle: 10
+    maxIdle: 50
+    maxWait: 10000
+    maxAge: 600000
+    timeBetweenEvictionRunsMillis: 5000
+    minEvictableIdleTimeMillis: 60000
+    validationQuery: SELECT 1
+    validationQueryTimeout: 3
+    validationInterval: 15000
+    testOnBorrow: true
+    testWhileIdle: true
+    testOnReturn: false
+    jdbcInterceptors: ConnectionState
+    defaultTransactionIsolation: 2
+    initSQL: "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;"
+
+#人群包文件保存路径
+filePath:
+  bmw_seo: "/opt/spark_csv/bmw_seo"
+  customer_communication: "/opt/spark_csv/customer_communication"
+  page_view: "/opt/spark_csv/page_view"
+  qualified_leads: "/opt/spark_csv/qualified_leads"
+  spring_campaign: "/opt/spark_csv/spring_campaign"
+  regular_customer_communication: "/opt/spark_csv/regular_customer_communication"
+  tele_service-v2: "/opt/spark_csv/tele_service-v2"
+  tele_service_thirty-v2: "/opt/spark_csv/tele_service_thirty-v2"
+
+
+
+
+#日志路径
+logFilePath: "/opt/spark_csv/logs/uow-job"
+
+#uow-adapter-kafka
+kafkaServer:
+  bootstrap:
+    servers: ${kafkaServer_bootstrap_servers:localhost:9092}
+
+  bmw_seo:
+    topic: "uow-bmw_seo"
+    groupId: "uow-bmw_seo-group"
+    numConsumers: 8
+
+  customer_communication:
+    topic: "customer_communication"
+    groupId: "customer_communication-group"
+    numConsumers: 4
+
+  page_view:
+    topic: "uow-page-view"
+    groupId: "uow-page-view-group"
+    numConsumers: 4
+
+  qualified_leads:
+    topic: "uow-qualified-leads"
+    groupId: "uow-qualified-leads-group"
+    numConsumers: 4
+
+  spring_campaign:
+    topic: "uow-spring-campaign"
+    groupId: "uow-spring-campaign-group"
+    numConsumers: 4
+
+  regular_customer_communication:
+    topic: "regular_customer_communication"
+    groupId: "regular_customer_communication-group"
+    numConsumers: 4
+
+  tele_service-v2:
+    topic: "uow_tele_service-v2"
+    groupId: "uow_tele_service-v2-group"
+    numConsumers: 4
+
+  tele_service_thirty-v2:
+    topic: "uow_tele_service_thirty-v2"
+    groupId: "uow_tele_service_thirty-v2-group"
+    numConsumers: 4
+
+environments:
+  development:
+    rabbitServer:
+      host: localhost
+    cdpKafkaServer:
+      bootstrap:
+        servers: localhost:9092
+    kafka: #cdp用
+      capp:
+        topic: CDPDEV_CAPP_UOW
+        groupId: cdpdev-capp-uow
+        numConsumers: 1
+      customer:
+        topic: CDPDEV-USERINFO
+        groupId: cdpdev-uow-userinfo
+        numConsumers: 1
+      anniversary:
+        topic: CDPDEV-ANNIVERSARY
+        groupId: cdpdev-uow-anniversary
+        numConsumers: 1
+      bsi:
+        topic: CDPDEV-BSI
+        groupId: cdpdev-uow-bsi
+        numConsumers: 1
+        filePath: "E:\\test\\bsi"
+      wep:
+        topic: CDPDEV-WEP
+        groupId: cdpdev-uow-wep
+        numConsumers: 1
+        filePath: "E:\\test\\wep"
+      tes:
+        topic: CDPDEV-TESTDRIVE
+        groupId: cdpdev-uow-testdrive
+        numConsumers: 1
+        filePath: "E:\\test\\tes"
+      tele_service:
+        topic: CDPDEV-TELESERVICE
+        groupId: cdpdev-teleservice
+        numConsumers: 4
+      customer_communication:
+        topic: test
+        groupId: test
+        numConsumers: 4
+      spring_campaign:
+        topic: test
+        groupId: test
+        numConsumers: 4
+      regular_customer_communication:
+        topic: regular_test
+        groupId: regular_test
+        numConsumers: 4
+      tempPath: "E:\\test\\temp"
+      logFilePath: "E:\\data"
+      enable.auto.commit: true
+      session.timeout: 6000
+      auto.commit.interval: 100
+      auto.offset.reset: latest
+      concurrency: 3
+  test:
+    rabbitServer:
+      host: 172.20.0.135
+    cdpKafkaServer:
+      bootstrap:
+        servers: 10.85.24.113:9092,10.85.24.115:9092,10.85.24.114:9092
+    cdpKafkaServerv2:
+      bootstrap:
+        servers: 10.85.24.113:9092,10.85.24.115:9092,10.85.24.114:9092
+    kafka:
+      bmw_seo:
+        topic: CDPINT-BMWServiceExperienceOfficer
+        groupId: cdpint-uow-bmwsvcexpofficer
+        numConsumers: 8
+      tele_service-v2:
+        topic: CDPDEV-TELESERVICE-V2
+        groupId: cdpdev-teleservice_group
+        numConsumers: 4
+      customer_communication:
+        topic: CDPDEV_UOW_ONE2ONE
+        groupId: cdpdev_uow_one2one
+        numConsumers: 4
+      spring_campaign:
+        topic: CDPDEV_UOW_SPRING
+        groupId: cdpdev_uow_spring_group
+        numConsumers: 4
+      regular_customer_communication:
+        topic: CDPDEV_ENGINEOIL
+        groupId: cdpdev-uow-engineoil
+        numConsumers: 4
+      tele_service_thirty-v2:
+        topic: CDPDEV-TELESERVICE-THIRTY-V2
+        groupId: cdpdev-teleservice-thirty_group
+        numConsumers: 4
+  int:
+    cdpKafkaServer:
+      bootstrap:
+        servers: 10.85.24.113:9092,10.85.24.115:9092,10.85.24.114:9092
+    cdpKafkaServerv2:
+      bootstrap:
+        servers: 10.85.24.113:9092,10.85.24.115:9092,10.85.24.114:9092
+    kafka:
+      bmw_seo:
+        topic: CDPINT-BMWServiceExperienceOfficer
+        groupId: cdpint-uow-bmwsvcexpofficer
+        numConsumers: 8
+      tele_service-v2:
+        topic: CDPINT-TELESERVICE-V2
+        groupId: cdpint-teleservice_group
+        numConsumers: 4
+      spring_campaign:
+        topic: CDPDEV_UOW_SPRING
+        groupId: cdpdev_uow_spring_group
+        numConsumers: 4
+      regular_customer_communication:
+        topic: CDPDEV_ENGINEOIL
+        groupId: cdpdev-uow-engineoil
+        numConsumers: 4
+      tele_service_thirty-v2:
+        topic: CDPINT-TELESERVICE-THIRTY-V2
+        groupId: cdpint-teleservice-thirty_group
+        numConsumers: 4
+  stg:
+    rabbitServer:
+      host: 172.20.0.135
+    cdpKafkaServer:
+      bootstrap:
+        servers: 10.85.47.59:9092,10.85.47.60:9092,10.85.47.58:9092
+    cdpKafkaServerv2:
+      bootstrap:
+        servers: 10.85.47.59:9092,10.85.47.60:9092,10.85.47.58:9092
+    kafka:
+      bmw_seo:
+        topic: CDPSTG-BMWServiceExperienceOfficer
+        groupId: cdpstg-uow-bmwsvcexpofficer
+        numConsumers: 8
+      tele_service-v2:
+        topic: CDPSTG-TELESERVICE-V2
+        groupId: cdpstg-teleservice_group
+        numConsumers: 4
+      spring_campaign:
+        topic: CDPDEV_UOW_SPRING
+        groupId: cdpdev_uow_spring_group
+        numConsumers: 4
+      regular_customer_communication:
+        topic: CDPINT_ENGINEOIL
+        groupId: cdpint-uow-engineoil
+        numConsumers: 4
+      tele_service_thirty-v2:
+        topic: CDPSTG-TELESERVICE-THIRTY-V2
+        groupId: cdpstg-teleservice-thirty_group
+        numConsumers: 4
+  production:
+    rabbitServer:
+      host: 10.0.31.85
+    cdpKafkaServer:
+      bootstrap:
+        servers: 10.85.25.122:9092,10.85.25.123:9092,10.85.25.124:9092
+    cdpKafkaServerv2:
+      bootstrap:
+        servers: 10.85.25.215:9092,10.85.25.216:9092,10.85.25.214:9092
+    kafka:
+      bmw_seo:
+        topic: CDP-BMWServiceExperienceOfficer
+        groupId: cdp-uow-bmwsvcexpofficer
+        numConsumers: 8
+      tele_service-v2:
+        topic: CDPPROD-TELESERVICE-V2
+        groupId: cdpprod-teleservice_group
+        numConsumers: 4
+      customer_communication:
+        topic: CDP_UOW_ONE2ONE
+        groupId: cdp_uow_one2one
+        numConsumers: 4
+      spring_campaign:
+        topic: CDP_UOW_SPRING
+        groupId: cdp_uow_spring_group
+        numConsumers: 4
+      regular_customer_communication:
+        topic: CDP_ENGINEOIL
+        groupId: cdp-uow-engineoil
+        numConsumers: 4
+      tele_service_thirty-v2:
+        topic: CDPPROD-TELESERVICE-THIRTY-V2
+        groupId: cdpprod-teleservice-thirty_group
+        numConsumers: 4

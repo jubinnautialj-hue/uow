@@ -1,0 +1,7 @@
+{
+  "邮件 - 申请开通": "Mail - Apply for account",
+  "当前邮件发信域名（{}）为系统默认域名，如需开通企业专属发信域名的通道": "The current mailing domain name ({}) is the default domain name of the system. If you want to subscribe to the channel for the enterprise proprietary domain name, ",
+  "点击了解详情": "Click to view detail",
+  "只有发信域名相关配置都通过验证方可使用电子邮件功能，点击查看{}": "Mailing is only available when outgoing domain name settings are all verified. Click to view {}",
+  "发信域名设置": "Outgoing domain name settings"
+}

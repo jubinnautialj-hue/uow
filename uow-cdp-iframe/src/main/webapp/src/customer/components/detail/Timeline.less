@@ -1,0 +1,29 @@
+.vertical-timeline {
+  position: relative;
+
+  &:before {
+    content: '';
+    left: 153px;
+    width: 2px;
+    top: 25px;
+    bottom: 0;
+    background-color: #e5e5e5;
+    position: absolute;
+  }
+
+  .timeline-group {
+    margin: 10px 0;
+  }
+
+  p {
+    word-break: break-all;
+  }
+
+  &-container {
+    flex: 1;
+  }
+}
+
+.ant-cascader-menu {
+  max-width: 200px;
+}

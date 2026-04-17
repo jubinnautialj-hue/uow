@@ -1,0 +1,15 @@
+{
+  "重命名成功": "Renamed successfully",
+  "标签名已经存在": "Tag name already exists",
+  "重命名失败": "Rename failed",
+  "合并成功": "Merge successfully",
+  "合并失败,请稍后重试": "Merge faield. Please retry later",
+  "存在相同的名称": "The name already exists",
+  "成功创建分组": "Group created successfully",
+  "分组创建失败": "Group creation failed",
+  "当前分组包含标签，不允许删除，请将标签移动到其它分组后再删除": "The current group contains tags, and deletion is not allowed. Please move the tags to other groups before deleting them",
+  "移到分组成功": "Moved to group successfully",
+  "'模型标签: {} 已被客户使用，不能删除！": "'Model tag: {} is use by customer, and cannot be deleted!",
+  "移除标签规则成功！": "Removed tag rule successfully!",
+  "分组移动失败": "Group move failed"
+}

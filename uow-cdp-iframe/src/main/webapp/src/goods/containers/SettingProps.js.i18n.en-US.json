@@ -1,0 +1,17 @@
+{
+  "{}-属性设置": "{}-property settings",
+  "新建属性": "Create property",
+  "新建{}属性": "New {} property",
+  "属性名称": "Property name",
+  "属性类型": "Property type",
+  "属性ID": "Property ID",
+  "删除{}属性": "Delete {} property",
+  "已有 {} 个{}该属性不为空，删除可能存在风险，仍要删除吗？": "There are already {0} {1}s whose this property is not empty. Deletion may be risky. Do you want to delete?",
+  "所有{}该属性都是空值，确定要删除吗？": "All {}s' this property is empty. Do you want to delete?",
+  "属性名称和已有属性名称重名": "There is already an existing property with the same name",
+  "属性ID和已有的属性ID重名": "There is already an existing property with the same ID",
+  "在用商品属性是描述客户正在用使用的这款商品的一些基本信息， 比如商品的名称、品牌、品类、成交价格、购买时间等等。（点击查看{}）": "The goods-in-use property is basic information describing the item that the customer is using, such as the name of the item, brand, category, transaction price, purchase time, etc. (Click to view {})",
+  "详细说明": "detailed introduction",
+  "{}属性列表": "{} property list",
+  "共{}个, 第{}-{}个": "Record {1}-{2} of all {0} record(s)"
+}

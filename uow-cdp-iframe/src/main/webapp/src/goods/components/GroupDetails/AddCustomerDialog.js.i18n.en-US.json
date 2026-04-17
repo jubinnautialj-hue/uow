@@ -1,0 +1,10 @@
+{
+  "请选择客户静态群组": "Please select static customer group",
+  "添加客户服务已启动，请稍候查看结果。": "Add customer service started. Please view the result later.",
+  "创建任务失败": "Failed to create task",
+  "添加到客户群组": "Add to customer group",
+  "关联客户人数": "Number of associated customers",
+  "客户静态群组": "Static customer group",
+  "请选择客户群组或新建群组(输入群组名查询)": "Please select a customer group or create a new group(enter group name to query)",
+  "创建客户静态群组": "Create static customer group"
+}

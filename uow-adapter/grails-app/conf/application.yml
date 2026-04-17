@@ -1,0 +1,436 @@
+---
+grails:
+  profile: web
+  codegen:
+    defaultPackage: uow.adp
+  gorm:
+    reactor:
+      # Whether to translate GORM events into Reactor events
+      # Disabled by default for performance reasons
+      events: false
+info:
+  app:
+    name: '@info.app.name@'
+    version: '@info.app.version@'
+    grailsVersion: '@info.app.grailsVersion@'
+spring:
+  main:
+    banner-mode: "off"
+  groovy:
+    template:
+      check-template-location: false
+
+# Spring Actuator Endpoints are Disabled by Default
+endpoints:
+  enabled: false
+  jmx:
+    enabled: true
+
+---
+grails:
+  mime:
+    disable:
+      accept:
+        header:
+          userAgents:
+            - Gecko
+            - WebKit
+            - Presto
+            - Trident
+    types:
+      all: '*/*'
+      atom: application/atom+xml
+      css: text/css
+      csv: text/csv
+      form: application/x-www-form-urlencoded
+      html:
+        - text/html
+        - application/xhtml+xml
+      js: text/javascript
+      json:
+        - application/json
+        - text/json
+      multipartForm: multipart/form-data
+      pdf: application/pdf
+      rss: application/rss+xml
+      text: text/plain
+      hal:
+        - application/hal+json
+        - application/hal+xml
+      xml:
+        - text/xml
+        - application/xml
+  urlmapping:
+    cache:
+      maxsize: 1000
+  controllers:
+    defaultScope: singleton
+  converters:
+    encoding: UTF-8
+  views:
+    default:
+      codec: html
+    gsp:
+      encoding: UTF-8
+      htmlcodec: xml
+      codecs:
+        expression: html
+        scriptlets: html
+        taglib: none
+        staticparts: none
+  plugin:
+    databasemigration:
+      updateOnStart: true
+      updateOnStartFileName: changelog.groovy
+endpoints:
+  jmx:
+    unique-names: true
+
+server:
+  port: 8090
+
+redis:
+  host: 127.0.0.1
+  password:
+  port: 6379
+  poolConfig:
+    maxIdle: 10
+---
+hibernate:
+  dialect: org.hibernate.dialect.MySQLDialect
+  cache:
+    queries: false
+    use_second_level_cache: false
+    use_query_cache: false
+
+kafka:
+  getTest:
+    topic: "adp_test"
+    groupId: "adp_test_group"
+    numConsumers: 10
+
+dataSource:
+  driverClassName: com.mysql.jdbc.Driver
+  pooled: true
+  jmxExport: true
+  dbCreate: none
+  properties:
+    jmxEnabled: true
+    initialSize: 10
+    maxActive: 100
+    minIdle: 10
+    maxIdle: 50
+    maxWait: 10000
+    maxAge: 600000
+    timeBetweenEvictionRunsMillis: 5000
+    minEvictableIdleTimeMillis: 60000
+    validationQuery: SELECT 1
+    validationQueryTimeout: 3
+    validationInterval: 15000
+    testOnBorrow: true
+    testWhileIdle: true
+    testOnReturn: false
+    jdbcInterceptors: ConnectionState
+    defaultTransactionIsolation: 2
+    initSQL: "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;"
+
+
+#日志路径
+logFilePath: "/opt/spark_csv/logs/uow-adapter"
+
+#uow-adapter-kafka
+kafkaServer:
+  bootstrap:
+    servers: ${kafkaServer_bootstrap_servers:localhost:9092}
+
+  bmw_seo:
+    topic: "uow-bmw_seo"
+    groupId: "uow-bmw_seo-group"
+    numConsumers: 8
+
+  customer_communication:
+    topic: "customer_communication"
+    groupId: "customer_communication-group"
+    numConsumers: 4
+
+  message_send:
+    topic: "uow-message_send"
+    groupId: "uow-message_send-group"
+    numConsumers: 4
+
+  user_car:
+    topic: "uow-user_car"
+    groupId: "uow-user_car-group"
+    numConsumers: 4
+
+  page_view:
+    topic: "uow-page-view"
+    groupId: "uow-page-view-group"
+    numConsumers: 4
+
+  event_map:
+    topic: "uow-event-map"
+    groupId: "uow-event-map-group"
+    numConsumers: 4
+
+  qualified_leads:
+    topic: "uow-qualified-leads"
+    groupId: "uow-qualified-leads-group"
+    numConsumers: 4
+
+  voucher_event:
+    topic: "uow-voucher_event"
+    groupId: "uow-voucher_event-group"
+    numConsumers: 4
+
+  uow-trigger:
+    topic: "uow-trigger"
+    groupId: "uow-trigger-group"
+    numConsumers: 1
+
+  ubr:
+    topic: "uow-ubr"
+    groupId: "uow-ubr-group"
+    numConsumers: 4
+
+  spring_campaign:
+    topic: "uow-spring-campaign"
+    groupId: "uow-spring-campaign-group"
+    numConsumers: 4
+
+  regular_customer_communication:
+    topic: "regular_customer_communication"
+    groupId: "regular_customer_communication-group"
+    numConsumers: 4
+
+  tele_service-v2:
+    topic: "uow_tele_service-v2"
+    groupId: "uow_tele_service-v2-group"
+    numConsumers: 4
+
+  tele_service_thirty-v2:
+    topic: "uow_tele_service_thirty-v2"
+    groupId: "uow_tele_service_thirty-v2-group"
+    numConsumers: 4
+
+environments:
+  development:
+    convertlab:
+      serviceUrl: https://uow-dev-api.lingyue-digital.com
+      tenantId: 2
+    rabbitServer:
+      host: localhost
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      poolConfig:
+      maxIdle: 10
+    cdpKafkaServer:
+      bootstrap:
+        servers: localhost:9092
+    kafka:  #cdp用
+      message_send:
+        topic: test
+        groupId: test
+        numConsumers: 2
+      capp:
+        numConsumers: 1
+        listId: "822954737954502656"
+      anniversary:
+        numConsumers: 1
+        listId: "749208717655846912"
+      bsi:
+        numConsumers: 1
+        filePath: "E:\\test\\bsi"
+        listId: "850659724247508992"
+      wep:
+        numConsumers: 1
+        filePath: "E:\\test\\wep"
+        listId01: "2109102748779069440"
+        listId02: "2109100017179869184"
+        listId03: "2109102748779069440"
+        listId04: "2109100017179869184"
+        listId05: "2109102748779069440"
+        listId06: "2109100017179869184"
+      tes:
+        numConsumers: 1
+        filePath: "E:\\test\\tes"
+        listId01: "2109102748779069440"
+        listId02: "2109100017179869184"
+      userlogin:
+        topic: CDPDEV_UOW_USER_LOGIN_HISTORY
+        groupId: cdpdev_uow_user_login_history
+        numConsumers: 1
+      userinfo_gcid:
+        topic: CDPDEV_UOW_USERINFO_GCID
+        groupId: cdpdev_uow_userinfo_gcid
+        numConsumers: 1
+        listId: "852135704086521856"
+      tele_service:
+        numConsumers: 4
+        listId01: "826792875172878336"
+        listId02: "826792717550934016"
+        listId03: "826792332513826816"
+        listId04: "826701550578620416"
+      customer_communication:
+        numConsumers: 4
+        listId: "880402718357792768"
+      voucher_event:
+        topic: test
+        groupId: test
+        numConsumers: 1
+      ubr:
+        topic: ubr
+        groupId: ubr
+        numConsumers: 1
+      tempPath: "E:\\test\\temp"
+      logFilePath: "E:\\data"
+      enable.auto.commit: true
+      session.timeout: 6000
+      auto.commit.interval: 100
+      auto.offset.reset: latest
+      concurrency: 3
+
+  test:
+    convertlab:
+      serviceUrl: https://uow-dev-api.lingyue-digital.com
+      tenantId: 2
+    rabbitServer:
+      host: 172.20.0.135
+    cdpKafkaServer:
+      bootstrap:
+        servers: 10.85.24.113:9092,10.85.24.115:9092,10.85.24.114:9092
+    kafka:
+      message_send:
+        topic: CDPDEV_UOW_MESSAGE_SEND
+        groupId: cdpdev_uow_message_send_group
+        numConsumers: 2
+      bmw_seo:
+        numConsumers: 8
+        listId01: "770845845280045056"
+      tele_service:
+        numConsumers: 4
+        listId01: "826792875172878336"
+        listId02: "826792717550934016"
+        listId03: "826792332513826816"
+        listId04: "826701550578620416"
+      customer_communication:
+        numConsumers: 4
+        listId: "880402718357792768"
+      voucher_event:
+        topic: CDPINT_VOUCHER_EVENT_INFO
+        groupId: cdpint_voucher_event_info
+        numConsumers: 1
+      ubr:
+        topic: CDPINT_UOW_MESSAGE_HQYC_RECEIVE
+        groupId: cdpint_uow_message_hqyc_receive_group
+        numConsumers: 1
+      enable.auto.commit: true
+      session.timeout: 6000
+      auto.commit.interval: 100
+      auto.offset.reset: latest
+      concurrency: 10
+
+  int:
+    convertlab:
+      serviceUrl: https://uowint-api.lingyue-digital.com
+      tenantId: 2
+    cdpKafkaServer:
+      bootstrap:
+        servers: 10.85.24.113:9092,10.85.24.115:9092,10.85.24.114:9092
+    kafka:
+      message_send:
+        topic: CDPINT_UOW_MESSAGE_SEND
+        groupId: cdpint_uow_message_send_group
+        numConsumers: 2
+      bmw_seo:
+        numConsumers: 8
+        listId01: "770845845280045056"
+      uc_seo:
+        numConsumers: 4
+        listId01: "776843117939701760"
+      tele_service:
+        numConsumers: 4
+        listId01: "826792875172878336"
+        listId02: "826792717550934016"
+        listId03: "826792332513826816"
+        listId04: "826701550578620416"
+      voucher_event:
+        topic: CDPINT_VOUCHER_EVENT_INFO
+        groupId: cdpint_voucher_event_info
+        numConsumers: 1
+      ubr:
+        topic: CDPINT_UOW_MESSAGE_HQYC_RECEIVE
+        groupId: cdpint_uow_message_hqyc_receive_group
+        numConsumers: 1
+
+  stg:
+    convertlab:
+      serviceUrl: https://uowstg-api.lingyue-digital.com
+      tenantId: 1
+    rabbitServer:
+      host: 172.20.0.135
+    cdpKafkaServer:
+      bootstrap:
+        servers: 10.85.47.59:9092,10.85.47.60:9092,10.85.47.58:9092
+    kafka:
+      message_send:
+        topic: CDPSTG_UOW_MESSAGE_SEND
+        groupId: cdpstg_uow_message_send_group
+        numConsumers: 2
+      bmw_seo:
+        numConsumers: 8
+        listId01: "1023072010919610368"
+      tele_service:
+        numConsumers: 1
+        listId01: "1023072011229988864"
+        listId02: "1023072011305486336"
+        listId03: "1023072011372595200"
+        listId04: "1023072011439704064"
+      voucher_event:
+        topic: CDPINT_VOUCHER_EVENT_INFO
+        groupId: cdpint_voucher_event_info
+        numConsumers: 1
+      ubr:
+        topic: CDPSTG_UOW_MESSAGE_HQYC_RECEIVE
+        groupId: cdpstg_uow_message_hqyc_receive_group
+        numConsumers: 1
+      customer_communication:
+        numConsumers: 16
+        listId: "1023092066932099072"
+
+
+  production:
+    convertlab:
+      serviceUrl: https://uow-api.lingyue-digital.com
+      tenantId: 5
+    rabbitServer:
+      host: 10.0.31.85
+    cdpKafkaServer:
+      bootstrap:
+        servers: 10.85.25.122:9092,10.85.25.123:9092,10.85.25.124:9092
+    kafka:
+      message_send:
+        topic: CDP_UOW_MESSAGE_SEND
+        groupId: cdp_uow_message_send_group
+        numConsumers: 2
+      bmw_seo:
+        numConsumers: 8
+        listId01: "770862017140602880"
+      tele_service:
+        numConsumers: 4
+        listId01: "852119992878100480"
+        listId02: "852119042247487488"
+        listId03: "852117312894017536"
+        listId04: "852116032825991168"
+      customer_communication:
+        numConsumers: 16
+        listId: "882521662199820288"
+      voucher_event:
+        topic: CDPPROD_VOUCHER_EVENT_INFO
+        groupId: cdpprod_voucher_event_info
+        numConsumers: 1
+      ubr:
+        topic: CDPPRD_UOW_MESSAGE_HQYC_RECEIVE
+        groupId: cdpprd_uow_message_hqyc_receive_group
+        numConsumers: 4

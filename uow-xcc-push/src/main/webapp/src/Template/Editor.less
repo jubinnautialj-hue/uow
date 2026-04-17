@@ -1,0 +1,20 @@
+// override
+.ant-layout-sider-children {
+    display: flex;
+    justify-content: center;
+}
+.ant-layout-content {
+    .ant-row-flex {
+        align-items: normal;
+    }
+}
+.uow-push {
+    &-editor {
+        &-preview, &-settings {
+            // override
+            .ant-card-head-title {
+                line-height: 18px;
+            }
+        }
+    }
+}

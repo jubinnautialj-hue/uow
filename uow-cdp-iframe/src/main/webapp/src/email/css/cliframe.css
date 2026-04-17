@@ -1,0 +1,37 @@
+body > div {
+  min-height: 100%;
+}
+
+body > div:focus {
+  outline: none;
+}
+
+body > div.code-mode {
+  background: #000;
+  color: #fff;
+}
+
+.cl-link-tracked {
+  position: relative;
+}
+.cl-link-tracked:after {
+  content: url(/img/designer/meta-add.png);
+  vertical-align: sub;
+}
+.cl-link-tracked.img:after {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+.cl-link-untracked {
+  position: relative;
+}
+.cl-link-untracked:after {
+  content: url(/img/designer/meta-pre.png);
+  vertical-align: sub;
+}
+.cl-link-untracked.img:after {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}

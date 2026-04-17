@@ -1,0 +1,21 @@
+.li-title(@style) {
+  [title='@{style}'] {
+    &:before {
+      border-top: 1px @style #333;
+      position: absolute;
+      content: '';
+      top: 15px;
+      right: 10px;
+      left: 10px;
+    }
+  }
+
+  li {
+    height: 26px;
+  }
+}
+.border-setting {
+  .li-title(dashed);
+  .li-title(dotted);
+  .li-title(solid);
+}

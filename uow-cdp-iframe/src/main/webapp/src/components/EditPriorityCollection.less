@@ -1,0 +1,62 @@
+@import '~@convertlab/c-design/src/color.less';
+
+.reset-card {
+  &.cl-section-card {
+    .ant-card-head {
+      min-height: inherit;
+
+      &-wrapper {
+        line-height: 30px;
+      }
+    }
+
+    .ant-card-body {
+      padding: 0;
+    }
+  }
+}
+
+.priority-item {
+  display: inline-block;
+  width: 148px;
+
+  .reset-card();
+
+  &-read-only {
+    width: 360px;
+    height: 30px;
+    margin-bottom: 5px;
+
+    .reset-card();
+  }
+
+  .ant-card-head {
+    cursor: move;
+
+    &:before {
+      content: '';
+      height: 14px;
+      position: absolute;
+      border: 2px dotted;
+      color: #999;
+      width: 6px;
+      left: 6px;
+      top: 8px;
+    }
+  }
+
+  &-placeholder {
+    height: 30px;
+    width: 4px;
+    display: inline-block;
+    box-sizing: content-box;
+    border-left: 10px solid #fff;
+    border-right: 10px solid #fff;
+    border-bottom: 10px solid #fff;
+    vertical-align: top;
+
+    &.hover {
+      background: @primary-color;
+    }
+  }
+}

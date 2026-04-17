@@ -1,0 +1,18 @@
+{
+	"根据设置，系统会自动为客户分成8类人群，打上RFM标签。": "According to the settings, the system will automatically divide the customer into 8 categories and put on RFM tags.",
+	"RFM含义如下：": "The meaning of RFM:",
+	"R：Recency 最后一次采购距离今天的天数。": "R: Recency, number of days since the last purchase.",
+	"F：Frequency 一定时间内购买的次数。": "F:Frequency, number of purchases within a certain time。",
+	"M：Monetary订单金额。": "M:Monetary, order amount.",
+	"RFM分析介绍": "RFM analysis introduction",
+	"计算窗口期": "Calculation window",
+	"过去{}天{}": "past {0} day(s){1}",
+	"(标签计算的数据为选择窗口期内客户订单数据)": "(The data calculated by the tag is the customer order data during the selected window)",
+	"R <={}天为近期高度活跃用户": "R <={} day(s) is recently highly active customer",
+	"F >={}为高忠诚度客户": "F >={} is high loyalty customer",
+	"M >={}为高购买力客户": "M >={} is high purchasing power customer",
+	"一天之内重复下单只算一次": "Orders in a single day count only once",
+	"相同下单时间只算一次": "The same order time is counted only once",
+	"限制订单属性": "Limit order attributes",
+	"订单属性": "Order attributes"
+}

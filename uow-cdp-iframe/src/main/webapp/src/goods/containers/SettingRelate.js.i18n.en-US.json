@@ -1,0 +1,18 @@
+{
+  "{}-关联关系": "{}-relations",
+  "新建关联关系": "Create relation",
+  "关联关系": "Relation",
+  "属性类型": "Property type",
+  "属性ID": "Property ID",
+  "编辑关联关系": "Edit relation",
+  "删除关联关系": "Delete relation",
+  "已有 3 个客户的属性不为空，删除可能存在风险，仍要删除吗？": "There are already 3 customers whose this property is not empty. Deletion may be risky. Do you want to delete?",
+  "已有 {} 个客户存在该关联关系，删除可能存在风险，仍要删除吗？": "There are already {} customer(s) who has this relation. Deletion may be risky. Do you want to delete?",
+  "所有客户都不存在该关联关系，确定要删除吗？": "All customers does not have this relation. Do you want to delete?",
+  "属性名称和已有属性名称重名": "There is already an existing property with the same name",
+  "属性ID和已有的属性ID重名": "There is already an existing property with the same ID",
+  "关联关系是描述客户与正在用使用的这款商品的关联关系，以汽车为例，关联关系字段可能有【角色】、【状态】、【使用时长】，汽车A关联了2个客户（甲和乙）， 甲与A的关联关系是：角色=车主，状态=有效，使用时长=3年，乙与A的关联关系是：角色=司机，状态=无效，使用时长=1年。（点击查看{}）": "The relation describes the relationship between the customer and the goods in use. In the case of a car, the relation field may have [role], [status], [usage duration]. If car A is associated with 2 customers (C1 and C2), the relationship between C1 and A is: role = owner, status = valid, duration of use = 3 years, and the relationship between C2 and A is: role = driver, status = invalid, use time = 1 year. (Click to view {})",
+  "详细说明": "detailed introduction",
+  "关联关系列表": "Relation list",
+  "共{}个, 第{}-{}个": "Record {1}-{2} of all {0} record(s)"
+}

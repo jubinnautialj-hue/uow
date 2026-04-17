@@ -1,0 +1,23 @@
+{
+  "发送批次": "Send batch",
+  "邮件名称": "Mail name",
+  "发送群组/发送时间": "Send group/Send time",
+  "邮件发送配额不足，请充值。": "Mail quota has run out. Please recharge.",
+  "未知异常": "Unknown exception",
+  "未知异常，请联系管理员协助处理。": "Unknown error. Please contact the administrator.",
+  "审核未通过{}": "Rejected by review{}",
+  "审核未通过": "Rejected by review",
+  "通知类": "Notification",
+  "营销类": "Marketing",
+  "群发记录": "Send history",
+  "创建人/创建时间": "Creator/Create time",
+  "发送群组": "Group to send",
+  "配置项": "Config item",
+  "主机记录": "Host record",
+  "需配置的值": "Value to config",
+  "邮箱地址": "Mail address",
+  "关联客户": "Associated customer",
+  "举报时间": "Report time",
+  "发信域名": "Send domain",
+  "退订时间": "Unsubscribe time"
+}

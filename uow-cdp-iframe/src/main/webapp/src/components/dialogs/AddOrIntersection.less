@@ -1,0 +1,41 @@
+@import "~@convertlab/c-design/src/color.less";
+.addOrIntersection {
+  .block {
+    width: 120px;
+    text-align: center;
+    cursor: pointer;
+
+    .ant-card-body {
+      padding: 7px;
+    }
+
+    &:before {
+      position: absolute;
+      content: 'X';
+      top: 34%;
+      left: 42px;
+    }
+
+    &:after {
+      position: absolute;
+      content: 'Y';
+      top: 34%;
+      right: 44px;
+    }
+  }
+
+  .anticon-cl_bingji,
+  .anticon-cl_buji,
+  .anticon-cl_jiaoji {
+    font-size: 50px;
+    color: @primary-color;
+    margin: 5px 0;
+  }
+
+  .title {
+    text-align: right;
+  }
+}
+.m-b-10{
+  margin-bottom: 10px;
+}

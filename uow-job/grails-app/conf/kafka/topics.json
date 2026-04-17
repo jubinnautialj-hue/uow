@@ -1,0 +1,58 @@
+[
+  {
+    "name": "uow-bmw_seo",
+    "consumerServices": [
+      "uow-job"
+    ],
+    "partitions": 8
+  },
+  {
+    "name": "customer_communication",
+    "consumerServices": [
+      "uow-job"
+    ],
+    "partitions": 4
+  },
+  {
+    "name": "uow-page-view",
+    "consumerServices": [
+      "uow-job"
+    ],
+    "partitions": 4
+  },
+  {
+    "name": "uow-qualified-leads",
+    "consumerServices": [
+      "uow-job"
+    ],
+    "partitions": 4
+  },
+  {
+    "name": "uow-spring-campaign",
+    "consumerServices": [
+      "uow-job"
+    ],
+    "partitions": 4
+  },
+  {
+    "name": "regular_customer_communication",
+    "consumerServices": [
+      "uow-job"
+    ],
+    "partitions": 4
+  },
+  {
+    "name": "uow_tele_service-v2",
+    "consumerServices": [
+      "uow-job"
+    ],
+    "partitions": 4
+  },
+  {
+    "name": "uow_tele_service_thirty-v2",
+    "consumerServices": [
+      "uow-job"
+    ],
+    "partitions": 4
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "标签名称不能为空": "Tag name cannot be empty",
+  "标签名称存在特殊符号": "Tag name contains special characters",
+  "标签名称超过60个字符！": "Tag name exceeds 60 characters!",
+  "规则不能为空": "Rule cannot be empty",
+  "新建智能标签": "Create smart tag",
+  "修改智能标签": "Modify smart tags",
+  "复制智能标签": "Copy smart tag",
+  "点击确定按钮后会为满足规则的客户打上对应的标签，之后将根据计算周期定期重算，你也可以手动重算": "After clicking the OK button, we will add tags to customers that meet the rule, and will recalculate periodically by calculation cycle. You can also recalculate manually",
+  "标签名称": "Tag name",
+  "请输入标签名": "Input tag name",
+  "标签规则": "Tag rules",
+  "复制到分组": "Copy to group",
+  "当前分组": "Current group",
+  "其他分组": "Other groups"
+}

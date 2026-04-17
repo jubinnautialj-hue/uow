@@ -1,0 +1,92 @@
+@import '~@convertlab/c-design/src/color.less';
+@import '~@convertlab/c-design/src/size.less';
+
+.customer-basic-info {
+  position: relative;
+
+  &-extra {
+    position: absolute;
+    right: 0;
+    text-align: right;
+    opacity: 0;
+    transition: 0.3s linear;
+  }
+
+  &:hover {
+    .customer-basic-info-extra {
+      opacity: 1;
+    }
+  }
+
+  p {
+    text-align: center;
+    line-height: 1;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    .text-overflow-ellipsis{
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .anticon + span {
+      margin-left: 10px;
+    }
+
+    span + .anticon,
+    .anticon + .anticon {
+      margin-left: 10px;
+    }
+  }
+
+  &-name {
+    font-size: 16px;
+  }
+
+  .ant-avatar {
+    margin-bottom: @cl-margin-base;
+  }
+
+  .anticon-cl_huangguan {
+    top: 100px;
+    color: #f76b33;
+    font-size: 22px;
+    padding: 4px;
+    border-radius: 50%;
+    box-shadow: 2px 5px 20px 1px #ccc;
+    background-color: #fff;
+    position: absolute;
+    right: 35%;
+  }
+}
+
+.editable {
+  .anticon-edit {
+    position: absolute;
+    opacity: 0;
+    transition: 0.3s linear;
+  }
+
+  .editor {
+    opacity: 0;
+    cursor: pointer;
+    transition: 0.3s linear;
+  }
+
+  &:hover .editor,
+  &:hover .anticon-edit {
+    opacity: 1;
+  }
+
+  .active {
+    color: @success-color;
+  }
+}
+
+.anticon-man {
+  color: #215569;
+}
+
+.anticon-woman {
+  color: #eb403f;
+}

@@ -1,0 +1,32 @@
+GET http://localhost:18023/ping
+
+###
+
+GET http://localhost:18023/actuator
+Accept: application/json
+
+###
+
+GET http://localhost:18023/actuator/prometheus
+
+###
+
+POST http://localhost:18023/webhook/ssc/save-survey
+Content-Type: application/json
+
+{
+  "businessId": "{{$uuid}}",
+  "surveyId": "1501753550353465344",
+  "lastName": "王",
+  "title": "先生",
+  "dealerName": "佳程广场",
+  "dealerCode": "A1234",
+  "cdmId": "{{$uuid}}",
+  "copId": "{{$uuid}}",
+  "telephone": "13800138100",
+  "startDate": "2022-03-17 12:34:56",
+  "cmcCampaignId": "CMC-{{$uuid}}"
+}
+
+###
+

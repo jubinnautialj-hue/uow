@@ -1,0 +1,32 @@
+ul {
+  .sortable-item {
+    :active {
+      visibility: hidden;
+    }
+  }
+}
+.sortable-item {
+  position: relative;
+  z-index: 1000;
+  margin-top: 10px;
+}
+
+.rule-item {
+  margin-right: 32px;
+
+  .ant-card-body {
+    padding: 5px 10px;
+  }
+
+  .ant-btn {
+    position: absolute;
+    right: -32px;
+    top: 4px;
+    visibility: hidden;
+  }
+  &:hover {
+    .ant-btn {
+      visibility: visible;
+    }
+  }
+}

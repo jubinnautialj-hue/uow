@@ -1,0 +1,16 @@
+@import '~@convertlab/c-design/src/size.less';
+@import '~@convertlab/c-design/src/color.less';
+@import '~@convertlab/c-design/src/shadow.less';
+.preview-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: @background-color;
+  box-shadow: @cl-shadow-small;
+  border-right: 1px solid @border-color-split;
+}
+.sending-email-dialog {
+  .ant-modal-body {
+    padding: 0px;
+  }
+}

@@ -1,0 +1,63 @@
+@Library('ATCLibraries') _
+import com.bba.atc.jenkins.pipeline.Pipeline
+import com.bba.atc.jenkins.pipeline.PipelineImpl
+Pipeline jenkinsPipeline = new PipelineImpl(this)
+pipeline {
+//**************************************************//
+//Please set the parameters following environment section according to your actual situation of project.
+    environment {
+        git_branch = 'dev'
+		git_url = 'https://atc.bmw-brilliance.cn/bitbucket/scm/useroperationworkplace/uow-adapter.git'
+		author = 'uf201673'
+        sonar_project_key = 'UOWADAPTER'
+		module_path = ''
+		source_code_path = './grails-app'
+		test_code_path = ''
+		quality_gate = 'false'
+		project_name = 'UOWADAPTER'
+        user_email_list = 'tengyue.su@convertlab.com'
+    }
+//*************************************************//
+//Please do not modify the following section.
+    agent {
+       kubernetes { 
+        cloud 'kubernetes' 
+        label 'java18'
+        defaultContainer 'jenkins-agent'
+      }
+    }
+    options{
+      timeout(time:1,unit: 'HOURS')
+      skipStagesAfterUnstable()
+      disableConcurrentBuilds()
+      buildDiscarder(logRotator(numToKeepStr: '7'))
+      timestamps()
+    }
+    tools {
+        maven 'Maven3.5.3'
+        jdk 'JDK1.8.0_151'
+	}
+	stages {
+        stage('Pull Source code') {
+            steps {
+                script{
+                    jenkinsPipeline.pullCode(env)
+                }
+            }
+        }
+        stage('sonar') {
+            steps{
+                script{
+                    jenkinsPipeline.checkCode(env)
+                }
+            }
+        }
+    }
+    post {
+        always{
+    	    script{
+                jenkinsPipeline.sendMail(env);
+            }
+        }
+    }
+}
